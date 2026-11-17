@@ -1,0 +1,15 @@
+{
+  "name": "hello-dunia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hello Dunia FYP monorepo",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "lint": "npm --prefix client run lint",
+    "test": "npm --prefix client test",
+    "preview": "npm --prefix client run preview",
+    "dev:server": "npm --prefix server run dev",
+    "start:server": "npm --prefix server run start"
+  }
+}

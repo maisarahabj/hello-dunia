@@ -1,0 +1,138 @@
+// Public assets use Vite's base path so these URLs also work in subdirectory builds.
+// Keep original filenames here; components use the semantic keys below.
+const asset = path => `${import.meta.env.BASE_URL}assets/${path}`
+
+export const ASSETS = {
+  shared: {
+    branding: {
+      hello: asset('shared/icons/header/hello.svg'),
+      dunia: asset('shared/icons/header/dunia.svg'),
+      helloInitial: asset('shared/icons/navigation/h.svg'),
+      duniaInitial: asset('shared/icons/navigation/d.svg'),
+    },
+    backgrounds: {
+      grid: asset('shared/backgrounds/bg_grid.png'),
+      greenhouse: asset('shared/icons/homepage/hp_bg.png'),
+    },
+    characters: {
+      avatar: {
+        front: asset('shared/characters/avatar/front.png'),
+        frontLeft: asset('shared/characters/avatar/front_left.png'),
+        frontRight: asset('shared/characters/avatar/front_right.png'),
+        back: asset('shared/characters/avatar/back.png'),
+        backLeft: asset('shared/characters/avatar/back_left.png'),
+        backRight: asset('shared/characters/avatar/back_right.png'),
+        left: asset('shared/characters/avatar/left.png'),
+        right: asset('shared/characters/avatar/right.png'),
+      },
+    },
+    fonts: {
+      ubuntu: {
+        light: asset('shared/fonts/ubuntu/Ubuntu-Light.ttf'),
+        lightItalic: asset('shared/fonts/ubuntu/Ubuntu-LightItalic.ttf'),
+        regular: asset('shared/fonts/ubuntu/Ubuntu-Regular.ttf'),
+        italic: asset('shared/fonts/ubuntu/Ubuntu-Italic.ttf'),
+        medium: asset('shared/fonts/ubuntu/Ubuntu-Medium.ttf'),
+        mediumItalic: asset('shared/fonts/ubuntu/Ubuntu-MediumItalic.ttf'),
+        bold: asset('shared/fonts/ubuntu/Ubuntu-Bold.ttf'),
+        boldItalic: asset('shared/fonts/ubuntu/Ubuntu-BoldItalic.ttf'),
+      },
+    },
+    icons: {
+      navigation: {
+        home: asset('shared/icons/navigation/home.svg'),
+        achievements: asset('shared/icons/navigation/achievement.svg'),
+        settings: asset('shared/icons/navigation/settings.svg'),
+        skills: asset('shared/icons/navigation/skills.svg'),
+        assistant: asset('shared/icons/navigation/bot_black.svg'),
+        arrowSideLight: asset('shared/icons/navigation/arrow_side_light.svg'),
+        arrowUpDark: asset('shared/icons/navigation/arrow_up_dark.svg'),
+      },
+      homepage: {
+        activities: asset('shared/icons/homepage/activities.svg'),
+        arrow: asset('shared/icons/homepage/arrow.svg'),
+        book: asset('shared/icons/homepage/book.svg'),
+        assistant: asset('shared/icons/homepage/bot_blue.svg'),
+        code: asset('shared/icons/homepage/code.svg'),
+        pointer: asset('shared/icons/homepage/pointer.svg'),
+        star: asset('shared/icons/homepage/star.svg'),
+        world1: asset('shared/icons/homepage/world_1.svg'),
+      },
+      skills: {
+        menu: asset('shared/icons/sidebar/skills.svg'),
+        inputOutput: asset('shared/icons/sidebar/intro_output.svg'),
+        variables: asset('shared/icons/sidebar/variables.svg'),
+        operators: asset('shared/icons/sidebar/math_operators.svg'),
+        mathStrings: asset('shared/icons/sidebar/math_strings.svg'),
+        boolean: asset('shared/icons/sidebar/bolean.svg'),
+        conditionals: asset('shared/icons/sidebar/if_else.svg'),
+        loops: asset('shared/icons/sidebar/loop.svg'),
+        arrays: asset('shared/icons/sidebar/array.svg'),
+        oopBasics: asset('shared/icons/sidebar/oop_basics.svg'),
+        constructors: asset('shared/icons/sidebar/constructors.svg'),
+        encapsulation: asset('shared/icons/sidebar/encapsulation.svg'),
+        inheritance: asset('shared/icons/sidebar/inheritance.svg'),
+      },
+      progress: {
+        completed: asset('shared/icons/sidebar/completed.svg'),
+        locked: asset('shared/icons/sidebar/lock.svg'),
+      },
+      worlds: {
+        world1: asset('shared/icons/sidebar/world_1.svg'),
+        world2: asset('shared/icons/sidebar/world_2.svg'),
+        world3: asset('shared/icons/sidebar/world_3.svg'),
+      },
+      worldCharacters: {
+        speaker: asset('shared/icons/navigation/nav_bottom/w1_speaker.svg'),
+        robot: asset('shared/icons/navigation/nav_bottom/w2_robot.svg'),
+        cat: asset('shared/icons/navigation/nav_bottom/w3_cat.svg'),
+      },
+    },
+  },
+  worlds: {
+    shared: {
+      progressDot: asset('worlds/world-shared/greendot.svg'),
+    },
+    world1: {
+      level2: {
+        shared: {
+          sky: asset('worlds/world-1/level-2/shared/sky.png'),
+          platformTile: asset('worlds/world-1/level-2/shared/lselect_level.png'),
+          avatar: {
+            idle: asset('worlds/world-1/level-2/shared/avatar/default.png'),
+            left: {
+              frame1: asset('worlds/world-1/level-2/shared/avatar/L1.png'),
+              frame2: asset('worlds/world-1/level-2/shared/avatar/L2.png'),
+              frame3: asset('worlds/world-1/level-2/shared/avatar/L3.png'),
+              frame4: asset('worlds/world-1/level-2/shared/avatar/L4.png'),
+              frame6: asset('worlds/world-1/level-2/shared/avatar/L6.png'),
+              frame7: asset('worlds/world-1/level-2/shared/avatar/L7.png'),
+              frame8: asset('worlds/world-1/level-2/shared/avatar/L8.png'),
+              frame9: asset('worlds/world-1/level-2/shared/avatar/L9.png'),
+            },
+            right: {
+              frame1: asset('worlds/world-1/level-2/shared/avatar/R1.png'),
+              frame2: asset('worlds/world-1/level-2/shared/avatar/R2.png'),
+              frame3: asset('worlds/world-1/level-2/shared/avatar/R3.png'),
+              frame4: asset('worlds/world-1/level-2/shared/avatar/R4.png'),
+              frame5: asset('worlds/world-1/level-2/shared/avatar/R5.png'),
+              frame6: asset('worlds/world-1/level-2/shared/avatar/R6.png'),
+              frame7: asset('worlds/world-1/level-2/shared/avatar/R7.png'),
+              frame8: asset('worlds/world-1/level-2/shared/avatar/R8.png'),
+              frame9: asset('worlds/world-1/level-2/shared/avatar/R9.png'),
+            },
+          },
+        },
+        phase1: {
+          board: asset('worlds/world-1/level-2/phase-1/board.png'),
+          pieces: {
+            circle: asset('worlds/world-1/level-2/phase-1/board_circle.png'),
+            halfCircle: asset('worlds/world-1/level-2/phase-1/board_half.png'),
+            square: asset('worlds/world-1/level-2/phase-1/board_square.png'),
+            triangle: asset('worlds/world-1/level-2/phase-1/board_tri.png'),
+          },
+        },
+      },
+    },
+  },
+}

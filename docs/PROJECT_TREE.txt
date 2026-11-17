@@ -1,0 +1,57 @@
+HELLO DUNIA — PROJECT STRUCTURE (FOUNDATION BUILD)
+
+hello-dunia/
+├── README.md
+├── package.json                 root convenience scripts
+├── .gitignore
+├── .vscode/                    extension recommendations/settings
+├── client/                     React + Vite application
+│   ├── .env.example            public Supabase environment template
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── public/
+│   │   └── assets/
+│   │       ├── shared/         fonts, icons, buttons, backgrounds, characters, audio
+│   │       └── worlds/
+│   │           ├── world-1/    shared + four levels / shared, phase-1, phase-2
+│   │           ├── world-2/    shared + four levels / shared, phase-1, phase-2
+│   │           └── world-3/    shared + four levels / shared, phase-1, phase-2
+│   ├── index.html
+│   ├── vite.config.js
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── app/                 App, routing
+│       ├── components/          shared layout and reusable UI
+│       ├── pages/               homepage scaffold, worlds, login, scene test
+│       ├── features/            auth, learning, editor, progress, AI, checkpoints
+│       ├── game/                PhaserCanvas, createGame, sceneRegistry, shared/
+│       ├── worlds/
+│       │   ├── world-1/         level-1...level-4 / phase-1, phase-2
+│       │   ├── world-2/         level-1...level-4 / phase-1, phase-2
+│       │   └── world-3/         level-1...level-4 / phase-1, phase-2
+│       ├── lib/                 public Supabase client + real table names
+│       ├── models/              row shapes / normalisation stubs
+│       ├── services/            world, activity, progress data access
+│       └── styles/              temporary global stylesheet
+├── server/                     dependency-free health test + future backend folders
+│   ├── package.json
+│   ├── .env.example
+│   └── src/                     routes, services, middleware, validators, config
+├── supabase/                   existing remote DB, future SQL migration workspace
+│   ├── README.md
+│   ├── migrations/
+│   ├── seed/
+│   ├── policies/
+│   └── sql/verify.sql          read-only verification query
+└── docs/
+    ├── ARCHITECTURE.md
+    ├── DATABASE_MAPPING.md
+    ├── ASSET_GUIDE.md
+    ├── SUPABASE_SETUP.md
+    ├── ROADMAP.md
+    ├── PROJECT_TREE.txt
+    └── VALIDATION.md
+
+Only the first two World 1 levels have specific code stubs.
+Every world/level/phase and asset folder is prepared for future work.
