@@ -4,7 +4,8 @@ This project began as a **clean project source scaffold**, based on your uploade
 `hello-dunia.zip` and hybrid architecture notes. It preserves the React/Vite
 setup, consolidates existing dependencies under `client/`, and adds the
 recommended folders. It now includes supplied artwork, a central asset manifest,
-and frontend models connected to read services. The page UI remains a scaffold.
+and frontend models connected to read services. The login page, learner homepage,
+and L1P1 are implemented; the Java and L2 learning workspaces remain scaffolds.
 
 ## 1. Open and install (macOS / VS Code)
 
@@ -46,15 +47,20 @@ The URL is prefilled with your existing project's public URL.
 No frontend secret keys. `client/.env.local` is Git-ignored.
 The starter page works without configuring Supabase.
 
-## 3. Temporary pages
+## 3. Pages
 
-- `/` — environment overview (NOT final Hello Dunia homepage)
+- `/` — authenticated learner homepage based on the Figma design
 - `/worlds` — static structure preview; 3 worlds and 12 levels
-- `/login` — placeholder for the upcoming login interface
+- `/login` — email/password sign-in; redirects to the homepage after authentication
+- `/worlds/W1` through `/worlds/W3` — level/phase selection
+- `/activities/L1P1` — interactive Input & Output practice
+- `/activities/L1P2` — Phase 2 preview; Java workspace is coming next
 - `/dev/scene` — basic Phaser mount/dispose test with no actual pixel assets
 
-The small routing module `src/app/router.js` is temporary. When we add nested
-activity pages and auth gating, use a production-grade routing solution.
+Signed-out users are redirected to `/login`. Sessions persist through reloads,
+and Logout clears the session. See `docs/HOMEPAGE_UI.md` for the current scope.
+The small routing module remains suitable for these flat pages; nested activity
+routes will need a fuller routing solution.
 
 ## 4. Optional server health check
 
@@ -77,7 +83,7 @@ Important: the real Supabase table names are `hints`, `learnerprogress` and
 ## 6. What this ZIP deliberately does not do
 
 - Does not alter your connected Supabase database or authentication accounts.
-- Does not implement the finished homepage UI; supplied artwork is catalogued in the asset manifest.
+- Learning workspaces, execution, and achievements still need implementation.
 - Does not simulate Java execution or mark lessons complete from the browser.
 - Does not claim Phaser/Monaco scenes are complete (only an engine test exists).
 - Does not include node_modules, passwords, secret keys, or local credentials.

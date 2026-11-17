@@ -11,9 +11,10 @@ const getServerSnapshot = () => '/'
 export function usePathname() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
-export function navigate(path) {
+export function navigate(path, { replace = false } = {}) {
   if (window.location.pathname === path) return
-  window.history.pushState({}, '', path)
+  if (replace) window.history.replaceState({}, '', path)
+  else window.history.pushState({}, '', path)
   window.dispatchEvent(new PopStateEvent('popstate'))
   window.scrollTo({ top: 0, behavior: 'instant' })
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createGameConfig } from './createGame.js'
 
-export default function PhaserCanvas({ sceneFactory }) {
+export default function PhaserCanvas({ sceneFactory, config, label = 'Phaser preview canvas' }) {
   const mountRef = useRef(null)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -11,15 +11,16 @@ export default function PhaserCanvas({ sceneFactory }) {
       try {
         const mod = await import('phaser')
         const Phaser = mod.default ?? mod
+        await document.fonts.ready
         if (disposed || !mountRef.current) return
         const scene = sceneFactory(Phaser)
-        game = new Phaser.Game(createGameConfig(Phaser, mountRef.current, scene))
+        game = new Phaser.Game({ ...createGameConfig(Phaser, mountRef.current, scene), ...config })
       } catch (err) {
         if (!disposed) setError(err.message || String(err))
       }
     }
     if (sceneFactory) start()
     return () => { disposed = true; game?.destroy(true) }
-  }, [sceneFactory])
-  return <div className="game-mount" ref={mountRef} role="img" aria-label="Phaser preview canvas">{error && <p className="game-error">Canvas failed: {error}</p>}</div>
+  }, [sceneFactory, config])
+  return <div className="game-mount" ref={mountRef} role="group" aria-label={label}>{error && <p className="game-error" role="alert">Canvas failed: {error}</p>}</div>
 }

@@ -1,0 +1,64 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.activity-layout .greenhouse{top:94px}
+.phase-badge{position:absolute;left:98px;top:111px;width:135px;height:25px;display:grid;place-items:center;background:#eca602;border:1px solid #745100;border-radius:8px;font:700 20px/1 var(--font-mono);color:#fff;z-index:4}
+.activity-panel{position:absolute;right:56px;top:101px;width:544px;color:#434343}
+.activity-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:39px}
+.activity-tabs button{min-width:0;border:1px solid #cea35f;border-radius:18px 18px 0 0;background:#fff;font:700 20px/normal var(--font-mono);color:#745100}
+.activity-tabs button[aria-selected=true]{background:#f2ebd9}
+.activity-panel-body{position:relative;border:1px solid #cea35f;border-radius:0 0 18px 18px;background:#fff;padding:20px 24px;min-width:0}
+.activity-heading{display:flex;align-items:center;gap:14px;min-height:48px}
+.activity-heading>span:not(.art){min-width:0;overflow-wrap:anywhere}
+.lesson-learn{margin-top:17px}
+.lesson-learn h2{margin-bottom:14px}
+.lesson-learn p,.lesson-task p,.task-steps li{font:400 20px/1.2 var(--font-body);color:#434343;white-space:pre-line;overflow-wrap:anywhere}
+.lesson-learn p+p{margin-top:24px}
+.activity-panel-learn .activity-panel-body{min-height:684px}
+.activity-panel-assist .activity-panel-body{height:684px;display:flex;flex-direction:column;padding:20px 12px 0}
+.activity-panel-assist .activity-heading{padding-left:12px;min-height:62px;flex-shrink:0}
+.task-goal{display:flex;align-items:center;gap:18px;margin:18px -7px 20px;padding:12px 20px;border:1px solid #cea35f;border-radius:18px;background:#fff7ec}
+.task-goal p{min-width:0;flex:1}
+.lesson-task .task-introduction{font:400 20px/normal var(--font-mono);margin:0 5px 20px}
+.task-steps{list-style:none;counter-reset:steps;padding:0 5px;margin:0;display:flex;flex-direction:column;gap:8px}
+.task-steps li{display:grid;grid-template-columns:29px minmax(0,1fr);gap:22px;min-height:27px}
+.step-number{display:grid;place-items:center;align-self:start;width:29px;height:27px;border-radius:5px;background:#7e5800;color:#fff;font:700 20px/1 var(--font-heading)}
+.lesson-task .task-description{margin:32px 5px 0}
+.print-form{position:absolute;left:calc(var(--scene-left) + 35px);top:845px;display:grid;grid-template-columns:minmax(0,525px) 126px;gap:10px;width:661px}
+.print-form input{width:100%;min-width:0;height:48px;border:3px solid #745100;border-radius:18px;background:white;padding:8px 34px;color:#000;font:700 20px/normal var(--font-mono)}
+.print-form input::placeholder{color:#aaa;opacity:1}
+.print-form>button{height:48px;border:2px solid #745100;border-radius:14px;background:#eca602;color:white;font:700 20px/normal var(--font-mono)}
+.print-form>button:hover:not(:disabled){background:#c78b00}
+.print-error{grid-column:1/-1;color:#a32525;font:18px/1.2 var(--font-body)}
+.world-tray.compact:not(.expanded){height:50px;bottom:0}
+.world-tray.compact:not(.expanded) .world-cards{display:none}
+.activity-footer{position:absolute;right:18px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:490px;z-index:6}
+.activity-footer button{height:26px;border:1px solid #745100;border-radius:8px;color:#fff;font:700 16px/normal var(--font-mono)}
+.hint-button{background:#eca602}
+.phase-next{background:#65a95c}
+.phase-next:disabled{background:#aaa}
+.activity-worlds-open .activity-footer{visibility:hidden}
+.hint-popover{position:absolute;right:56px;bottom:76px;width:544px;padding:20px 24px;border:1px solid #cea35f;border-radius:18px;background:#fff7ec;box-shadow:0 8px 30px #43301f25;z-index:7}
+.hint-popover header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hint-popover header button{background:transparent;border:0;color:#745100;font:32px/1 var(--font-mono)}
+.hint-popover>p{margin-top:15px;font:20px/1.4 var(--font-body);overflow-wrap:anywhere;white-space:pre-line}
+.hint-popover nav{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px;color:#7e5800;font:16px var(--font-mono)}
+.hint-popover nav button{width:42px;height:32px;border:1px solid #cea35f;border-radius:8px;background:#fff;color:#7e5800;font:28px/1 var(--font-mono)}
+.assist-content{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:18px}
+.assist-transcript{display:flex;flex-direction:column;justify-content:safe flex-end;gap:10px;flex:1;min-height:0;overflow:auto;background:#fffcf6;padding:12px 0}
+.assist-message{border-bottom:1px solid #cea35f;padding:0 0 9px;font:16px/1.2 var(--font-mono);overflow-wrap:anywhere}
+.assist-message strong{display:block;color:#c78b00;font-size:20px}
+.assist-form{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;border-top:1px solid #cea35f;padding:10px 0;flex-shrink:0}
+.assist-form input{min-width:0;border:1px solid #745100;border-radius:8px;background:#fff3d7;padding:5px 14px;font:16px/normal var(--font-mono);color:#434343}
+.assist-form input::placeholder{color:#b88b32}
+.assist-form button{border:1px solid #745100;border-radius:8px;background:#eca602;color:white;font:700 13px/normal var(--font-mono)}
+.assist-status{flex-shrink:0;border-top:1px solid #cea35f;margin:0 -12px!important;padding:6px 12px;font:13px/normal var(--font-mono);color:#67604e;white-space:nowrap}
+.world-levels-panel{position:absolute;left:103px;right:56px;top:125px;bottom:50px;display:flex;flex-direction:column;gap:30px}
+.world-levels-panel>header{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.world-levels-panel>header p{margin-top:12px}
+.level-cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:24px}
+.level-card{min-height:0;display:flex;flex-direction:column;gap:18px;border:1px solid #cea35f;border-radius:18px;background:#fff;padding:30px}
+.level-completion{align-self:start;font:700 16px/normal var(--font-mono);color:#7e5800}
+.level-phase-actions{display:flex;gap:12px;margin-top:auto}
+.level-phase-actions button{flex:1;min-width:0;min-height:40px;border:1px solid #745100;border-radius:8px;background:#eca602;font:700 16px/normal var(--font-mono);color:#fff}
+.level-phase-actions button:disabled{background:#aaa}
+.phase-preview{position:absolute;left:103px;right:56px;top:180px;padding:40px;background:#fff;border:1px solid #cea35f;border-radius:18px}
+.phase-preview p{margin:20px 0}

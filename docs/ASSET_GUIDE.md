@@ -16,6 +16,19 @@ is built for a subdirectory. It includes all 84 unique supplied images and font
 files. Original filenames, dimensions, colours, and transparency are preserved.
 No assets have been moved, renamed, or deleted.
 
+The homepage implementation adds four official Ubuntu Mono/Condensed font files
+and three Figma-exported UI assets (`shared/ui/`). The manifest now contains 91
+entries. The walking revision adds eight generated sheets and the supplied
+`incomplete.svg` reference, bringing the runtime manifest to 100 entries. APNG
+sources remain untouched; their original filename mappings and frame metadata
+are in `src/game/homepage/walkFrames.json`, with a regeneration helper at
+`client/scripts/build-avatar-walk.py`.
+L1P1 adds five supplied talk-pose references (front, front-left, front-right, left,
+and right), bringing the runtime manifest to 105 entries. Back-facing poses have
+no visible mouth and retain their existing standing texture while printing.
+Font licenses accompany both added font families. The original inventory
+and duplicate mappings below describe the initially supplied artwork.
+
 ## Available assets
 
 | Manifest group | Contents |

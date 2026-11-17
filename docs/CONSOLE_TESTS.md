@@ -10,7 +10,7 @@ npm test
 npm run lint
 ```
 
-`npm test` runs six local model contract tests. `npm run lint` checks JavaScript
+`npm test` runs ten local model, movement, and availability tests. `npm run lint` checks JavaScript
 and JSX for code issues. Neither command needs a Supabase login.
 
 ## Browser model check
@@ -99,8 +99,10 @@ permission-denied error (`42501`); if a role has table access but RLS hides all
 rows, the service instead returns an empty list or a `null` profile. API errors
 are intentionally passed through by the services.
 
-The login UI is still pending. The completed checks below used a signed-out
-client; they do not verify authenticated learner reads.
+The login UI is now available at `/login`. Sign in there with an existing test
+account, then run the browser service check above to verify actual learner reads.
+The original recorded checks below used a signed-out client; they do not verify
+authenticated learner reads. See `docs/HOMEPAGE_UI.md` for the UI browser checks.
 
 ## Recorded results — 17 November 2026
 

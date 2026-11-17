@@ -1,0 +1,13 @@
+@font-face{font-family:Ubuntu;src:url('/assets/shared/fonts/ubuntu/Ubuntu-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Ubuntu;src:url('/assets/shared/fonts/ubuntu/Ubuntu-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Ubuntu Condensed';src:url('/assets/shared/fonts/ubuntu-condensed/UbuntuCondensed-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ubuntu Mono';src:url('/assets/shared/fonts/ubuntu-mono/UbuntuMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ubuntu Mono';src:url('/assets/shared/fonts/ubuntu-mono/UbuntuMono-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Ubuntu Mono';src:url('/assets/shared/fonts/ubuntu-mono/UbuntuMono-BoldItalic.ttf') format('truetype');font-weight:700;font-style:italic;font-display:swap}
+:root{--font-heading:Ubuntu,sans-serif;--font-body:'Ubuntu Condensed',sans-serif;--font-mono:'Ubuntu Mono',monospace;--color-heading:#c78b00;--color-subheading:#7e5800;--color-text:#434343}
+.type-heading-1{font:700 34px/normal var(--font-heading);color:var(--color-heading)}
+.type-heading-2{font:700 20px/normal var(--font-heading);color:var(--color-subheading)}
+.type-description{font:400 20px/normal var(--font-body);color:var(--color-text)}
+.type-description-2{font:400 20px/normal var(--font-mono);color:var(--color-text)}
+.type-speech{font:700 24px/normal var(--font-mono);color:#000}
+.type-button{font:700 13px/normal var(--font-mono);color:#fff}

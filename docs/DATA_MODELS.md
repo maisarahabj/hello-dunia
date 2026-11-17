@@ -55,7 +55,9 @@ not database access control: the separate safe-content access work described in
 as supplied JSON, including its existing nested field names.
 
 The execution model is deferred until the coding workspace is implemented.
-Login UI, session state, protected routes, and page integration are subsequent work.
+Login UI, session state, protected routes, and dashboard reads are implemented.
+`dashboardService.js` assembles profile, progress, worlds, levels, and safe activity
+metadata for the homepage. It does not request lesson answers or write progress.
 
 ## Verification
 

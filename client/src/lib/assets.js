@@ -15,6 +15,23 @@ export const ASSETS = {
       greenhouse: asset('shared/icons/homepage/hp_bg.png'),
     },
     characters: {
+      avatarTalk: {
+        front: asset('shared/characters/avatar/talk/front_talk.png'),
+        frontLeft: asset('shared/characters/avatar/talk/front_left_talk.png'),
+        frontRight: asset('shared/characters/avatar/talk/front_right_talk.png'),
+        left: asset('shared/characters/avatar/talk/left_talk.png'),
+        right: asset('shared/characters/avatar/talk/right_talk.png'),
+      },
+      avatarWalk: {
+        front: asset('shared/characters/avatar/walk/generated/front.png'),
+        frontLeft: asset('shared/characters/avatar/walk/generated/frontLeft.png'),
+        frontRight: asset('shared/characters/avatar/walk/generated/frontRight.png'),
+        back: asset('shared/characters/avatar/walk/generated/back.png'),
+        backLeft: asset('shared/characters/avatar/walk/generated/backLeft.png'),
+        backRight: asset('shared/characters/avatar/walk/generated/backRight.png'),
+        left: asset('shared/characters/avatar/walk/generated/left.png'),
+        right: asset('shared/characters/avatar/walk/generated/right.png'),
+      },
       avatar: {
         front: asset('shared/characters/avatar/front.png'),
         frontLeft: asset('shared/characters/avatar/front_left.png'),
@@ -27,6 +44,12 @@ export const ASSETS = {
       },
     },
     fonts: {
+      ubuntuCondensed: { regular: asset('shared/fonts/ubuntu-condensed/UbuntuCondensed-Regular.ttf') },
+      ubuntuMono: {
+        regular: asset('shared/fonts/ubuntu-mono/UbuntuMono-Regular.ttf'),
+        bold: asset('shared/fonts/ubuntu-mono/UbuntuMono-Bold.ttf'),
+        boldItalic: asset('shared/fonts/ubuntu-mono/UbuntuMono-BoldItalic.ttf'),
+      },
       ubuntu: {
         light: asset('shared/fonts/ubuntu/Ubuntu-Light.ttf'),
         lightItalic: asset('shared/fonts/ubuntu/Ubuntu-LightItalic.ttf'),
@@ -76,6 +99,7 @@ export const ASSETS = {
       progress: {
         completed: asset('shared/icons/sidebar/completed.svg'),
         locked: asset('shared/icons/sidebar/lock.svg'),
+        incomplete: asset('shared/icons/sidebar/incomplete.svg'),
       },
       worlds: {
         world1: asset('shared/icons/sidebar/world_1.svg'),
@@ -87,6 +111,11 @@ export const ASSETS = {
         robot: asset('shared/icons/navigation/nav_bottom/w2_robot.svg'),
         cat: asset('shared/icons/navigation/nav_bottom/w3_cat.svg'),
       },
+    },
+    ui: {
+      worldsCollapsed: asset('shared/ui/worlds-collapsed.svg'),
+      worldsExpanded: asset('shared/ui/worlds-expanded.svg'),
+      profile: asset('shared/ui/profile.png'),
     },
   },
   worlds: {

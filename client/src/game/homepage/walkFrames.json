@@ -1,0 +1,58 @@
+{
+  "front": {
+    "source": "front_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  },
+  "frontLeft": {
+    "source": "front_left_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  },
+  "frontRight": {
+    "source": "font_right_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  },
+  "back": {
+    "source": "back.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  },
+  "backLeft": {
+    "source": "back_left_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  },
+  "backRight": {
+    "source": "back_right_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0241
+  },
+  "left": {
+    "source": "left_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  },
+  "right": {
+    "source": "right_walk.png",
+    "frameWidth": 128,
+    "frameHeight": 220,
+    "frameCount": 4,
+    "frameRate": 6.0
+  }
+}
