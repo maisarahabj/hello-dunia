@@ -6,6 +6,7 @@ import PhaserCanvas from '../game/PhaserCanvas.jsx'
 import { useDashboard } from '../features/learning/useDashboard.js'
 import ActivityPanel from '../features/learning/components/ActivityPanel.jsx'
 import MatchingWorkspace from '../features/learning/components/MatchingWorkspace.jsx'
+import CastingWorkspace from '../features/learning/components/CastingWorkspace.jsx'
 import { loadLesson } from '../services/lessonService.js'
 import { createPhase1Scene } from '../worlds/world-1/level-1/phase-1/Phase1Scene.js'
 import { acceptedMessage, MAX_MESSAGE_LENGTH, MIN_PRINTED_MESSAGES, lessonText } from '../worlds/world-1/level-1/phase-1/phase1Logic.js'
@@ -13,6 +14,7 @@ import { acceptedMessage, MAX_MESSAGE_LENGTH, MIN_PRINTED_MESSAGES, lessonText }
 const gameConfig = { width: 774, height: 741, transparent: true, backgroundColor: undefined, scale: { mode: 0, autoCenter: 0 } }
 export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1' }) {
   const matching = activityId === 'L2P1'
+  const casting = activityId === 'L3P1'
   const { data, error, retry } = useDashboard(user.id)
   const [lesson, setLesson] = useState(null)
   const [lessonError, setLessonError] = useState('')
@@ -42,7 +44,7 @@ export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1'
     bridge.addEventListener('ready', onReady)
     return () => bridge.removeEventListener('ready', onReady)
   }, [bridge])
-  const complete = matching ? matchingState.complete : history.length >= MIN_PRINTED_MESSAGES
+  const complete = matching || casting ? matchingState.complete : history.length >= MIN_PRINTED_MESSAGES
   const level = data?.levels.find(item => item.levelId === levelId)
   function print(event) {
     event.preventDefault()
@@ -56,12 +58,12 @@ export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1'
     setInputError('')
   }
   function closeHints() { setHintIndex(null); hintButton.current?.focus() }
-  return <LearnerLayout user={user} data={data} className={`activity-layout ${matching ? 'variables-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
+  return <LearnerLayout user={user} data={data} className={`activity-layout ${matching ? 'variables-layout' : casting ? 'casting-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
     <span className="phase-badge">PHASE 1</span>
     {data && lesson && level && <>
-      {matching ? <MatchingWorkspace gameConfig={lesson.activity.gameConfig} onStateChange={setMatchingState} /> : <div className="greenhouse"><PhaserCanvas sceneFactory={sceneFactory} config={gameConfig} label="Input and output activity greenhouse" /></div>}
+      {casting ? <CastingWorkspace onStateChange={setMatchingState} /> : matching ? <MatchingWorkspace gameConfig={lesson.activity.gameConfig} onStateChange={setMatchingState} /> : <div className="greenhouse"><PhaserCanvas sceneFactory={sceneFactory} config={gameConfig} label="Input and output activity greenhouse" /></div>}
       <ActivityPanel level={level} activity={lesson.activity} />
-      {!matching && <><form className="print-form" onSubmit={print}>
+      {!matching && !casting && <><form className="print-form" onSubmit={print}>
         <label className="sr-only" htmlFor="print-message">Message to print, maximum {MAX_MESSAGE_LENGTH} characters</label>
         <input id="print-message" autoComplete="off" placeholder={lesson.activity.gameConfig.ui?.input_placeholder || 'Type a message...'} maxLength={MAX_MESSAGE_LENGTH} value={value} onChange={event => { setValue(event.target.value); setInputError('') }} aria-invalid={Boolean(inputError)} aria-describedby={inputError ? 'print-error' : undefined} />
         <button disabled={!ready}>{lesson.activity.gameConfig.ui?.print_button_label || 'PRINT'}</button>

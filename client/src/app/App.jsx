@@ -33,6 +33,8 @@ export default function App() {
   if (pathname === '/activities/L1P2') return <Phase2PreviewPage key={`${user.id}:L1P2`} user={user} />
   if (pathname === '/activities/L2P1') return <ActivityPage key={`${user.id}:L2P1`} user={user} activityId="L2P1" levelId="L2" />
   if (pathname === '/activities/L2P2') return <Phase2PreviewPage key={`${user.id}:L2P2`} user={user} activityId="L2P2" levelId="L2" />
+  if (pathname === '/activities/L3P1') return <ActivityPage key={`${user.id}:L3P1`} user={user} activityId="L3P1" levelId="L3" />
+  if (pathname === '/activities/L3P2') return <Phase2PreviewPage key={`${user.id}:L3P2`} user={user} activityId="L3P2" levelId="L3" />
   const worldMatch = pathname.match(/^\/worlds\/(W[123])$/)
   if (worldMatch) return <WorldLevelsPage key={`${user.id}:${worldMatch[1]}`} user={user} worldId={worldMatch[1]} />
   const Page = routes[pathname] ?? NotFoundPage

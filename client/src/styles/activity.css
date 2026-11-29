@@ -13,6 +13,33 @@
 .lesson-learn p,.lesson-task p,.task-steps li{font:400 20px/1.2 var(--font-body);color:#434343;white-space:pre-line;overflow-wrap:anywhere}
 .lesson-learn p+p{margin-top:24px}
 .activity-panel-learn .activity-panel-body{min-height:684px}
+.activity-panel-learn{max-height:calc(var(--stage-height) - 190px);display:flex;flex-direction:column}
+.activity-panel-learn .activity-tabs{flex-shrink:0}
+.activity-panel-learn .activity-panel-body{min-height:0;overflow-y:auto}
+.activity-panel .lesson-content{display:flex;flex-direction:column;gap:20px}
+.activity-panel .lesson-content p+p{margin-top:0}
+.activity-panel .lesson-content h3{color:var(--color-subheading)}
+.lesson-code{margin:0;padding:14px;background:#fff7ec;border:1px solid #cea35f;border-radius:8px;overflow-x:auto;white-space:pre;font:18px/1.4 var(--font-mono);color:var(--color-text);max-width:100%}
+.lesson-example{padding:14px;background:#fff7ec;border:1px solid #cea35f;border-radius:12px;min-width:0}
+.lesson-example .lesson-code{padding:0;border:0}
+.lesson-example .lesson-result{margin-top:12px;font-family:var(--font-mono)}
+.lesson-divider{width:100%;margin:0;border:0;border-top:1px solid #cea35f}
+.lesson-datatype{display:grid;grid-template-columns:7ch minmax(0,1fr);align-items:baseline;gap:12px}
+.lesson-datatype>span{min-width:0}
+.datatype-label{font-family:var(--font-mono);color:var(--color-subheading);white-space:nowrap;overflow-wrap:normal}
+.datatype-int{color:var(--datatype-int)}
+.datatype-float{color:var(--datatype-float)}
+.datatype-double{color:var(--datatype-double)}
+.datatype-string{color:var(--datatype-string)}
+.datatype-boolean{color:var(--datatype-boolean)}
+.lesson-table-wrap{max-width:100%;overflow-x:auto}
+.lesson-table{width:100%;border-collapse:collapse;table-layout:fixed;font:20px/1.2 var(--font-body)}
+.lesson-table th,.lesson-table td{padding:10px;border:1px solid #cea35f;text-align:left;overflow-wrap:anywhere;white-space:pre-line}
+.lesson-table th{background:#f2ebd9;color:var(--color-subheading)}
+.lesson-callout{padding:14px;border:1px solid #cea35f;border-radius:12px;background:#fff7ec}
+.lesson-callout p{margin-top:10px}
+.lesson-callout-warning{border-left:4px solid #c78b00}
+.lesson-callout-success{border-left:4px solid #55923e}
 .activity-panel-assist .activity-panel-body{height:684px;display:flex;flex-direction:column;padding:20px 12px 0}
 .activity-panel-assist .activity-heading{padding-left:12px;min-height:62px;flex-shrink:0}
 .task-goal{display:flex;align-items:center;gap:18px;margin:18px -7px 20px;padding:12px 20px;border:1px solid #cea35f;border-radius:18px;background:#fff7ec}

@@ -4,12 +4,16 @@ import { createExecutionLimits } from './middleware/executionLimits.js'
 import { executeJava, ExecutionError } from './services/executionService.js'
 import { validateExecution } from './validators/executionRequest.js'
 import { executeVariables } from './activities/variablesExecution.js'
+import { executeHealth } from './activities/healthExecution.js'
+import { executeOutput } from './activities/outputExecution.js'
 
 export function createApp(config, dependencies = {}) {
   const limits = createExecutionLimits(config)
   const verify = dependencies.authenticate || authenticate
   const execute = dependencies.executeJava || executeJava
   const variables = dependencies.executeVariables || executeVariables
+  const health = dependencies.executeHealth || executeHealth
+  const output = dependencies.executeOutput || executeOutput
   const server = createServer(async (req, res) => {
     const send = (status, data) => {
       if (res.destroyed) return
@@ -18,7 +22,10 @@ export function createApp(config, dependencies = {}) {
     }
     if (req.url === '/health' && req.method === 'GET') return send(200, { app: 'hello-dunia-server', status: 'ok', javaExecution: 'available', provider: config.provider, configured: Boolean(config.apiKey) || config.provider === 'judge0' })
     const variablesRequest = req.url === '/api/activities/L2P2/executions'
-    if (req.url !== '/api/executions' && !variablesRequest) return send(404, { error: 'not-found' })
+    const healthRequest = req.url === '/api/activities/L3P2/executions'
+    const outputRequest = req.url === '/api/activities/L1P2/executions'
+    const controlledRequest = variablesRequest || healthRequest
+    if (req.url !== '/api/executions' && !controlledRequest && !outputRequest) return send(404, { error: 'not-found' })
     if (req.method !== 'POST') return send(405, { error: 'method-not-allowed' })
     let release
     const controller = new AbortController()
@@ -40,14 +47,14 @@ export function createApp(config, dependencies = {}) {
       let body
       try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')) }
       catch { throw new ExecutionError('invalid-json', 400) }
-      if (variablesRequest && (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length !== 1 || typeof body.mainBody !== 'string')) throw new ExecutionError('invalid-execution-request', 400)
-      const input = validateExecution(variablesRequest ? { sourceCode: body.mainBody } : body, config)
-      const result = variablesRequest ? await variables(input.sourceCode, config, { signal: controller.signal }) : await execute(input, config, { signal: controller.signal })
+      if (controlledRequest && (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length !== 1 || typeof body.mainBody !== 'string')) throw new ExecutionError('invalid-execution-request', 400)
+      const input = validateExecution(controlledRequest ? { sourceCode: body.mainBody } : body, config)
+      const result = variablesRequest ? await variables(input.sourceCode, config, { signal: controller.signal }) : healthRequest ? await health(input.sourceCode, config, { signal: controller.signal }) : outputRequest ? await output(input, config, { signal: controller.signal }) : await execute(input, config, { signal: controller.signal })
       send(200, result)
     } catch (error) {
       // Never log or forward arbitrary fetch errors, credentials or source code.
       if (!(error instanceof ExecutionError) || error.httpStatus >= 500 || error.httpStatus === 403) {
-        console.warn('[execution]', JSON.stringify({ route: variablesRequest ? 'L2P2' : 'java', code: error instanceof ExecutionError ? error.code : 'internal-server-error', upstreamStatus: error instanceof ExecutionError ? error.upstreamStatus : undefined }))
+        console.warn('[execution]', JSON.stringify({ route: variablesRequest ? 'L2P2' : healthRequest ? 'L3P2' : 'java', code: error instanceof ExecutionError ? error.code : 'internal-server-error', upstreamStatus: error instanceof ExecutionError ? error.upstreamStatus : undefined }))
       }
       send(error instanceof ExecutionError ? error.httpStatus : 500, { error: error instanceof ExecutionError ? error.code : 'internal-server-error' })
     } finally { release?.(); res.off('close', disconnect) }

@@ -4,8 +4,14 @@ export const VARIABLE_TYPES = Object.freeze({ avatarX: 'int', avatarY: 'int', av
 export const VARIABLES_STARTER = `${MAIN_PREFIX}        // Declare the five variables here, following Your Task.\n        \n${MAIN_SUFFIX}`
 
 export function mainBodyFromSource(source) {
-  if (!source.startsWith(MAIN_PREFIX) || !source.endsWith(MAIN_SUFFIX)) throw new Error('Keep the Main class and main method unchanged. Edit only inside main().')
-  return source.slice(MAIN_PREFIX.length, -MAIN_SUFFIX.length)
+  // Pasted programs need not reproduce the editor's indentation or final LF.
+  // Normalize rich-text indentation without changing spaces inside literals.
+  const normalized = source.replace(/\r\n?/g, '\n').replace(/^[\t \u00a0]+/gm, indentation => indentation.replace(/\u00a0/g, ' '))
+  if (normalized.startsWith(MAIN_PREFIX) && normalized.endsWith(MAIN_SUFFIX)) return normalized.slice(MAIN_PREFIX.length, -MAIN_SUFFIX.length)
+  const match = normalized.match(/^\s*public\s+class\s+Main\s*\{\s*public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+args\s*\)\s*\{([\s\S]*?)\}\s*\}\s*$/)
+  if (!match) throw new Error('Keep public class Main and public static void main(String[] args). Edit the declarations and output statements inside main().')
+  // The server still parses every body token and rejects extra classes/methods.
+  return match[1].replace(/^\n/, '').replace(/[\t ]+$/, '')
 }
 
 export function variablesStarterCode(source) {

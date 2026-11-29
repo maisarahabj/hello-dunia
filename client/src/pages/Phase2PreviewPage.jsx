@@ -8,12 +8,21 @@ import WorldTray from '../components/home/WorldTray.jsx'
 import { loadLesson } from '../services/lessonService.js'
 import { lessonText } from '../worlds/world-1/level-1/phase-1/phase1Logic.js'
 import VariablesCanvas from '../features/learning/components/VariablesCanvas.jsx'
+import HealthCanvas from '../features/learning/components/HealthCanvas.jsx'
+import { healthMissionsComplete, recordHealthMission } from '../../../shared/healthContract.mjs'
 
 export default function Phase2PreviewPage({ user, activityId = 'L1P2', levelId = 'L1' }) {
   const variables = activityId === 'L2P2'
+  const health = activityId === 'L3P2'
   const [gameState, setGameState] = useState(null)
+  const [running, setRunning] = useState(false)
+  const [missions, setMissions] = useState([])
   const [complete, setComplete] = useState(false)
-  const onValidation = useCallback(result => { if (result?.passed) setComplete(true) }, [])
+  const onValidation = useCallback(result => {
+    if (health) {
+      setMissions(previous => recordHealthMission(previous, result))
+    } else if (result?.passed) setComplete(true)
+  }, [health])
   const { data, error, retry } = useDashboard(user.id)
   const [lesson, setLesson] = useState(null)
   const [lessonError, setLessonError] = useState('')
@@ -32,17 +41,18 @@ export default function Phase2PreviewPage({ user, activityId = 'L1P2', levelId =
   }, [revision, activityId, levelId])
   const level = data?.levels.find(item => item.levelId === levelId)
   function closeHints() { setHintIndex(null); hintButton.current?.focus() }
-  return <LearnerLayout user={user} data={data} className={`activity-layout phase2-layout ${variables ? 'variables-phase2-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
+  return <LearnerLayout user={user} data={data} className={`activity-layout phase2-layout ${variables || health ? 'variables-phase2-layout' : ''} ${health ? 'health-phase2-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
     <span className="phase-badge">PHASE 2</span>
     {data && lesson && level && <>
-      <Phase2Workspace activity={lesson.activity} onGameState={setGameState} onValidation={onValidation} />
+      <Phase2Workspace activity={lesson.activity} completedMissions={missions} onGameState={setGameState} onValidation={onValidation} onRunning={setRunning} />
       <ActivityPanel level={level} activity={lesson.activity} />
       {variables && <VariablesCanvas gameState={gameState} />}
+      {health && <HealthCanvas gameState={gameState} running={running} />}
       <WorldTray compact data={data} expanded={expanded} onToggle={() => setExpanded(!expanded)} onWorldSelect={world => navigate(`/worlds/${world.worldId}`)} />
       <div className="activity-footer">
         <button className="hint-button" ref={hintButton} disabled={!lesson.hints.length} aria-expanded={hintOpen} aria-controls="lesson-hint" onClick={() => setHintIndex(hintOpen ? null : 0)}>NEED HINT?</button>
         <button className="phase-back" onClick={() => navigate(`/activities/${levelId}P1`)}>BACK TO PHASE 1</button>
-        <button className="phase-next" disabled={!variables || !complete} onClick={() => navigate('/worlds/W1')}>NEXT</button>
+        <button className="phase-next" disabled={running || (health ? !healthMissionsComplete(missions) : !complete)} onClick={() => navigate(activityId === 'L1P2' ? '/activities/L2P1' : activityId === 'L2P2' ? '/activities/L3P1' : '/worlds/W1')}>NEXT</button>
       </div>
       {hintOpen && <section className="hint-popover" id="lesson-hint" ref={hintPopover} tabIndex={-1} aria-label="Lesson hints" onKeyDown={event => { if (event.key === 'Escape') closeHints() }}>
         <header><h2 className="type-heading-2">Hint {hintIndex + 1} of {lesson.hints.length}</h2><button aria-label="Close hints" onClick={closeHints}>×</button></header>

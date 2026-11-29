@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ASSETS } from '../../../lib/assets.js'
 import Art from '../../../components/ui/Art.jsx'
+import ContentRenderer from './ContentRenderer.jsx'
+import { normalizeContent } from '../contentBlocks.js'
 import { lessonSteps, lessonText } from '../../../worlds/world-1/level-1/phase-1/phase1Logic.js'
 
 function AssistPanel({ question, setQuestion, messages, setMessages }) {
@@ -24,11 +26,12 @@ function AssistPanel({ question, setQuestion, messages, setMessages }) {
 
 export default function ActivityPanel({ level, activity }) {
   const variables = level.levelId === 'L2'
-  const learnParagraphs = lessonText(activity.learnContent).split(variables ? /\n\s*\n|\n(?=In Java,|Think of a variable)/ : /\n\s*\n/).filter(Boolean)
-  const [tab, setTab] = useState('learn')
+  const hasLessonHeading = normalizeContent(activity.learnContent)[0]?.type === 'heading'
+  const levelIcon = variables ? ASSETS.shared.icons.skills.variables : level.levelId === 'L3' ? ASSETS.shared.icons.skills.typeCastings : ASSETS.shared.icons.skills.inputOutput
+  const [tab, setTab] = useState('task')
   const [question, setQuestion] = useState('')
   const [messages, setMessages] = useState([])
-  const tabs = [['learn', 'LEARN'], ['task', 'YOUR TASK'], ['assist', 'DUNIA ASSIST']]
+  const tabs = [['task', 'YOUR TASK'], ['learn', 'LEARN'], ['assist', 'DUNIA ASSIST']]
   function switchWithKeys(event, index) {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
     event.preventDefault()
@@ -41,8 +44,8 @@ export default function ActivityPanel({ level, activity }) {
       {tabs.map(([value, label], index) => <button key={value} role="tab" id={`lesson-tab-${value}`} aria-selected={tab === value} aria-controls="lesson-panel" tabIndex={tab === value ? 0 : -1} onKeyDown={event => switchWithKeys(event, index)} onClick={() => setTab(value)}>{label}</button>)}
     </div>
     <div className="activity-panel-body" id="lesson-panel" role="tabpanel" aria-labelledby={`lesson-tab-${tab}`}>
-      {!(activity.activityId === 'L2P2' && tab === 'task') && <h1 className="activity-heading type-heading-1">{tab === 'assist' ? <Art src={ASSETS.shared.icons.homepage.assistant} width={47} height={58} naturalWidth={103} /> : <Art src={variables ? ASSETS.shared.icons.skills.variables : ASSETS.shared.icons.skills.inputOutput} width={46} height={45} naturalWidth={variables ? 208 : 207} />}<span>{tab === 'assist' ? 'Dunia Assist' : level.title}</span></h1>}
-      {tab === 'learn' && <div className="lesson-learn"><h2 className="type-heading-2">{activity.title}</h2>{learnParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+      <h1 className="activity-heading type-heading-1">{tab === 'assist' ? <Art src={ASSETS.shared.icons.homepage.assistant} width={47} height={58} naturalWidth={103} /> : <Art src={levelIcon} width={46} height={45} naturalWidth={variables ? 208 : 207} />}<span>{tab === 'assist' ? 'Dunia Assist' : level.title}</span></h1>
+      {tab === 'learn' && <div className="lesson-learn">{!hasLessonHeading && <h2 className="type-heading-2">{activity.title}</h2>}<ContentRenderer content={activity.learnContent} paragraphSeparator={variables ? /\n\s*\n|\n(?=In Java,|Think of a variable)/ : undefined} /></div>}
       {tab === 'task' && <div className="lesson-task">
         <div className="task-goal"><Art src={activity.activityId === 'L2P2' ? ASSETS.shared.icons.homepage.code : ASSETS.shared.icons.homepage.pointer} width={activity.activityId === 'L2P2' ? 40 : 25} height={34} /><p>{activity.taskGoal}</p></div>
         <p className="task-introduction">Follow these steps:</p>

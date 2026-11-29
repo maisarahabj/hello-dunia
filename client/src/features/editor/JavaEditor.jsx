@@ -15,10 +15,12 @@ monaco.editor.defineTheme('hello-dunia', {
   colors: { 'editor.background': '#333333', 'editorGutter.background': '#494949', 'editorLineNumber.foreground': '#EEEEEE', 'editorLineNumber.activeForeground': '#FFFFFF' },
 })
 
-export default function JavaEditor({ initialCode, editorRef, readOnly, onChange, onReady, controlledMain = false }) {
+export default function JavaEditor({ initialCode, editorRef, readOnly, onChange, onReady, onInvalid, controlledMain = false }) {
   const mount = useRef(null)
   const instance = useRef(null)
   const changeHandler = useRef(onChange)
+  const invalidHandler = useRef(onInvalid)
+  useEffect(() => { invalidHandler.current = onInvalid }, [onInvalid])
   useEffect(() => { changeHandler.current = onChange }, [onChange])
   useEffect(() => {
     const editor = monaco.editor.create(mount.current, {
@@ -38,15 +40,17 @@ export default function JavaEditor({ initialCode, editorRef, readOnly, onChange,
       const value = editor.getValue()
       if (controlledMain) {
         try { mainBodyFromSource(value) }
-        catch {
+        catch (error) {
           restoring = true
           editor.getModel().setValue(previous)
           editor.setPosition({ lineNumber: 3, column: 9 })
           restoring = false
+          invalidHandler.current?.(error.message)
           return
         }
       }
       previous = value
+      invalidHandler.current?.('')
       changeHandler.current?.()
     })
     if (controlledMain) editor.setPosition({ lineNumber: 3, column: 9 })

@@ -1,0 +1,218 @@
+[
+  {
+    "removed": "shared/icons/homepage/avatar/front_left.png",
+    "canonical": "shared/characters/avatar/front_left.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/back_left.png",
+    "canonical": "shared/characters/avatar/back_left.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/left.png",
+    "canonical": "shared/characters/avatar/left.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/front_right.png",
+    "canonical": "shared/characters/avatar/front_right.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/back_right.png",
+    "canonical": "shared/characters/avatar/back_right.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/back.png",
+    "canonical": "shared/characters/avatar/back.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/right.png",
+    "canonical": "shared/characters/avatar/right.png"
+  },
+  {
+    "removed": "shared/icons/homepage/avatar/front.png",
+    "canonical": "shared/characters/avatar/front.png"
+  },
+  {
+    "removed": "shared/icons/navigation/nav_bottom/world_1.svg",
+    "canonical": "shared/icons/sidebar/world_1.svg"
+  },
+  {
+    "removed": "shared/icons/navigation/nav_bottom/world_2.svg",
+    "canonical": "shared/icons/sidebar/world_2.svg"
+  },
+  {
+    "removed": "shared/icons/navigation/nav_bottom/world_3.svg",
+    "canonical": "shared/icons/sidebar/world_3.svg"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p1/board_square.png",
+    "canonical": "worlds/world-1/level-2/phase-1/board_square.png"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p1/board_circle.png",
+    "canonical": "worlds/world-1/level-2/phase-1/board_circle.png"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p1/board_tri.png",
+    "canonical": "worlds/world-1/level-2/phase-1/board_tri.png"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p1/board.png",
+    "canonical": "worlds/world-1/level-2/phase-1/board.png"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p1/board_half.png",
+    "canonical": "worlds/world-1/level-2/phase-1/board_half.png"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p2/sky.png",
+    "canonical": "worlds/world-1/level-2/shared/sky.png"
+  },
+  {
+    "removed": "shared/icons/levels/l2_p2/lselect_level.png",
+    "canonical": "worlds/world-1/level-2/shared/lselect_level.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L7.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L7.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L7.png",
+    "canonical": "shared/characters/platformer/L7.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L6.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L6.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L6.png",
+    "canonical": "shared/characters/platformer/L6.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L4.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L4.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L4.png",
+    "canonical": "shared/characters/platformer/L4.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L1.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L1.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L1.png",
+    "canonical": "shared/characters/platformer/L1.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L2.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L2.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L2.png",
+    "canonical": "shared/characters/platformer/L2.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L3.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L3.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L3.png",
+    "canonical": "shared/characters/platformer/L3.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R2.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R2.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R2.png",
+    "canonical": "shared/characters/platformer/R2.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R3.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R3.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R3.png",
+    "canonical": "shared/characters/platformer/R3.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R1.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R1.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R1.png",
+    "canonical": "shared/characters/platformer/R1.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R4.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R4.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R4.png",
+    "canonical": "shared/characters/platformer/R4.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R5.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R5.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R5.png",
+    "canonical": "shared/characters/platformer/R5.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R7.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R7.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R7.png",
+    "canonical": "shared/characters/platformer/R7.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R6.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R6.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R6.png",
+    "canonical": "shared/characters/platformer/R6.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R8.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R8.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R8.png",
+    "canonical": "shared/characters/platformer/R8.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/R9.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/R9.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/R9.png",
+    "canonical": "shared/characters/platformer/R9.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L8.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L8.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L8.png",
+    "canonical": "shared/characters/platformer/L8.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/default.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/default.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/default.png",
+    "canonical": "shared/characters/platformer/default.png"
+  },
+  {
+    "removed": "worlds/world-1/level-2/phase-2/avatar/L9.png",
+    "canonical": "worlds/world-1/level-2/shared/avatar/L9.png"
+  },
+  {
+    "moved": "worlds/world-1/level-2/shared/avatar/L9.png",
+    "canonical": "shared/characters/platformer/L9.png"
+  }
+]

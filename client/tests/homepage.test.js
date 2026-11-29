@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { facingDirection, floorDestination, TILES } from '../src/game/homepage/movement.js'
-import { worldProgress } from '../src/features/progress/dashboardProgress.js'
+import { canOpenActivity, worldProgress } from '../src/features/progress/dashboardProgress.js'
 
 test('movement chooses the correct texture in all eight screen directions', () => {
   for (const [x, y, expected] of [[1, 0, 'right'], [1, 1, 'frontRight'], [0, 1, 'front'], [-1, 1, 'frontLeft'], [-1, 0, 'left'], [-1, -1, 'backLeft'], [0, -1, 'back'], [1, -1, 'backRight']]) {
@@ -33,4 +33,12 @@ test('a level needs every phase completed; playable activities need stored acces
   assert.equal(worldProgress('W1', levels, activities, progress).completed, 0)
   assert.equal(worldProgress('W1', levels, activities, progress).available, true)
   assert.equal(worldProgress('W1', levels, activities, []).available, false)
+})
+
+test('an active released phase becomes available when its stored prerequisite is complete', () => {
+  const activity = { activity_id: 'L3P1', prerequisite_activity_id: 'L2P2', is_active: true }
+  const progress = [{ activityId: 'L2P2', status: 'completed' }, { activityId: 'L3P1', status: 'locked' }]
+  assert.equal(canOpenActivity(activity, progress), true)
+  assert.equal(canOpenActivity({ ...activity, is_active: false }, progress), false)
+  assert.equal(canOpenActivity(activity, []), false)
 })

@@ -12,12 +12,10 @@ import { ASSETS } from '../lib/assets.js'
 ```
 
 The manifest prefixes URLs with Vite's `BASE_URL`, including when the application
-is built for a subdirectory. It includes all 84 unique supplied images and font
-files. Original filenames, dimensions, colours, and transparency are preserved.
-No assets have been moved, renamed, or deleted.
+is built for a subdirectory. Original filenames, dimensions, colours, and transparency are preserved. Exact duplicates were consolidated in November 2026; see `ASSET_CLEANUP.json` for every removed copy and moved frame.
 
 The homepage implementation adds four official Ubuntu Mono/Condensed font files
-and three Figma-exported UI assets (`shared/ui/`). The manifest now contains 91
+and three Figma-exported UI assets (`shared/ui/`). Historically, the manifest contained 91
 entries. The walking revision adds eight generated sheets and the supplied
 `incomplete.svg` reference, bringing the runtime manifest to 100 entries. APNG
 sources remain untouched; their original filename mappings and frame metadata
@@ -39,7 +37,8 @@ and duplicate mappings below describe the initially supplied artwork.
 | `shared.fonts.ubuntu` | Light, regular, medium, bold, and their italic styles |
 | `shared.icons` | Navigation, homepage, skills, progress, world, and character icons |
 | `worlds.shared` | Green progress dot |
-| `worlds.world1.level2.shared` | Sky, platform tile, idle avatar, and movement frames |
+| `worlds.world1.level2.shared` | Sky and platform tile |
+| `shared.characters.platformer` | Shared side-view idle avatar and movement frames |
 | `worlds.world1.level2.phase1` | Matching board and four shape pieces |
 
 The Ubuntu font license remains at
@@ -49,14 +48,17 @@ not install the font in the UI; the shared UI stage will add the appropriate
 
 ## Shared originals and semantic names
 
-The inventory contains 61 PNGs, 44 SVGs, and eight TTFs. Hash comparison identifies
-29 redundant copies. The manifest references one original for each unique asset:
+The current cleanup removed 36 byte-identical image copies after checking file bytes:
 
-| Duplicate files retained on disk | Manifest source |
-|---|---|
-| `shared/icons/homepage/avatar/*.png` | `shared/characters/avatar/*.png` |
-| `worlds/world-1/level-2/phase-2/avatar/*.png` | `worlds/world-1/level-2/shared/avatar/*.png` |
-| `shared/icons/navigation/nav_bottom/world_1.svg` through `world_3.svg` | Matching `shared/icons/sidebar/world_*.svg` |
+- Homepage avatar copies now use `shared/characters/avatar/`.
+- Bottom-navigation world copies now use `shared/icons/sidebar/world_*.svg`.
+- Level 2 matching board/pieces now use `worlds/world-1/level-2/phase-1/`.
+- Level 2 sky/platform now use `worlds/world-1/level-2/shared/`.
+- Both copies of the 18 side-view avatar frames were consolidated into `shared/characters/platformer/`. Reuse `ASSETS.shared.characters.platformer` across levels.
+
+The side-view platformer avatar and the eight-direction homepage avatar serve different scenes; both remain. Font licence copies remain with their respective font families. New Level 3 artwork is preserved, including partial-heart assets pending UI review.
+
+The sidebar key `skills.typeCastings` temporarily reuses the supplied `math_operators.svg` artwork; no replacement icon was supplied.
 
 `shared.icons.homepage.world1` is a different image from
 `shared.icons.worlds.world1`, so both remain in the manifest. Similarly,

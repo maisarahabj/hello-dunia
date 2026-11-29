@@ -6,7 +6,7 @@ const icons = ASSETS.shared.icons
 const worldArt = { W1: ['world1', 207, 'Dunia 1: The Basics'], W2: ['world2', 214, 'Dunia 2: Logic'], W3: ['world3', 259, 'Dunia 3: OOP'] }
 const levelArt = [
   ['inputOutput', 207, 'Intro & Output'], ['variables', 208, 'Variables'],
-  ['operators', 207, 'Math Operators'], ['mathStrings', 207, 'Math & Strings'],
+  ['typeCastings', 207, 'Type Castings'], ['mathStrings', 207, 'Math & Strings'],
   ['boolean', 214, 'Booleans'], ['conditionals', 229, 'If Statements & Switch'],
   ['loops', 229, 'Loops'], ['arrays', 229, 'Arrays'],
   ['oopBasics', 237, 'OOP Basics'], ['constructors', 251, 'Constructors'],

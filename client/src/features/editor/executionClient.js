@@ -22,10 +22,11 @@ const errorMessages = {
 export async function requestJavaExecution(sourceCode, accessToken, { signal, fetchImpl = fetch, activityId } = {}) {
   if (!accessToken) throw new Error(errorMessages['sign-in-required'])
   const variables = activityId === 'L2P2'
-  const body = variables ? { mainBody: mainBodyFromSource(sourceCode) } : { sourceCode }
+  const controlled = variables || activityId === 'L3P2'
+  const body = controlled ? { mainBody: mainBodyFromSource(sourceCode) } : { sourceCode }
   let response
   try {
-    response = await fetchImpl(variables ? '/api/activities/L2P2/executions' : '/api/executions', {
+    response = await fetchImpl(controlled || activityId === 'L1P2' ? `/api/activities/${activityId}/executions` : '/api/executions', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
       body: JSON.stringify(body), signal,
     })
@@ -42,6 +43,6 @@ export async function requestJavaExecution(sourceCode, accessToken, { signal, fe
     error.httpStatus = response.status
     throw error
   }
-  if (!result.status || (!Number.isInteger(result.status.id) && !(variables && result.sourceDiagnostic?.message))) throw new Error('The Java runner returned an incomplete result. Please try again.')
+  if (!result.status || (!Number.isInteger(result.status.id) && !(controlled && result.sourceDiagnostic?.message))) throw new Error('The Java runner returned an incomplete result. Please try again.')
   return result
 }

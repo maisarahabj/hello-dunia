@@ -7,6 +7,7 @@ import './styles/homepage.css'
 import './styles/activity.css'
 import './styles/phase2.css'
 import './styles/variables.css'
+import './styles/casting.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode><App /></StrictMode>

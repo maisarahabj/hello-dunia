@@ -2,7 +2,7 @@
 .variables-layout .activity-panel{top:100px;right:58px;max-height:calc(var(--stage-height) - 190px);display:flex;flex-direction:column}
 .variables-layout .activity-tabs{flex-shrink:0}
 .variables-layout .activity-panel-body{overflow-y:auto;max-height:calc(var(--stage-height) - 229px)}
-.variables-layout .activity-panel-learn .activity-panel-body{min-height:710px}
+.variables-layout .activity-panel-learn .activity-panel-body{min-height:0}
 .variables-layout .activity-panel-assist .activity-panel-body{height:710px;overflow:hidden}
 .variables-layout .activity-footer{right:16px}
 .variables-workspace{position:absolute;left:104px;top:170px;width:774px;height:650px}

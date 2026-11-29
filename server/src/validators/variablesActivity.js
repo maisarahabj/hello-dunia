@@ -7,6 +7,10 @@ const targets = { avatarX: 80, avatarY: 240, avatarName: 'Hello Dunia', moveSpee
 export function validateVariablesActivity(gameState, declarations) {
   const checks = Object.entries(targets).map(([name, expected]) => ({
     name,
+    expectedType: VARIABLE_TYPES[name],
+    actualType: declarations[name],
+    expectedValue: expected,
+    actualValue: gameState?.[name] ?? null,
     typeMatches: declarations[name] === VARIABLE_TYPES[name],
     valueMatches: Boolean(gameState) && (name === 'moveSpeed' ? Math.abs(gameState[name] - expected) <= 0.000001 : gameState[name] === expected),
   }))

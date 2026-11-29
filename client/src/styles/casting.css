@@ -1,0 +1,30 @@
+.casting-layout .phase-badge{left:89px;top:107px}
+.casting-layout .activity-panel{right:58px;top:100px;max-height:calc(var(--stage-height) - 233px);display:flex;flex-direction:column}
+.casting-layout .activity-tabs{flex-shrink:0}
+.casting-layout .activity-panel-body{min-height:0;height:710px;overflow-y:auto}
+.casting-workspace{position:absolute;left:78px;top:225px;width:814px;height:650px}
+.casting-workspace .game-mount,.casting-workspace canvas{width:814px;height:410px;display:block}
+.casting-controls{position:absolute;left:77px;top:564px;display:grid;grid-template-columns:390px 128px 128px;gap:9px}
+.casting-controls input{min-width:0;height:48px;border:3px solid #745100;border-radius:18px;background:#fff;padding:8px 18px;font:700 20px/1 var(--font-mono);color:var(--color-text)}
+.casting-controls input::placeholder{color:#aaa;opacity:1}
+.casting-selector{position:relative}
+.casting-controls button{height:48px;width:128px;border:2px solid #43301f;border-radius:15px;font:700 20px/1 var(--font-mono);color:#fff}
+.casting-select{background:#eca602}
+.casting-replay{background:#7e5800}
+.casting-options{position:absolute;bottom:60px;left:0;display:flex;flex-direction:column;gap:12px}
+.casting-type-float{background:var(--datatype-float)}
+.casting-type-double{background:var(--datatype-double)}
+.casting-type-int{background:var(--datatype-int)}
+.casting-feedback{position:absolute;left:77px;top:430px;width:390px;font:20px/1.3 var(--font-body);color:var(--color-subheading)}
+.casting-feedback code{display:block;margin-top:8px;font:18px/1.4 var(--font-mono)}
+.casting-feedback .casting-error{color:#a32525}
+.casting-missions{position:absolute;left:77px;top:493px;width:390px;padding:0;margin:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;font:16px/1.3 var(--font-mono);color:#67604e}
+.casting-missions .is-complete{color:#386c32}
+.casting-health-hud{position:absolute;inset:20px 18px auto;z-index:2;display:flex;align-items:center;gap:12px;color:#000;font:26px/1.2 var(--font-body)}
+.health-value{white-space:nowrap;flex-shrink:0}
+.health-hearts{display:flex;gap:3px;min-width:0}
+.health-heart{position:relative;display:block;width:30px;height:30px;flex-shrink:0}
+.health-heart>img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.health-preview canvas{object-fit:fill}
+.health-phase2-layout .activity-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(prefers-reduced-motion:reduce){.health-heart>img{transition:none}}

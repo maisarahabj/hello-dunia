@@ -11,3 +11,4 @@
 .type-description-2{font:400 20px/normal var(--font-mono);color:var(--color-text)}
 .type-speech{font:700 24px/normal var(--font-mono);color:#000}
 .type-button{font:700 13px/normal var(--font-mono);color:#fff}
+:root{--datatype-int:#9d73aa;--datatype-float:#55923e;--datatype-double:#76b5cf;--datatype-string:#7e5800;--datatype-boolean:#745100}

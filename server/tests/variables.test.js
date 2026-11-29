@@ -57,6 +57,9 @@ test('render safety and activity correctness are separate', () => {
   assert.equal(validateVariablesActivity(experiment, VARIABLE_TYPES).passed, false)
   assert.equal(validateVariablesActivity(state, VARIABLE_TYPES).passed, true)
   assert.equal(validateVariablesActivity(state, { ...VARIABLE_TYPES, moveSpeed: 'int' }).passed, false)
+  const wrongName = validateVariablesActivity({ ...state, avatarName: 'Dunia' }, VARIABLE_TYPES)
+  assert.equal(wrongName.passed, false)
+  assert.deepEqual(wrongName.checks.filter(check => !check.valueMatches).map(check => [check.name, check.expectedValue, check.actualValue]), [['avatarName', 'Hello Dunia', 'Dunia']])
   for (const bad of [{ ...state, moveSpeed: Infinity }, { ...state, isVisible: 'false' }, { ...state, avatarName: 'two\nlines' }, { ...state, avatarX: -1 }, { ...state, injected: true }]) assert.throws(() => validateGameState(bad))
 })
 

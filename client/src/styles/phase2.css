@@ -28,7 +28,9 @@
 .variables-phase2-layout .activity-panel-body{max-height:376px;min-height:0;scrollbar-color:#7e5800 #fff7ec;scrollbar-width:thin}
 .variables-phase2-layout .activity-panel-assist .activity-panel-body{height:376px}
 .variables-phase2-layout .java-results{flex-basis:160px;min-height:90px}
-.variables-phase2-layout .task-goal{margin-top:-6px}
+.health-task-progress{font:14px/1.3 var(--font-mono);color:#f7dfb1;margin-bottom:12px}
+.health-task-progress ul{display:flex;flex-wrap:wrap;gap:5px 14px;list-style:none;padding:0;margin:6px 0 0}
+.variables-phase2-layout .task-goal{margin:18px 0 20px}
 .variables-game-preview{position:absolute;left:calc(66px + (var(--stage-width) - 66px)*.489);right:51px;top:511px;bottom:55px;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:#9bd9e6}
 .variables-game-preview .game-mount{width:100%;height:calc(100% - 40px);flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .variables-game-preview canvas{width:100%!important;height:100%!important;object-fit:contain;outline-offset:-4px}

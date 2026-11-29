@@ -17,7 +17,7 @@ test('Run sends only code and the session token to our own backend', async () =>
 test('L1P2 remains full-source Java after adding the Variables main-body bridge', async () => {
   const source = 'public class Main { public static void main(String[] args) { System.out.println("hi"); } }'
   const result = await requestJavaExecution(source, 'session-token', { activityId: 'L1P2', fetchImpl: async (url, options) => {
-    assert.equal(url, '/api/executions')
+    assert.equal(url, '/api/activities/L1P2/executions')
     assert.deepEqual(JSON.parse(options.body), { sourceCode: source })
     return new Response(JSON.stringify({ stdout: 'hi\n', status: { id: 3, description: 'Accepted' } }))
   } })

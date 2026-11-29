@@ -2,6 +2,7 @@ import { ASSETS } from '../../../../lib/assets.js'
 import { validateGameState } from '../../../../../../shared/variablesContract.mjs'
 
 const art = ASSETS.worlds.world1.level2.shared
+const avatar = ASSETS.shared.characters.platformer
 
 export function createVariablesScene(Phaser, bridge) {
   return class VariablesScene extends Phaser.Scene {
@@ -9,8 +10,8 @@ export function createVariablesScene(Phaser, bridge) {
     preload() {
       this.load.image('variables-sky', art.sky)
       this.load.image('variables-ground', art.platformTile)
-      this.load.image('variables-idle', art.avatar.idle)
-      for (const direction of ['left', 'right']) for (const [frame, url] of Object.entries(art.avatar[direction])) this.load.image(`variables-${direction}-${frame}`, url)
+      this.load.image('variables-idle', avatar.idle)
+      for (const direction of ['left', 'right']) for (const [frame, url] of Object.entries(avatar[direction])) this.load.image(`variables-${direction}-${frame}`, url)
     }
     create() {
       this.add.image(0, -46, 'variables-sky').setOrigin(0).setDisplaySize(688, 688)
@@ -20,7 +21,7 @@ export function createVariablesScene(Phaser, bridge) {
       this.avatar = this.add.sprite(240, 240, 'variables-idle').setOrigin(.5, 1).setScale(40 / 66)
       this.nameLabel = this.add.text(240, 155, '', { fontFamily: 'Ubuntu Mono', fontSize: '13px', fontStyle: 'bold', color: '#000000' }).setOrigin(.5, 1)
       this.world.add([this.avatar, this.nameLabel])
-      for (const direction of ['left', 'right']) this.anims.create({ key: `variables-walk-${direction}`, frames: Object.keys(art.avatar[direction]).map(frame => ({ key: `variables-${direction}-${frame}` })), frameRate: 10, repeat: -1 })
+      for (const direction of ['left', 'right']) this.anims.create({ key: `variables-walk-${direction}`, frames: Object.keys(avatar[direction]).map(frame => ({ key: `variables-${direction}-${frame}` })), frameRate: 10, repeat: -1 })
       this.left = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.LEFT, false)
       this.right = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.RIGHT, false)
       const canvas = this.game.canvas
