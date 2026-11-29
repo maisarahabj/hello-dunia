@@ -1,0 +1,15 @@
+.variables-layout .phase-badge{left:89px;top:107px}
+.variables-layout .activity-panel{top:100px;right:58px;max-height:calc(var(--stage-height) - 190px);display:flex;flex-direction:column}
+.variables-layout .activity-tabs{flex-shrink:0}
+.variables-layout .activity-panel-body{overflow-y:auto;max-height:calc(var(--stage-height) - 229px)}
+.variables-layout .activity-panel-learn .activity-panel-body{min-height:710px}
+.variables-layout .activity-panel-assist .activity-panel-body{height:710px;overflow:hidden}
+.variables-layout .activity-footer{right:16px}
+.variables-workspace{position:absolute;left:104px;top:170px;width:774px;height:650px}
+.variables-workspace .game-mount,.variables-workspace canvas{width:774px;height:650px;display:block;touch-action:none}
+.matching-keyboard{position:absolute;inset:0;pointer-events:none}
+.matching-keyboard button{position:absolute;background:transparent;border:0;border-radius:14px;padding:0;pointer-events:none}
+.matching-keyboard button:focus-visible,.matching-keyboard button.is-selected{outline:3px dashed #7e5800;outline-offset:5px;background:#ffffff18}
+.matching-feedback{position:absolute;left:70px;right:60px;top:610px;text-align:center;color:#7e5800;font:20px/1.3 var(--font-body);pointer-events:none}
+.matching-feedback.is-complete{color:#386c32;font-weight:700}
+@media(prefers-reduced-motion:reduce){.matching-keyboard button{scroll-behavior:auto}}

@@ -1,7 +1,7 @@
 .art{display:inline-block;position:relative;flex-shrink:0;vertical-align:middle}
 .art>img{position:absolute;left:0;top:0;max-width:none;transform-origin:top left;pointer-events:none}
 .dashboard-viewport{position:relative;width:100%;height:100dvh;overflow:clip;background:#fff8f1;--scene-left:calc((var(--stage-width) - 1308px)/2)}
-.dashboard-stage{position:absolute;left:0;top:0;width:var(--stage-width);height:var(--stage-height);transform:scale(var(--stage-scale));transform-origin:top left;overflow:hidden;background:#fff8f1 url('/assets/shared/backgrounds/bg_grid.png') -130px -1px/1746px 983px no-repeat;color:#434343;font-family:var(--font-body)}
+.dashboard-stage{position:absolute;left:0;top:0;width:var(--stage-width);height:var(--stage-height);transform:scale(var(--stage-scale));transform-origin:top left;overflow:hidden;background:#fff8f1 url('/assets/shared/backgrounds/bg_grid.png') center/cover no-repeat;color:#434343;font-family:var(--font-body)}
 .dashboard-stage p,.dashboard-stage h1,.dashboard-stage h2,.dashboard-stage h3{margin:0;letter-spacing:normal}
 .dashboard-stage button{cursor:pointer}
 .dashboard-stage button:disabled{cursor:not-allowed;opacity:.75}

@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "description": "Hello Dunia FYP monorepo",
   "scripts": {
-    "dev": "npm --prefix client run dev",
+    "dev": "node scripts/dev.mjs",
+    "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
     "lint": "npm --prefix client run lint",
     "test": "npm --prefix client test",

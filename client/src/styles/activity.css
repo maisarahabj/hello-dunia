@@ -30,8 +30,8 @@
 .print-error{grid-column:1/-1;color:#a32525;font:18px/1.2 var(--font-body)}
 .world-tray.compact:not(.expanded){height:50px;bottom:0}
 .world-tray.compact:not(.expanded) .world-cards{display:none}
-.activity-footer{position:absolute;right:18px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:490px;z-index:6}
-.activity-footer button{height:26px;border:1px solid #745100;border-radius:8px;color:#fff;font:700 16px/normal var(--font-mono)}
+.activity-footer{position:absolute;right:18px;bottom:21px;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:490px;z-index:6}
+.activity-footer button{height:25px;border:1px solid #745100;border-radius:8px;color:#fff;font:700 20px/normal var(--font-mono)}
 .hint-button{background:#eca602}
 .phase-next{background:#65a95c}
 .phase-next:disabled{background:#aaa}

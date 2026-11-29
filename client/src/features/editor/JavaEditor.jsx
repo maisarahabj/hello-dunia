@@ -1,0 +1,64 @@
+import { useEffect, useRef } from 'react'
+import * as monaco from 'monaco-editor/editor/editor.api.js'
+import 'monaco-editor/languages/definitions/java/register.js'
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker'
+import { mainBodyFromSource } from '../../../../shared/variablesContract.mjs'
+
+self.MonacoEnvironment = { getWorker: () => new EditorWorker() }
+monaco.editor.defineTheme('hello-dunia', {
+  base: 'vs-dark', inherit: true,
+  rules: [
+    { token: 'keyword', foreground: 'FF7269' },
+    { token: 'string', foreground: 'F7D995' },
+    { token: 'number', foreground: '87D66C' },
+  ],
+  colors: { 'editor.background': '#333333', 'editorGutter.background': '#494949', 'editorLineNumber.foreground': '#EEEEEE', 'editorLineNumber.activeForeground': '#FFFFFF' },
+})
+
+export default function JavaEditor({ initialCode, editorRef, readOnly, onChange, onReady, controlledMain = false }) {
+  const mount = useRef(null)
+  const instance = useRef(null)
+  const changeHandler = useRef(onChange)
+  useEffect(() => { changeHandler.current = onChange }, [onChange])
+  useEffect(() => {
+    const editor = monaco.editor.create(mount.current, {
+      value: initialCode, language: 'java', theme: 'hello-dunia', automaticLayout: true,
+      fontFamily: '"Ubuntu Mono", monospace', fontSize: 20, lineHeight: 29,
+      minimap: { enabled: false }, scrollBeyondLastLine: false, padding: { top: 22, bottom: 16 },
+      glyphMargin: false, lineNumbersMinChars: 3, lineDecorationsWidth: 18, folding: false, renderLineHighlight: 'none',
+      tabSize: 4, insertSpaces: true, ariaLabel: 'Java code editor',
+    })
+    instance.current = editor
+    editorRef.current = editor
+    onReady(true)
+    let previous = initialCode
+    let restoring = false
+    const subscription = editor.onDidChangeModelContent(() => {
+      if (restoring) return
+      const value = editor.getValue()
+      if (controlledMain) {
+        try { mainBodyFromSource(value) }
+        catch {
+          restoring = true
+          editor.getModel().setValue(previous)
+          editor.setPosition({ lineNumber: 3, column: 9 })
+          restoring = false
+          return
+        }
+      }
+      previous = value
+      changeHandler.current?.()
+    })
+    if (controlledMain) editor.setPosition({ lineNumber: 3, column: 9 })
+    return () => {
+      subscription.dispose()
+      const model = editor.getModel()
+      editor.dispose(); model?.dispose()
+      instance.current = null
+      editorRef.current = null
+      onReady(false)
+    }
+  }, [initialCode, editorRef, onReady, controlledMain])
+  useEffect(() => { instance.current?.updateOptions({ readOnly }) }, [readOnly])
+  return <div className="java-editor-mount" ref={mount} />
+}

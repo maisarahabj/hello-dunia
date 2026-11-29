@@ -14,10 +14,9 @@ export default function WorldLevelsPage({ user, worldId }) {
         <h2 className="type-heading-2">{level.title}</h2><p className="type-description">{level.description}</p><span className="level-completion">{level.completed ? 'COMPLETED' : level.available ? 'IN PROGRESS' : 'LOCKED'}</span>
         <div className="level-phase-actions">{data.activities.filter(activity => activity.level_id === level.levelId).map(activity => {
           const record = data.progress.find(item => item.activityId === activity.activity_id)
-          const implemented = activity.activity_id === 'L1P1'
-          const preview = activity.activity_id === 'L1P2'
-          const canOpen = world.isActive && level.isActive && activity.is_active === true && (implemented || preview) && ['completed', 'unlocked'].includes(record?.status)
-          return <button key={activity.activity_id} disabled={!canOpen} onClick={() => navigate(`/activities/${activity.activity_id}`)}>PHASE {activity.phase}{!implemented && !preview ? ' · COMING SOON' : preview ? ' · PREVIEW' : ''}</button>
+          const implemented = ['L1P1', 'L1P2', 'L2P1', 'L2P2'].includes(activity.activity_id)
+          const canOpen = world.isActive && level.isActive && activity.is_active === true && implemented && ['completed', 'unlocked'].includes(record?.status)
+          return <button key={activity.activity_id} disabled={!canOpen} onClick={() => navigate(`/activities/${activity.activity_id}`)}>PHASE {activity.phase}{!implemented ? ' · COMING SOON' : ''}</button>
         })}</div>
       </article>)}</div>
     </section>}

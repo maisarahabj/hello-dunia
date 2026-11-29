@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:java": "node scripts/test-java.js",
+    "test:variables": "node scripts/test-variables.js"
   }
 }

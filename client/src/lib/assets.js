@@ -125,8 +125,8 @@ export const ASSETS = {
     world1: {
       level2: {
         shared: {
-          sky: asset('worlds/world-1/level-2/shared/sky.png'),
-          platformTile: asset('worlds/world-1/level-2/shared/lselect_level.png'),
+          sky: asset('shared/icons/levels/l2_p2/sky.png'),
+          platformTile: asset('shared/icons/levels/l2_p2/lselect_level.png'),
           avatar: {
             idle: asset('worlds/world-1/level-2/shared/avatar/default.png'),
             left: {
@@ -153,12 +153,12 @@ export const ASSETS = {
           },
         },
         phase1: {
-          board: asset('worlds/world-1/level-2/phase-1/board.png'),
+          board: asset('shared/icons/levels/l2_p1/board.png'),
           pieces: {
-            circle: asset('worlds/world-1/level-2/phase-1/board_circle.png'),
-            halfCircle: asset('worlds/world-1/level-2/phase-1/board_half.png'),
-            square: asset('worlds/world-1/level-2/phase-1/board_square.png'),
-            triangle: asset('worlds/world-1/level-2/phase-1/board_tri.png'),
+            circle: asset('shared/icons/levels/l2_p1/board_circle.png'),
+            halfCircle: asset('shared/icons/levels/l2_p1/board_half.png'),
+            square: asset('shared/icons/levels/l2_p1/board_square.png'),
+            triangle: asset('shared/icons/levels/l2_p1/board_tri.png'),
           },
         },
       },
