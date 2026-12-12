@@ -3,7 +3,8 @@ import { normalizeContent } from '../contentBlocks.js'
 const datatypeClasses = { int: 'int', float: 'float', double: 'double', String: 'string', boolean: 'boolean' }
 
 function CodeBlock({ code, language }) {
-  return <pre className="lesson-code" aria-label={`${typeof language === 'string' ? language : 'Java'} code example`}><code>{code}</code></pre>
+  const tokens = String(code ?? '').split(/("(?:[^"\\]|\\.)*"|\b(?:String|if|else|true|false|int|double|float|boolean|public|class|static|void)\b)/g)
+  return <pre className="lesson-code" aria-label={`${typeof language === 'string' ? language : 'Java'} code example`}><code>{tokens.map((token, i) => token.startsWith('"') ? <span key={i} className="java-string">{token}</span> : /^(String|if|else|true|false|int|double|float|boolean|public|class|static|void)$/.test(token) ? <span key={i} className="java-keyword">{token}</span> : token)}</code></pre>
 }
 
 function ContentBlock({ block }) {

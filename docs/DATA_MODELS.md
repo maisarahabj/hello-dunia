@@ -17,7 +17,7 @@ missing game configuration becomes `{}`. Nullable IDs, avatar URLs, progress
 timestamps, and scores stay `null`. Required database values are preserved.
 Scores become numbers, preserving zero; timestamps remain ISO strings.
 `taskSteps` remains text. Global identifiers are preserved: World 2's first level
-is `L5`, even though its asset folder is named `world-2/level-1`.
+is `L5`, and its source and asset folder is named `world-2/level-5`.
 
 ## Service usage
 

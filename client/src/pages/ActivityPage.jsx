@@ -7,14 +7,18 @@ import { useDashboard } from '../features/learning/useDashboard.js'
 import ActivityPanel from '../features/learning/components/ActivityPanel.jsx'
 import MatchingWorkspace from '../features/learning/components/MatchingWorkspace.jsx'
 import CastingWorkspace from '../features/learning/components/CastingWorkspace.jsx'
+import TrafficWorkspace from '../features/learning/components/TrafficWorkspace.jsx'
+import PhaseHeading from '../features/learning/components/PhaseHeading.jsx'
+import { canOpenActivity } from '../features/progress/dashboardProgress.js'
 import { loadLesson } from '../services/lessonService.js'
 import { createPhase1Scene } from '../worlds/world-1/level-1/phase-1/Phase1Scene.js'
 import { acceptedMessage, MAX_MESSAGE_LENGTH, MIN_PRINTED_MESSAGES, lessonText } from '../worlds/world-1/level-1/phase-1/phase1Logic.js'
 
 const gameConfig = { width: 774, height: 741, transparent: true, backgroundColor: undefined, scale: { mode: 0, autoCenter: 0 } }
-export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1' }) {
+export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1', preview = false }) {
   const matching = activityId === 'L2P1'
   const casting = activityId === 'L3P1'
+  const traffic = activityId === 'L6P1'
   const { data, error, retry } = useDashboard(user.id)
   const [lesson, setLesson] = useState(null)
   const [lessonError, setLessonError] = useState('')
@@ -44,8 +48,12 @@ export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1'
     bridge.addEventListener('ready', onReady)
     return () => bridge.removeEventListener('ready', onReady)
   }, [bridge])
-  const complete = matching || casting ? matchingState.complete : history.length >= MIN_PRINTED_MESSAGES
+  const complete = matching || casting || traffic ? matchingState.complete : history.length >= MIN_PRINTED_MESSAGES
   const level = data?.levels.find(item => item.levelId === levelId)
+  const storedComplete = data?.progress.some(item => item.activityId === activityId && item.status === 'completed')
+  const trafficAllowed = !traffic || preview || (data && canOpenActivity({ activity_id: activityId, is_active: lesson?.activity.isActive, prerequisite_activity_id: lesson?.activity.prerequisiteActivityId }, data.progress))
+  const nextActivity = data?.activities.find(item => item.activity_id === `${levelId}P2`)
+  const nextAllowed = !traffic ? complete : !preview && (matchingState.persisted || storedComplete) && nextActivity && canOpenActivity(nextActivity, data.progress.concat(matchingState.persisted ? [{ activityId, status: 'completed' }] : []))
   function print(event) {
     event.preventDefault()
     const text = acceptedMessage(value)
@@ -58,12 +66,12 @@ export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1'
     setInputError('')
   }
   function closeHints() { setHintIndex(null); hintButton.current?.focus() }
-  return <LearnerLayout user={user} data={data} className={`activity-layout ${matching ? 'variables-layout' : casting ? 'casting-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
-    <span className="phase-badge">PHASE 1</span>
-    {data && lesson && level && <>
-      {casting ? <CastingWorkspace onStateChange={setMatchingState} /> : matching ? <MatchingWorkspace gameConfig={lesson.activity.gameConfig} onStateChange={setMatchingState} /> : <div className="greenhouse"><PhaserCanvas sceneFactory={sceneFactory} config={gameConfig} label="Input and output activity greenhouse" /></div>}
+  return <LearnerLayout user={user} data={data} className={`activity-layout ${matching ? 'variables-layout' : casting ? 'casting-layout' : traffic ? 'traffic-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
+    <PhaseHeading phase={1} level={level} />
+    {data && lesson && level && trafficAllowed && <>
+      {traffic ? <TrafficWorkspace gameConfig={lesson.activity.gameConfig} preview={preview} completed={storedComplete} onStateChange={setMatchingState} /> : casting ? <CastingWorkspace onStateChange={setMatchingState} /> : matching ? <MatchingWorkspace gameConfig={lesson.activity.gameConfig} onStateChange={setMatchingState} /> : <div className="greenhouse"><PhaserCanvas sceneFactory={sceneFactory} config={gameConfig} label="Input and output activity greenhouse" /></div>}
       <ActivityPanel level={level} activity={lesson.activity} />
-      {!matching && !casting && <><form className="print-form" onSubmit={print}>
+      {!matching && !casting && !traffic && <><form className="print-form" onSubmit={print}>
         <label className="sr-only" htmlFor="print-message">Message to print, maximum {MAX_MESSAGE_LENGTH} characters</label>
         <input id="print-message" autoComplete="off" placeholder={lesson.activity.gameConfig.ui?.input_placeholder || 'Type a message...'} maxLength={MAX_MESSAGE_LENGTH} value={value} onChange={event => { setValue(event.target.value); setInputError('') }} aria-invalid={Boolean(inputError)} aria-describedby={inputError ? 'print-error' : undefined} />
         <button disabled={!ready}>{lesson.activity.gameConfig.ui?.print_button_label || 'PRINT'}</button>
@@ -74,7 +82,7 @@ export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1'
       <WorldTray compact data={data} expanded={expanded} onToggle={() => setExpanded(!expanded)} onWorldSelect={world => navigate(`/worlds/${world.worldId}`)} />
       <div className="activity-footer">
         <button className="hint-button" ref={hintButton} disabled={!lesson.hints.length} aria-expanded={hintIndex !== null} aria-controls="lesson-hint" onClick={() => setHintIndex(hintIndex === null ? 0 : null)}>NEED HINT?</button>
-        <button className="phase-next" disabled={!complete} onClick={() => navigate(`/activities/${levelId}P2`)}>{lesson.activity.gameConfig.ui?.next_button_label || 'PHASE 2'}</button>
+        <button className="phase-next" disabled={!nextAllowed} onClick={() => navigate(`/activities/${levelId}P2`)}>{lesson.activity.gameConfig.ui?.next_button_label || 'PHASE 2'}</button>
       </div>
       {hintIndex !== null && <section className="hint-popover" id="lesson-hint" ref={hintPopover} tabIndex={-1} aria-label="Lesson hints" onKeyDown={event => { if (event.key === 'Escape') closeHints() }}>
         <header><h2 className="type-heading-2">Hint {hintIndex + 1} of {lesson.hints.length}</h2><button aria-label="Close hints" onClick={closeHints}>×</button></header>
@@ -82,6 +90,7 @@ export default function ActivityPage({ user, activityId = 'L1P1', levelId = 'L1'
         <nav aria-label="Hint pages"><button aria-label="Previous hint" disabled={hintIndex === 0} onClick={() => setHintIndex(index => Math.max(0, index - 1))}>‹</button><span>{hintIndex + 1} / {lesson.hints.length}</span><button aria-label="Next hint" disabled={hintIndex === lesson.hints.length - 1} onClick={() => setHintIndex(index => Math.min(lesson.hints.length - 1, index + 1))}>›</button></nav>
       </section>}
     </>}
+    {data && lesson && !trafficAllowed && <section className="phase-preview" role="status"><h1 className="type-heading-1">Complete the previous activity first</h1><p>L6P1 requires L5P2. That activity is not released yet.</p>{import.meta.env.DEV && <button className="mustard-button" onClick={() => navigate('/dev/activities/L6P1')}>OPEN DEVELOPMENT PREVIEW</button>}</section>}
     {(error || lessonError || !data || !lesson) && <section className="dashboard-status" role={error || lessonError ? 'alert' : 'status'}><h1 className="type-heading-1">{error || lessonError ? 'Unable to load this lesson' : 'Loading your lesson…'}</h1><p>{error || lessonError}</p>{(error || lessonError) && <button className="mustard-button" onClick={() => { retry(); setRevision(value => value + 1) }}>TRY AGAIN</button>}</section>}
   </LearnerLayout>
 }

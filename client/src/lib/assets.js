@@ -143,6 +143,17 @@ export const ASSETS = {
     },
   },
   worlds: {
+    world2: {
+      level6: {
+        phase1: {
+          board: asset('worlds/world-2/level-6/phase-1/isometric_board_new.png'),
+          arrow: asset('worlds/world-2/level-6/phase-1/arrow_magenta_transparent_908x1276.png'),
+          cars: Object.fromEntries(['orange', 'white', 'red', 'green', 'purple', 'pink', 'blue', 'yellow'].map(colour => [colour,
+            Object.fromEntries(['left', 'right'].map(direction => [direction, asset(`worlds/world-2/level-6/phase-1/car/car_${colour}_${direction}.png`)])),
+          ])),
+        },
+      },
+    },
     shared: {
       progressDot: asset('worlds/world-shared/greendot.svg'),
     },

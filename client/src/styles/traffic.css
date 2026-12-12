@@ -1,0 +1,36 @@
+.traffic-layout .phase-badge{left:89px;top:107px}
+.traffic-layout .activity-panel{right:58px;top:100px;max-height:calc(var(--stage-height) - 233px);display:flex;flex-direction:column}
+.traffic-layout .activity-tabs{flex-shrink:0}
+.traffic-layout .activity-panel-body{min-height:0;height:710px;overflow-y:auto}
+.traffic-layout .activity-heading{font-size:32px}
+.traffic-task-title{margin:22px 0 12px!important;color:#745100}
+.traffic-task-steps{margin-top:22px!important;gap:16px}
+.traffic-think{margin:24px 0 10px!important;color:#745100}
+.traffic-completion{margin-top:22px!important;padding:12px;border:1px solid #cea35f;border-radius:10px;background:#fff7ec}
+.traffic-workspace{position:absolute;left:75px;top:120px;width:851px;height:790px;transform:scale(.975);transform-origin:top left}
+.traffic-workspace .game-mount,.traffic-workspace canvas{width:851px;height:757px;display:block}
+.traffic-collection{position:absolute;left:570px;top:0;width:270px;height:225px;border:3px solid #7e5800;border-radius:61px;background:white}
+.traffic-car{position:absolute;width:73px;height:59px;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer}
+.traffic-car img{width:100%;height:100%;object-fit:contain}
+.traffic-car:hover:not(:disabled),.traffic-car:focus-visible{outline:3px solid #c78b00;outline-offset:1px;background:#fff3d7}
+.traffic-car[aria-pressed=true]{box-shadow:inset 0 -3px #c78b00}
+.traffic-workspace .traffic-car:disabled{opacity:1;cursor:wait}
+/* The source art is downsampled smoothly, rather than dropping source pixels. */
+.traffic-car img{image-rendering:auto}
+.traffic-workspace canvas{image-rendering:auto!important}
+.traffic-tv{position:absolute;left:112px;top:252px;width:202px;height:140px;transform:skewY(-26.5deg);transform-origin:top left;color:#102447;pointer-events:none}
+.traffic-tv code{font:17px/25px var(--font-mono);letter-spacing:-.6px;display:block}
+.traffic-code-line{display:block;white-space:pre}
+.traffic-input{margin-bottom:8px}
+.traffic-condition b{color:#29223d;font-weight:700}
+.pseudo-variable{color:#986600}.pseudo-action{color:#296e22}
+.pseudo-colour{color:#25479a}.colour-blue{color:#154dc3}.colour-green{color:#236d21}.colour-yellow{color:#806300}
+.traffic-enter.is-skipped{opacity:.45}
+.traffic-check-status{display:block;font:700 12px/19px var(--font-mono);margin-top:7px}
+.traffic-check-status.state-false{color:#a12820}.traffic-check-status.state-true,.traffic-check-status.state-executed{color:#225f20}
+.traffic-pseudocode-label{display:block;font:9px/15px var(--font-mono);letter-spacing:.8px;color:#54514b}
+.traffic-else-label,.traffic-end-label{position:absolute;font:700 11px var(--font-mono);background:#302f29;color:#fff8e4;border-radius:3px;padding:3px 5px;pointer-events:none}
+.traffic-else-label{left:597px;top:621px}.traffic-end-label{left:264px;top:577px}
+.traffic-feedback{position:absolute;left:44px;top:759px;max-width:760px;color:#a32525;font:18px/1.3 var(--font-mono)}
+.traffic-feedback button{background:#fff3d7;border:1px solid #745100;border-radius:5px;color:#745100;font:16px var(--font-mono)}
+.traffic-layout .lesson-code .java-keyword{color:#723b86}.traffic-layout .lesson-code .java-string{color:#1743a2}

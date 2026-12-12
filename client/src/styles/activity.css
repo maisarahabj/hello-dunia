@@ -1,5 +1,6 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .activity-layout .greenhouse{top:94px}
+.phase-location{position:absolute;left:258px;top:115px;font:400 18px/1 var(--font-mono);color:#434343;z-index:4;white-space:nowrap}
 .phase-badge{position:absolute;left:98px;top:111px;width:135px;height:25px;display:grid;place-items:center;background:#eca602;border:1px solid #745100;border-radius:8px;font:700 20px/1 var(--font-mono);color:#fff;z-index:4}
 .activity-panel{position:absolute;right:56px;top:101px;width:544px;color:#434343}
 .activity-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:39px}

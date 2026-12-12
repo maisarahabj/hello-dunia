@@ -3,6 +3,7 @@ import { navigate } from '../app/router.js'
 import LearnerLayout from '../components/layout/LearnerLayout.jsx'
 import { useDashboard } from '../features/learning/useDashboard.js'
 import ActivityPanel from '../features/learning/components/ActivityPanel.jsx'
+import PhaseHeading from '../features/learning/components/PhaseHeading.jsx'
 import Phase2Workspace from '../features/learning/components/Phase2Workspace.jsx'
 import WorldTray from '../components/home/WorldTray.jsx'
 import { loadLesson } from '../services/lessonService.js'
@@ -42,7 +43,7 @@ export default function Phase2PreviewPage({ user, activityId = 'L1P2', levelId =
   const level = data?.levels.find(item => item.levelId === levelId)
   function closeHints() { setHintIndex(null); hintButton.current?.focus() }
   return <LearnerLayout user={user} data={data} className={`activity-layout phase2-layout ${variables || health ? 'variables-phase2-layout' : ''} ${health ? 'health-phase2-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
-    <span className="phase-badge">PHASE 2</span>
+    <PhaseHeading phase={2} level={level} />
     {data && lesson && level && <>
       <Phase2Workspace activity={lesson.activity} completedMissions={missions} onGameState={setGameState} onValidation={onValidation} onRunning={setRunning} />
       <ActivityPanel level={level} activity={lesson.activity} />

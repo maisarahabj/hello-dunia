@@ -1,0 +1,314 @@
+{
+  "activity": {
+    "activity_id": "L6P1",
+    "level_id": "L6",
+    "prerequisite_activity_id": "L5P2",
+    "title": "Conditional Traffic Controller",
+    "phase": 1,
+    "activity_type": "visual",
+    "learn_content": [
+      {
+        "type": "heading",
+        "text": "Conditional Statements"
+      },
+      {
+        "type": "paragraph",
+        "text": "Java uses conditions to decide which instructions to execute. A condition evaluates to true or false."
+      },
+      {
+        "type": "example",
+        "language": "java",
+        "code": "String car = \"blue\";\nSystem.out.println(car.equals(\"blue\"));",
+        "result": "true"
+      },
+      {
+        "type": "paragraph",
+        "text": ".equals() compares the text inside two Strings. For a red car, car.equals(\"blue\") is false."
+      },
+      {
+        "type": "datatype",
+        "label": "if",
+        "description": "Check the first condition. If true, execute its block."
+      },
+      {
+        "type": "datatype",
+        "label": "else if",
+        "description": "Check another condition only if the previous conditions were false."
+      },
+      {
+        "type": "datatype",
+        "label": "else",
+        "description": "Run the default block when no condition matches. No condition is needed."
+      },
+      {
+        "type": "heading",
+        "text": "Read the TV code"
+      },
+      {
+        "type": "example",
+        "language": "java",
+        "code": "String car = \"green\";\n\nif (car.equals(\"blue\")) {\n    System.out.println(\"Blue lane\");\n} else if (car.equals(\"green\")) {\n    System.out.println(\"Green lane\");\n} else if (car.equals(\"yellow\")) {\n    System.out.println(\"Yellow lane\");\n} else {\n    System.out.println(\"Other colours\");\n}",
+        "result": "Green lane"
+      },
+      {
+        "type": "paragraph",
+        "text": "The condition goes inside parentheses (). Curly braces group the instructions that run when a branch is selected."
+      },
+      {
+        "type": "callout",
+        "variant": "info",
+        "title": "Remember",
+        "text": "Java checks conditions from top to bottom. After the first true condition, the remaining branches are skipped. If none match, else runs."
+      }
+    ],
+    "task_goal": "Explore how Java chooses different execution paths using if, else if and else.",
+    "task_steps": "Choose any car from the collection above the traffic controller.\nWatch which lane the car enters and where it ends up.\nLook at the Java code on the isometric TV screen. Identify the branch that directed your car.\nExplore on your own: select different colours and observe how the same code produces different outcomes.\nTry each of the three matching lanes and a car that has no matching coloured lane to unlock Phase 2.",
+    "task_desc": "One car, different paths.\n\nThe traffic controller directs cars based on their colours. Selecting a car automatically starts its journey. Watch the TV to see which conditions are checked, which branch is selected and which branches are skipped.\n\nWhat happens when you choose a car that has no matching coloured lane?\n\nExplore freely. Visit Learn to connect what you observe to Java.",
+    "starter_code": null,
+    "game_config": {
+      "schema_version": 2,
+      "scene_key": "conditional_traffic_controller",
+      "implementation_status": "proposed_requires_scene_implementation",
+      "ui": {
+        "default_tab": "your_task",
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "next_button_label": "PHASE 2",
+        "show_equivalent_java": true
+      },
+      "input": {
+        "available_car_colours": [
+          "orange",
+          "white",
+          "red",
+          "green",
+          "purple",
+          "pink",
+          "blue",
+          "yellow"
+        ],
+        "selection": "one_car_at_a_time"
+      },
+      "interaction": {
+        "trigger": "car_selected",
+        "activation_button_required": false,
+        "disable_controls_during_animation": true,
+        "allow_repeat_selection": true,
+        "allow_retry": true
+      },
+      "routing": {
+        "evaluation_order": [
+          {
+            "keyword": "if",
+            "colour": "blue",
+            "lane": "blue",
+            "output": "Blue lane"
+          },
+          {
+            "keyword": "else if",
+            "colour": "green",
+            "lane": "green",
+            "output": "Green lane"
+          },
+          {
+            "keyword": "else if",
+            "colour": "yellow",
+            "lane": "yellow",
+            "output": "Yellow lane"
+          },
+          {
+            "keyword": "else",
+            "lane": "other",
+            "output": "Other colours"
+          }
+        ],
+        "strategy": "first_true_else_default",
+        "default_lane_label": "OTHER COLOURS",
+        "default_lane_visual": "black",
+        "common_endpoint": "end_black_block"
+      },
+      "tv": {
+        "display": "isometric_text",
+        "language": "java",
+        "code_template": "String car = \"${selectedColour}\";\n\nif (car.equals(\"blue\")) {\n    System.out.println(\"Blue lane\");\n} else if (car.equals(\"green\")) {\n    System.out.println(\"Green lane\");\n} else if (car.equals(\"yellow\")) {\n    System.out.println(\"Yellow lane\");\n} else {\n    System.out.println(\"Other colours\");\n}",
+        "update_variable_on_selection": true,
+        "show_evaluation_in_order": true,
+        "show_branch_states": [
+          "true",
+          "false",
+          "skipped"
+        ],
+        "else_state": [
+          "executed",
+          "skipped"
+        ],
+        "show_selected_branch": true
+      },
+      "animation": {
+        "start": "car_selected",
+        "route": "selected_branch_then_common_endpoint",
+        "completion_event": "car_arrived_at_endpoint",
+        "highlight_active_route": true
+      },
+      "execution": {
+        "runs_java": false,
+        "mode": "deterministic_simulation",
+        "scope": "fixed_colour_conditions"
+      }
+    },
+    "validation_rules": {
+      "schema_version": 2,
+      "kind": "conditional_branch_exploration",
+      "implementation_status": "specification_not_implemented",
+      "count_scope": "current_activity_attempt",
+      "count_event": "car_arrived_at_endpoint",
+      "required_branches": [
+        "blue",
+        "green",
+        "yellow",
+        "other"
+      ],
+      "require_all_branches": true,
+      "credit_once_per_branch": true,
+      "checkpoint_policy": "none",
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "score": 100
+    },
+    "sequence_no": 1,
+    "is_active": true
+  },
+  "hints": [
+    {
+      "hint_id": "H_L1P1_1",
+      "activity_id": "L1P1",
+      "hint_text": "Find the message field below your avatar. Type a message containing at least one letter, number or symbol.",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L1P1_2",
+      "activity_id": "L1P1",
+      "hint_text": "Typing alone does not display your message. Press PRINT, then look for the speech bubble above your avatar.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L1P1_3",
+      "activity_id": "L1P1",
+      "hint_text": "To complete this activity, print at least two messages. After printing the first, enter another message and press PRINT again. Messages containing only spaces do not count.",
+      "hint_order": 3
+    },
+    {
+      "hint_id": "H_L1P2_1",
+      "activity_id": "L1P2",
+      "hint_text": "Write your output statements inside the braces of main. Surround the text you want to display with double quotation marks.",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L1P2_2",
+      "activity_id": "L1P2",
+      "hint_text": "Check the pattern System.out.println(\"Your message here\");. The message goes inside the parentheses, and the statement ends with a semicolon.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L1P2_3",
+      "activity_id": "L1P2",
+      "hint_text": "Compare your output with Your Task. Use one println statement for each message, with Ready Player One before Hello Dunia. Check capital letters, spaces and extra punctuation.",
+      "hint_order": 3
+    },
+    {
+      "hint_id": "H_L2P1_1",
+      "activity_id": "L2P1",
+      "hint_text": "Look at each block\u2019s value before dragging it. Does it show a whole number, a number with a fractional part, text or a true/false value?",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L2P1_2",
+      "activity_id": "L2P1",
+      "hint_text": "For this matching activity, distinguish the whole-number block from the decimal-number block. Review the int and double examples in Learn, then try their matching slots.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L2P1_3",
+      "activity_id": "L2P1",
+      "hint_text": "Double quotation marks identify the text block. A true or false value without quotation marks represents a logical state. Review String and boolean in Learn, then check any unmatched blocks.",
+      "hint_order": 3
+    },
+    {
+      "hint_id": "H_L2P2_1",
+      "activity_id": "L2P2",
+      "hint_text": "Write the five declarations inside main, above the supplied output lines. Each declaration follows this pattern: dataType variableName = value;",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L2P2_2",
+      "activity_id": "L2P2",
+      "hint_text": "Match each declaration to Your Task. Check the exact names avatarX, avatarY, avatarName, moveSpeed and isVisible. Java treats uppercase and lowercase letters as different. Put quotation marks around text, but not around numbers or true/false values.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L2P2_3",
+      "activity_id": "L2P2",
+      "hint_text": "If you see \u201ccannot find symbol\u201d, check that the named variable is declared above the supplied output lines and spelled consistently. If the program runs but the task is incomplete, compare all five values with Your Task. Complete the starting setup before trying the avatarX experiment.",
+      "hint_order": 3
+    },
+    {
+      "hint_id": "H_L3P1_1",
+      "activity_id": "L3P1",
+      "hint_text": "Enter a whole number or decimal value between 0 and 10. Select a target data type to start the conversion.",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L3P1_2",
+      "activity_id": "L3P1",
+      "hint_text": "Compare DOUBLE and FLOAT with INT. Watch what happens to the fractional part when the target is INT.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L3P1_3",
+      "activity_id": "L3P1",
+      "hint_text": "Try two decimals, including one with a fractional part of at least 0.5. Compare the INT results: does the machine round or truncate? Complete the four conversions in Your Task.",
+      "hint_order": 3
+    },
+    {
+      "hint_id": "H_L3P2_1",
+      "activity_id": "L3P2",
+      "hint_text": "Look at calculatedHealth in the starter code. Declare health using the requested target type, then assign a converted value from calculatedHealth.",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L3P2_2",
+      "activity_id": "L3P2",
+      "hint_text": "An explicit cast places the target type in parentheses before the source variable. Compare the result for 60.5 with the result for 60.9.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L3P2_3",
+      "activity_id": "L3P2",
+      "hint_text": "For the FLOAT run, update the target type and cast. For the final widening run, change the source to int and the target to double. Keep both supplied output statements and follow the four runs in Your Task.",
+      "hint_order": 3
+    },
+    {
+      "hint_id": "H_L6P1_1",
+      "activity_id": "L6P1",
+      "hint_text": "Choose a car and watch its movement. Look at the value of car on the TV screen.",
+      "hint_order": 1
+    },
+    {
+      "hint_id": "H_L6P1_2",
+      "activity_id": "L6P1",
+      "hint_text": "Compare the selected colour with each condition on the TV, starting at if. Notice what happens when a condition becomes true.",
+      "hint_order": 2
+    },
+    {
+      "hint_id": "H_L6P1_3",
+      "activity_id": "L6P1",
+      "hint_text": "Try a colour with no matching lane. Follow the false conditions to else, then explore the other branches.",
+      "hint_order": 3
+    }
+  ]
+}

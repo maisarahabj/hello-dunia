@@ -14,7 +14,7 @@ hello-dunia/
 │   │       ├── shared/         fonts, icons, buttons, backgrounds, characters, audio
 │   │       └── worlds/
 │   │           ├── world-1/    shared + four levels / shared, phase-1, phase-2
-│   │           ├── world-2/    shared + four levels / shared, phase-1, phase-2
+│   │           ├── world-2/    shared + level-5...level-8 / shared, phase-1, phase-2
 │   │           └── world-3/    shared + four levels / shared, phase-1, phase-2
 │   ├── index.html
 │   ├── vite.config.js
@@ -28,7 +28,7 @@ hello-dunia/
 │       ├── game/                PhaserCanvas, createGame, sceneRegistry, shared/
 │       ├── worlds/
 │       │   ├── world-1/         level-1...level-4 / phase-1, phase-2
-│       │   ├── world-2/         level-1...level-4 / phase-1, phase-2
+│       │   ├── world-2/         level-5...level-8 / phase-1, phase-2
 │       │   └── world-3/         level-1...level-4 / phase-1, phase-2
 │       ├── lib/                 public Supabase client + real table names
 │       ├── models/              row shapes / normalisation stubs

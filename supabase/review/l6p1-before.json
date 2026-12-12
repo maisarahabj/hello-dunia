@@ -1,0 +1,168 @@
+{
+  "hints": [
+    {
+      "hint_id": "H_L1P1_1",
+      "hint_text": "Find the message field below your avatar. Type a message containing at least one letter, number or symbol.",
+      "hint_order": 1,
+      "activity_id": "L1P1"
+    },
+    {
+      "hint_id": "H_L1P1_2",
+      "hint_text": "Typing alone does not display your message. Press PRINT, then look for the speech bubble above your avatar.",
+      "hint_order": 2,
+      "activity_id": "L1P1"
+    },
+    {
+      "hint_id": "H_L1P1_3",
+      "hint_text": "To complete this activity, print at least two messages. After printing the first, enter another message and press PRINT again. Messages containing only spaces do not count.",
+      "hint_order": 3,
+      "activity_id": "L1P1"
+    },
+    {
+      "hint_id": "H_L1P2_1",
+      "hint_text": "Write your output statements inside the braces of main. Surround the text you want to display with double quotation marks.",
+      "hint_order": 1,
+      "activity_id": "L1P2"
+    },
+    {
+      "hint_id": "H_L1P2_2",
+      "hint_text": "Check the pattern System.out.println(\"Your message here\");. The message goes inside the parentheses, and the statement ends with a semicolon.",
+      "hint_order": 2,
+      "activity_id": "L1P2"
+    },
+    {
+      "hint_id": "H_L1P2_3",
+      "hint_text": "Compare your output with Your Task. Use one println statement for each message, with Ready Player One before Hello Dunia. Check capital letters, spaces and extra punctuation.",
+      "hint_order": 3,
+      "activity_id": "L1P2"
+    },
+    {
+      "hint_id": "H_L2P1_1",
+      "hint_text": "Look at each block’s value before dragging it. Does it show a whole number, a number with a fractional part, text or a true/false value?",
+      "hint_order": 1,
+      "activity_id": "L2P1"
+    },
+    {
+      "hint_id": "H_L2P1_2",
+      "hint_text": "For this matching activity, distinguish the whole-number block from the decimal-number block. Review the int and double examples in Learn, then try their matching slots.",
+      "hint_order": 2,
+      "activity_id": "L2P1"
+    },
+    {
+      "hint_id": "H_L2P1_3",
+      "hint_text": "Double quotation marks identify the text block. A true or false value without quotation marks represents a logical state. Review String and boolean in Learn, then check any unmatched blocks.",
+      "hint_order": 3,
+      "activity_id": "L2P1"
+    },
+    {
+      "hint_id": "H_L2P2_1",
+      "hint_text": "Write the five declarations inside main, above the supplied output lines. Each declaration follows this pattern: dataType variableName = value;",
+      "hint_order": 1,
+      "activity_id": "L2P2"
+    },
+    {
+      "hint_id": "H_L2P2_2",
+      "hint_text": "Match each declaration to Your Task. Check the exact names avatarX, avatarY, avatarName, moveSpeed and isVisible. Java treats uppercase and lowercase letters as different. Put quotation marks around text, but not around numbers or true/false values.",
+      "hint_order": 2,
+      "activity_id": "L2P2"
+    },
+    {
+      "hint_id": "H_L2P2_3",
+      "hint_text": "If you see “cannot find symbol”, check that the named variable is declared above the supplied output lines and spelled consistently. If the program runs but the task is incomplete, compare all five values with Your Task. Complete the starting setup before trying the avatarX experiment.",
+      "hint_order": 3,
+      "activity_id": "L2P2"
+    }
+  ],
+  "levels": [
+    {
+      "title": "Booleans",
+      "level_id": "L5",
+      "world_id": "W2",
+      "is_active": true,
+      "description": "Represent true or false states",
+      "sequence_no": 1
+    },
+    {
+      "title": "If Statements & Switch",
+      "level_id": "L6",
+      "world_id": "W2",
+      "is_active": true,
+      "description": "Make decisions based on conditions",
+      "sequence_no": 2
+    },
+    {
+      "title": "Loops",
+      "level_id": "L7",
+      "world_id": "W2",
+      "is_active": true,
+      "description": "Repeat actions automatically",
+      "sequence_no": 3
+    },
+    {
+      "title": "Arrays",
+      "level_id": "L8",
+      "world_id": "W2",
+      "is_active": true,
+      "description": "Store multiple values in order",
+      "sequence_no": 4
+    }
+  ],
+  "activities": [
+    {
+      "phase": 2,
+      "title": "CONTENT PENDING — L5P2",
+      "level_id": "L5",
+      "is_active": false,
+      "task_desc": null,
+      "task_goal": null,
+      "task_steps": null,
+      "activity_id": "L5P2",
+      "game_config": null,
+      "sequence_no": 2,
+      "starter_code": null,
+      "activity_type": "code",
+      "learn_content": null,
+      "validation_rules": null,
+      "prerequisite_activity_id": null
+    },
+    {
+      "phase": 1,
+      "title": "CONTENT PENDING — L6P1",
+      "level_id": "L6",
+      "is_active": false,
+      "task_desc": null,
+      "task_goal": null,
+      "task_steps": null,
+      "activity_id": "L6P1",
+      "game_config": null,
+      "sequence_no": 1,
+      "starter_code": null,
+      "activity_type": "visual",
+      "learn_content": null,
+      "validation_rules": null,
+      "prerequisite_activity_id": null
+    },
+    {
+      "phase": 2,
+      "title": "CONTENT PENDING — L6P2",
+      "level_id": "L6",
+      "is_active": false,
+      "task_desc": null,
+      "task_goal": null,
+      "task_steps": null,
+      "activity_id": "L6P2",
+      "game_config": null,
+      "sequence_no": 2,
+      "starter_code": null,
+      "activity_type": "code",
+      "learn_content": null,
+      "validation_rules": null,
+      "prerequisite_activity_id": null
+    }
+  ],
+  "preserved_counts": {
+    "attempts": 16,
+    "profiles": 2,
+    "progress": 48
+  }
+}
