@@ -1,0 +1,1 @@
+update public.activities set is_active=true,game_config=jsonb_set(game_config,'{implementation_status}','"implemented"'::jsonb),validation_rules=jsonb_set(validation_rules,'{implementation_status}','"implemented"'::jsonb) where activity_id='L7P2';

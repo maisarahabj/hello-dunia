@@ -158,6 +158,11 @@ export const ASSETS = {
       progressDot: asset('worlds/world-shared/greendot.svg'),
     },
     world1: {
+      level4: {
+        phase2: {
+          coin: asset('worlds/world-1/level-4/phase-2/coin.png'),
+        },
+      },
       level3: {
         phase1: {
           background: asset('worlds/world-1/level-3/phase-1/l3_p1_bg.png'),

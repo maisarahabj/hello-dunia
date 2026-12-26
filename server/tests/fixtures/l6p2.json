@@ -1,0 +1,445 @@
+{
+  "activity_id": "L6P2",
+  "level_id": "L6",
+  "prerequisite_activity_id": "L6P102",
+  "title": "If Else Statements",
+  "phase": 2,
+  "activity_type": "code",
+  "learn_content": [
+    {
+      "text": "Making decisions with if and else if",
+      "type": "heading"
+    },
+    {
+      "text": "Conditional statements let your program choose what to do based on a condition. In Hello Dunia, your avatar can perform different actions depending on which arrow key you press.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Keyboard buttons as booleans",
+      "type": "heading"
+    },
+    {
+      "text": "Hello Dunia provides three boolean variables to your code. Each is true when its corresponding arrow key is pressed and false otherwise. You do not need to declare them yourself.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "leftButton",
+          "Left arrow pressed"
+        ],
+        [
+          "rightButton",
+          "Right arrow pressed"
+        ],
+        [
+          "upButton",
+          "Up arrow pressed"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Variable",
+        "When true"
+      ]
+    },
+    {
+      "text": "An if condition must be true or false. A boolean already stores one of these values, so you can put its name directly inside the parentheses.",
+      "type": "paragraph"
+    },
+    {
+      "code": "if (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}",
+      "type": "code",
+      "language": "java"
+    },
+    {
+      "text": "If leftButton is true, Java runs the code between the braces. Otherwise, Java skips that block.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Checking another condition",
+      "type": "heading"
+    },
+    {
+      "text": "Use else if when the program should check another condition only if the previous condition was false. Java runs the first matching block in the chain.",
+      "type": "paragraph"
+    },
+    {
+      "code": "if (condition1) {\n    // First action\n} else if (condition2) {\n    // Second action\n} else {\n    // No matching condition\n}",
+      "type": "code",
+      "language": "java"
+    },
+    {
+      "text": "The names condition1 and condition2 are placeholders for boolean conditions. An else block is optional; if no condition is true and there is no else, nothing in the chain runs.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Position and movement",
+      "type": "heading"
+    },
+    {
+      "rows": [
+        [
+          "avatarX",
+          "Horizontal position"
+        ],
+        [
+          "avatarY",
+          "Height above the ground"
+        ],
+        [
+          "avatarSpeed",
+          "Horizontal distance per key press"
+        ],
+        [
+          "jumpHeight",
+          "Height gained when jumping"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Variable",
+        "What it controls"
+      ]
+    },
+    {
+      "text": "Subtracting from avatarX moves your avatar left. Adding to avatarX moves it right. In this activity, increasing avatarY moves the avatar upwards.",
+      "type": "paragraph"
+    },
+    {
+      "text": "The game handles the jump animation and landing. Java calculates the position changes; Hello Dunia applies them to the canvas.",
+      "type": "paragraph"
+    },
+    {
+      "text": "The keyboard booleans are supplied by Hello Dunia. The game handles keyboard input for you; you will learn more about methods and classes in later levels.",
+      "type": "callout",
+      "title": "Remember",
+      "variant": "info"
+    }
+  ],
+  "task_goal": "Control your player's movement using conditional statements.",
+  "task_steps": "Move left\nThe starter code checks whether the left arrow key is pressed. When leftButton is true, subtracting avatarSpeed from avatarX moves your avatar left.\nif (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}\nClick Run, then click inside the game canvas and press the left arrow key. Watch the avatarX value change.\n\nMove right\nAdd an else if condition that checks rightButton. Inside it, increase avatarX by avatarSpeed to move your avatar right.\nClick Run and press the right arrow key to test your code.\n\nJump\nAdd another else if condition that checks upButton. Inside it, increase avatarY by jumpHeight to make your avatar jump.\nClick Run and press the up arrow key to test your code.",
+  "task_desc": "Test your controls\nClick Run, then click inside the game canvas. Try pressing the left, right and up arrow keys to test each movement. Complete all three movements to unlock the next activity.\n\nExplore further\nAfter completing the task, try changing avatarSpeed or jumpHeight. Click Run and observe how the movement changes.",
+  "starter_code": "int avatarX = 0;\nint avatarY = 0;\n\nint avatarSpeed = 5;\nint jumpHeight = 50;\n\nif (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}\n\n// Add controls for moving right and jumping",
+  "game_config": {
+    "ui": {
+      "tab_order": [
+        "your_task",
+        "learn",
+        "dunia_assist"
+      ],
+      "default_tab": "your_task",
+      "objective_labels": [
+        "Move left",
+        "Move right",
+        "Jump"
+      ],
+      "task_desc_source": "activities.task_desc_json",
+      "task_steps_source": "activities.task_steps_json",
+      "show_live_coordinates": true
+    },
+    "hud": {
+      "unchanged": true,
+      "health_unit": "percent",
+      "heart_count": 10,
+      "initial_coins": 8,
+      "initial_health": 45.5
+    },
+    "input": {
+      "focus": "game_canvas",
+      "bindings": {
+        "ArrowUp": "upButton",
+        "ArrowLeft": "leftButton",
+        "ArrowRight": "rightButton"
+      },
+      "key_event": "keydown_edge",
+      "all_other_keys": "all_false_no_movement",
+      "ignore_key_repeat": true,
+      "provided_variables": {
+        "upButton": "boolean",
+        "leftButton": "boolean",
+        "rightButton": "boolean"
+      },
+      "one_input_per_event": true,
+      "ignore_when_editor_focused": true
+    },
+    "reset": {
+      "on_stop": "cancel movement and pending runs; restore initial canvas state and disable active controls until successful Run; preserve code and completion",
+      "on_enter": "initial_canvas_state",
+      "preserve_completion": true
+    },
+    "bridge": {
+      "source": "trusted_java_runner_instrumentation",
+      "bindings": {
+        "avatarX": "player.logicalX",
+        "avatarY": "player.logicalY",
+        "jumpHeight": "player.jumpHeight",
+        "avatarSpeed": "player.horizontalStep"
+      },
+      "local_keypress": "apply verified relative displacement against current logical position, subject to platform bounds and grounded jump",
+      "on_successful_run": "Preserve current position for unchanged coordinate initializer values, even when other code changes. Apply each changed coordinate initializer to that axis only. Apply verified movement changes after successful Run.",
+      "coordinate_compare": "compare initializers from last successfully applied run; do not compare live position",
+      "ignore_stale_run_results": true,
+      "on_invalid_or_failed_run": "retain last successful control mapping and player position; show feedback",
+      "no_hardcoded_key_movement": true,
+      "allow_partial_valid_controls": true,
+      "require_verified_final_runtime_values": true,
+      "apply_only_after_successful_run_and_valid_payload": true,
+      "verify_relative_displacements_for_current_coordinates": true,
+      "derive_relative_displacements_from_verified_java_execution_and_parsed_source": true
+    },
+    "canvas": {
+      "layout": "existing_2d_platformer",
+      "reuse_scene": "avatar_variables",
+      "x_increases": "right",
+      "y_increases": "up",
+      "fixed_camera": true,
+      "ground_y_logical": 0,
+      "allow_double_jump": false,
+      "coordinate_origin": "initial_ground_position",
+      "show_live_coordinates": [
+        "avatarX",
+        "avatarY"
+      ],
+      "preserve_existing_assets": true,
+      "physics_jump_return_to_ground": true,
+      "clamp_horizontal_to_platform_bounds": true,
+      "translate_logical_y_to_phaser_screen_y": true
+    },
+    "editor": {
+      "language": "java",
+      "file_name": "Main.java",
+      "run_button_label": "RUN",
+      "starter_code_source": "activities.starter_code"
+    },
+    "player": {
+      "initial_state": {
+        "avatarX": 0,
+        "avatarY": 0,
+        "jumpHeight": 50,
+        "avatarSpeed": 5
+      },
+      "shooting_enabled": false
+    },
+    "execution": {
+      "run_mode": "compile_then_execute",
+      "runtime_input": "one-hot boolean input for each supported arrow and all false for idle",
+      "source_subset": "parsed integer declarations and safe conditional assignments; reject unsupported constructs with clear feedback",
+      "wrap_snippet_in_main": true,
+      "compile_verify_on_run": true,
+      "requires_backend_runner": true,
+      "partial_controls_allowed": true,
+      "provided_boolean_declarations": "trusted harness; learner does not redeclare",
+      "no_remote_compiler_per_keypress": true
+    },
+    "scene_key": "avatar_if_else_movement",
+    "navigation": {
+      "back_button_label": "BACK TO PHASE 1",
+      "next_button_label": "NEXT",
+      "future_next_activity_id": "L6P202",
+      "next_requires_existing_active_destination": true
+    },
+    "progression": {
+      "auto_advance": false,
+      "preserve_completion": true,
+      "require_all_missions": true,
+      "allow_free_exploration": true,
+      "future_next_activity_id": "L6P202",
+      "do_not_skip_to_next_level": true
+    },
+    "schema_version": 2,
+    "implementation_status": "pending_implementation"
+  },
+  "validation_rules": {
+    "kind": "java_if_else_avatar_movement",
+    "score": 100,
+    "completion": {
+      "future_next_activity_id": "L6P202",
+      "preserve_once_completed": true,
+      "unlock_next_without_navigation": true,
+      "persist_across_runs_and_sessions": true,
+      "do_not_unlock_nonexistent_activity": true,
+      "allow_experimentation_after_completion": true
+    },
+    "count_scope": "current_activity_attempt",
+    "source_check": {
+      "method": "trusted Java parser/compiler and verified harness; never substring matching or learner stdout alone",
+      "required": true,
+      "provided_inputs": [
+        "leftButton",
+        "rightButton",
+        "upButton"
+      ],
+      "required_variables": [
+        {
+          "name": "avatarX",
+          "type": "int"
+        },
+        {
+          "name": "avatarY",
+          "type": "int"
+        },
+        {
+          "name": "avatarSpeed",
+          "type": "int"
+        },
+        {
+          "name": "jumpHeight",
+          "type": "int"
+        }
+      ],
+      "verify_no_unmatched_action": true,
+      "require_relative_calculation": true,
+      "allow_partial_valid_code_execution": true,
+      "require_if_else_if_chain_for_completion": true,
+      "accept_equivalent_valid_relative_expressions": true,
+      "verify_all_input_cases_and_multiple_positions": true
+    },
+    "schema_version": 2,
+    "checkpoint_policy": "none",
+    "required_missions": [
+      {
+        "id": "move_left",
+        "input": "ArrowLeft",
+        "label": "Move left",
+        "expected_relative_change": {
+          "avatarX": "-avatarSpeed",
+          "avatarY": 0
+        },
+        "require_observed_movement": true,
+        "require_verified_condition": "leftButton"
+      },
+      {
+        "id": "move_right",
+        "input": "ArrowRight",
+        "label": "Move right",
+        "expected_relative_change": {
+          "avatarX": "avatarSpeed",
+          "avatarY": 0
+        },
+        "require_observed_movement": true,
+        "require_verified_condition": "rightButton"
+      },
+      {
+        "id": "jump",
+        "input": "ArrowUp",
+        "label": "Jump",
+        "expected_relative_change": {
+          "avatarX": 0,
+          "avatarY": "jumpHeight"
+        },
+        "require_observed_movement": true,
+        "require_verified_condition": "upButton"
+      }
+    ],
+    "require_all_missions": true,
+    "implementation_status": "pending_implementation",
+    "require_compile_success": true,
+    "require_runtime_success": true,
+    "require_learner_interaction": true,
+    "require_valid_bridge_payload": true,
+    "credit_only_after_successful_run": true,
+    "ignore_blocked_movement_and_held_repeat": true
+  },
+  "sequence_no": 3,
+  "is_active": false,
+  "task_steps_json": [
+    {
+      "type": "step",
+      "title": "Move left",
+      "number": 1,
+      "content": [
+        {
+          "text": "The starter code checks whether the left arrow key is pressed. When leftButton is true, subtracting avatarSpeed from avatarX moves your avatar left.",
+          "type": "paragraph"
+        },
+        {
+          "code": "if (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}",
+          "type": "code",
+          "language": "java"
+        },
+        {
+          "text": "Click Run, then click inside the game canvas and press the left arrow key. Watch the avatarX value change.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Move right",
+      "number": 2,
+      "content": [
+        {
+          "text": "Add an else if condition that checks rightButton. Inside it, increase avatarX by avatarSpeed to move your avatar right.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Click Run and press the right arrow key to test your code.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Jump",
+      "number": 3,
+      "content": [
+        {
+          "text": "Add another else if condition that checks upButton. Inside it, increase avatarY by jumpHeight to make your avatar jump.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Click Run and press the up arrow key to test your code.",
+          "type": "paragraph"
+        }
+      ]
+    }
+  ],
+  "task_desc_json": [
+    {
+      "text": "Test your controls",
+      "type": "heading"
+    },
+    {
+      "text": "Click Run, then click inside the game canvas. Try pressing the left, right and up arrow keys to test each movement.",
+      "type": "paragraph"
+    },
+    {
+      "keys": [
+        {
+          "key": "ArrowLeft",
+          "label": "Left",
+          "enabled": true
+        },
+        {
+          "key": "ArrowRight",
+          "label": "Right",
+          "enabled": true
+        },
+        {
+          "key": "ArrowUp",
+          "label": "Jump",
+          "enabled": true
+        },
+        {
+          "key": "ArrowDown",
+          "label": "No action",
+          "enabled": false
+        }
+      ],
+      "type": "keyboard_guide"
+    },
+    {
+      "text": "Complete all three movements to unlock the next activity.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Explore further",
+      "type": "heading"
+    },
+    {
+      "text": "After completing the task, try changing avatarSpeed or jumpHeight. Click Run and observe how the movement changes.",
+      "type": "paragraph"
+    }
+  ]
+}

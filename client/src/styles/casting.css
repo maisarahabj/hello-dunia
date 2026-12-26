@@ -2,9 +2,9 @@
 .casting-layout .activity-panel{right:58px;top:100px;max-height:calc(var(--stage-height) - 233px);display:flex;flex-direction:column}
 .casting-layout .activity-tabs{flex-shrink:0}
 .casting-layout .activity-panel-body{min-height:0;height:710px;overflow-y:auto}
-.casting-workspace{position:absolute;left:78px;top:225px;width:814px;height:650px}
+.casting-workspace{position:absolute;left:78px;top:225px;width:814px;height:690px}
 .casting-workspace .game-mount,.casting-workspace canvas{width:814px;height:410px;display:block}
-.casting-controls{position:absolute;left:77px;top:564px;display:grid;grid-template-columns:390px 128px 128px;gap:9px}
+.casting-controls{position:absolute;left:77px;top:478px;display:grid;grid-template-columns:390px 128px 128px;gap:9px}
 .casting-controls input{min-width:0;height:48px;border:3px solid #745100;border-radius:18px;background:#fff;padding:8px 18px;font:700 20px/1 var(--font-mono);color:var(--color-text)}
 .casting-controls input::placeholder{color:#aaa;opacity:1}
 .casting-selector{position:relative}
@@ -18,13 +18,22 @@
 .casting-feedback{position:absolute;left:77px;top:430px;width:390px;font:20px/1.3 var(--font-body);color:var(--color-subheading)}
 .casting-feedback code{display:block;margin-top:8px;font:18px/1.4 var(--font-mono)}
 .casting-feedback .casting-error{color:#a32525}
-.casting-missions{position:absolute;left:77px;top:493px;width:390px;padding:0;margin:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;font:16px/1.3 var(--font-mono);color:#67604e}
+.casting-missions{position:absolute;left:77px;top:540px;width:410px;padding:0;margin:0;list-style:none;display:grid;grid-template-columns:1fr;gap:9px;font:18px/1.25 var(--font-body);color:#67604e}
 .casting-missions .is-complete{color:#386c32}
 .casting-health-hud{position:absolute;inset:20px 18px auto;z-index:2;display:flex;align-items:center;gap:12px;color:#000;font:26px/1.2 var(--font-body)}
 .health-value{white-space:nowrap;flex-shrink:0}
 .health-hearts{display:flex;gap:3px;min-width:0}
 .health-heart{position:relative;display:block;width:30px;height:30px;flex-shrink:0}
-.health-heart>img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.health-heart>img{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+.stats-preview .health-value{min-width:142px;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+.stats-coin-hud{inset:58px 18px auto}
+.stats-coin{width:30px;height:auto;flex-shrink:0;image-rendering:auto}
 .health-preview canvas{object-fit:fill}
 .health-phase2-layout .activity-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(prefers-reduced-motion:reduce){.health-heart>img{transition:none}}
+.casting-workspace canvas{image-rendering:auto!important}
+
+.casting-missions li{display:flex;align-items:center;gap:12px}
+.casting-missions li>span:first-child{position:relative;display:flex;width:25px;height:25px;flex-shrink:0}
+.casting-missions img{width:100%;height:100%;object-fit:contain}
+.casting-missions .is-complete>span:first-child::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:bold 16px/1 sans-serif;text-shadow:0 1px 2px #355b16}

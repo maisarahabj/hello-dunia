@@ -9,5 +9,8 @@
     "test": "node --test tests/*.test.js",
     "test:java": "node scripts/test-java.js",
     "test:variables": "node scripts/test-variables.js"
+  },
+  "dependencies": {
+    "openai": "7.81.0"
   }
 }

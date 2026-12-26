@@ -1,0 +1,83 @@
+.conditional-workspace{position:absolute;left:75px;top:120px;width:851px;height:790px;transform:scale(.975);transform-origin:top left}
+.conditional-workspace .game-mount,.conditional-workspace canvas{display:block;width:851px!important;height:757px!important;image-rendering:auto!important}
+.conditional-choices{position:absolute;left:391px;top:0;width:298px;height:225px;padding:12px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;border:3px solid #7e5800;border-radius:61px;background:#fff}
+.conditional-choices button{display:flex;align-items:center;justify-content:center;min-width:0;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer}
+.conditional-choices img{width:73px;height:59px;object-fit:contain;image-rendering:auto}
+.conditional-choices button:disabled{cursor:wait;opacity:1}
+.conditional-choices button:focus-visible{outline:3px solid #c78b00;outline-offset:3px}
+.conditional-choices button:hover:not(:disabled){background:#fff3d7}
+.conditional-tv{position:absolute;left:112px;top:252px;width:205px;height:130px;transform:skewY(-28deg);transform-origin:top left;color:#193b82;pointer-events:none}
+.conditional-tv code{display:block;font:18px/30px var(--font-mono);letter-spacing:-.6px}
+.conditional-tv code>span{display:block;white-space:pre}
+.conditional-tv b{font-weight:400;color:#171717}.conditional-tv i{font-style:normal;color:#946500}.conditional-tv em{font-style:normal;color:#154dc3}.conditional-tv strong{font-weight:400;color:#267b20}
+.conditional-tv .branch-colour-green{color:#236d21}.conditional-tv .branch-colour-yellow{color:#806300}.conditional-tv .branch-skipped{opacity:.35}
+.conditional-switch{left:113px;top:220px;width:800px;height:660px;transform:none}
+.conditional-switch .game-mount,.conditional-switch canvas{width:800px!important;height:628px!important}
+.conditional-switch .conditional-choices{left:330px;top:-15px;width:422px;height:104px;display:flex;gap:8px;border-radius:36px;padding:10px 15px}
+.conditional-switch .conditional-choices button{flex:1;min-width:0}
+.conditional-switch .conditional-choices img{width:100%;height:74px;object-fit:contain}
+.conditional-arrow{position:absolute;left:365px;top:125px;width:70px;height:98px;object-fit:contain;pointer-events:none}
+.conditional-if .conditional-arrow{left:508px;top:236px;width:61px;height:86px}
+.conditional-switch .conditional-tv{left:76px;top:190px;width:191px;height:140px}
+.conditional-switch .conditional-tv code{font-size:16px;line-height:26px}
+.conditional-speech{position:absolute;left:465px;transform:translateX(-50%);top:432px;min-width:160px;max-width:260px;padding:8px 18px;border:3px solid #7e5800;border-radius:24px;background:white;color:#111;text-align:center;font:700 21px var(--font-mono)}
+.conditional-error{position:absolute;left:0;top:750px;max-width:760px;color:#a32525;font:18px/1.3 var(--font-mono)}
+@media(max-width:760px){
+ .phase1-layout .conditional-workspace{position:relative;inset:auto;transform:none;width:100%;height:auto;aspect-ratio:851/820;order:2;container-type:inline-size}
+ .phase1-layout .conditional-workspace .game-mount,.phase1-layout .conditional-workspace canvas{width:100%!important;height:auto!important;aspect-ratio:851/757}
+ .phase1-layout .conditional-choices{left:46%;top:0;width:35%;height:27%;padding:1.4cqw 2cqw;gap:.5cqw 1cqw;border-radius:7cqw}
+ .phase1-layout .conditional-choices img{width:100%;height:auto;max-height:7cqw}
+ .phase1-layout .conditional-tv{left:13.2%;top:29.6cqw;width:24%;height:17%;font-size:2cqw}
+ .phase1-layout .conditional-tv code{font-size:2.1cqw;line-height:3.5cqw;letter-spacing:-.06cqw}
+ .phase1-layout .conditional-switch{aspect-ratio:800/760;padding-top:10cqw}
+ .phase1-layout .conditional-switch .game-mount{position:absolute;top:10cqw;aspect-ratio:800/628}
+ .phase1-layout .conditional-switch .conditional-choices{left:41%;top:0;width:53%;height:13%;padding:1cqw 1.8cqw;gap:1cqw;border-radius:4.5cqw}
+ .phase1-layout .conditional-switch .conditional-choices img{height:9cqw;max-height:9cqw}
+ .phase1-layout .conditional-if .conditional-arrow{left:508px;top:236px;width:61px;height:86px}
+.conditional-switch .conditional-tv{left:9.5%;top:33.75cqw;width:24%;height:20%}
+ .phase1-layout .conditional-switch .conditional-tv code{font-size:2cqw;line-height:3.25cqw}
+ .phase1-layout .conditional-arrow{left:45.6%;top:25.6cqw;width:8.75%;height:12.25cqw}
+ .phase1-layout .conditional-speech{left:58.125%;top:64cqw;min-width:20cqw;max-width:34cqw;font-size:2.6cqw;padding:1cqw 2cqw;border-width:2px}
+ .phase1-layout .conditional-error{position:relative;inset:auto;font-size:16px}
+}
+
+@media(max-width:760px){.phase1-layout .conditional-if .conditional-arrow{left:59.7%;top:27.7cqw;width:7.2%;height:10.1cqw}}
+.conditional-playback{position:absolute;left:54%;top:767px;transform:translateX(-50%);display:flex;gap:2px;align-items:center}
+.conditional-playback button{border:0;padding:0;background:transparent;width:56px;height:56px;cursor:pointer}
+.conditional-playback img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.conditional-playback button:disabled{opacity:.5;cursor:default}
+.conditional-playback button:focus-visible{outline:3px solid #c78b00;outline-offset:3px;border-radius:5px}
+.conditional-switch .conditional-playback{left:55%;top:630px}
+@media(max-width:760px){.phase1-layout .conditional-playback{top:90.1cqw;gap:.3cqw}.phase1-layout .conditional-playback button{width:7cqw;height:7cqw;min-width:44px;min-height:44px}.phase1-layout .conditional-switch .conditional-playback{top:90cqw}}
+
+.conditional-back{position:absolute;left:89px;top:151px;width:156px;height:43px;display:grid;grid-template-columns:38px 1fr;align-items:stretch;padding:0;overflow:hidden;border:3px solid #805900;border-radius:14px;background:#eca602;color:white;cursor:pointer;font:700 20px var(--font-mono)}
+.conditional-back>span{display:grid;place-items:center;background:white;color:#111;border-right:3px solid #805900;font-size:26px;line-height:1}
+.conditional-back>strong{display:grid;place-items:center;font:inherit}
+.conditional-back:focus-visible{outline:3px solid #c78b00;outline-offset:3px}
+.conditional-back:disabled{opacity:.6;cursor:wait}
+/* Both syntaxes use the same car palette, board footprint and code container. */
+.conditional-workspace.conditional-switch{left:75px;top:120px;width:851px;height:790px;transform:scale(.975);transform-origin:top left}
+.conditional-switch .game-mount,.conditional-switch canvas{width:851px!important;height:757px!important}
+.conditional-switch .conditional-choices{left:391px;top:0;width:298px;height:225px;padding:12px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;border-radius:61px}
+.conditional-switch .conditional-choices img{width:73px;height:59px}
+.conditional-workspace .conditional-tv{left:5px;top:100px;width:350px;height:auto;min-height:240px;transform:none;padding:32px 12px;border-radius:61px}
+.conditional-workspace .conditional-tv code{font:22px/30px var(--font-mono);letter-spacing:0}
+.conditional-workspace .conditional-tv code>span{padding:0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.decision-current-line{background:white;border:1px solid #cea35f;border-radius:3px}
+.conditional-workspace .conditional-arrow{left:402px;top:220px;width:61px;height:86px}
+.conditional-switch .conditional-playback{left:54%;top:767px}
+@media(max-width:760px){
+ .phase1-layout .conditional-workspace.conditional-switch{position:relative;inset:auto;transform:none;width:100%;height:auto;padding:0;aspect-ratio:851/820}
+ .phase1-layout .conditional-switch .game-mount{position:relative;inset:auto}
+ .phase1-layout .conditional-switch .game-mount,.phase1-layout .conditional-switch canvas{width:100%!important;height:auto!important;aspect-ratio:851/757}
+ .phase1-layout .conditional-workspace .conditional-tv{left:.6%;top:11.75cqw;width:41%;min-height:28cqw;padding:3.7cqw 1.4cqw;border-radius:7cqw;height:auto}
+ .phase1-layout .conditional-workspace .conditional-tv code{font-size:2.6cqw;line-height:3.5cqw}
+ .phase1-layout .conditional-workspace .conditional-tv code>span{padding:0 1cqw}
+ .phase1-layout .conditional-switch .conditional-choices{left:46%;top:0;width:35%;height:27%;padding:1.4cqw 2cqw;display:grid;gap:.5cqw 1cqw;border-radius:7cqw}
+ .phase1-layout .conditional-switch .conditional-choices img{width:100%;height:auto;max-height:7cqw}
+ .phase1-layout .conditional-workspace .conditional-arrow{left:47.2%;top:25.85cqw;width:7.2%;height:10.1cqw}
+ .phase1-layout .conditional-switch .conditional-playback{top:90.1cqw}
+}
+
+/* Keep navigation above the transparent Phaser canvas hit area. */
+.operators-layout .conditional-back{z-index:4}

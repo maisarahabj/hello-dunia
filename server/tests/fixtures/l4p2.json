@@ -1,0 +1,20 @@
+{
+  "activity_id": "L4P2", "level_id": "L4", "phase": 2, "activity_type": "code", "is_active": true,
+  "prerequisite_activity_id": "L4P103", "title": "Arithmetic Operators",
+  "starter_code": "double health = 2.5;\nint coins = 8;\n\n// Write your code below",
+  "task_goal": "Change Your Player's Stats",
+  "game_config": {
+    "hud": { "fill_mode": "left_to_right_mask", "max_health": 10, "heart_count": 10, "initial_coins": 8, "initial_health": 2.5 },
+    "editor": { "run_button_label": "RUN" }, "navigation": { "next_button_label": "NEXT" }, "schema_version": 2
+  },
+  "validation_rules": {
+    "kind": "java_arithmetic_stats", "score": 100, "numeric_tolerance": 0.000001,
+    "source_check": {
+      "required": true, "reject_hardcoded_results": true, "require_original_unchanged": true,
+      "required_declarations": [
+        { "name": "newHealth", "type": "double", "expected": 3.5, "operator": "+", "initializer_references": "health" },
+        { "name": "newCoins", "type": "int", "expected": 7, "operator": "-", "initializer_references": "coins" }
+      ]
+    }
+  }
+}

@@ -41,7 +41,7 @@ export default function LearnerLayout({ user, data, className = '', children }) 
       {children}
       {skills && data && <SkillsPanel data={data} onClose={() => setSkills(false)} onLevelSelect={level => {
         setSkills(false)
-        navigate(['L1', 'L2', 'L3'].includes(level.levelId) ? `/activities/${level.levelId}P1` : `/worlds/${level.worldId}`)
+        navigate(level.levelId === 'L4' ? '/activities/L4P101' : level.levelId === 'L6' ? '/activities/L6P101' : ['L1', 'L2', 'L3', 'L5', 'L7', 'L8'].includes(level.levelId) ? `/activities/${level.levelId}P1` : `/worlds/${level.worldId}`)
       }} />}
     </div>
     <dialog className="home-dialog" ref={dialog} onClose={() => setNotice(null)} aria-labelledby="notice-title">

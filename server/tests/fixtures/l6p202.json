@@ -1,0 +1,587 @@
+{
+  "phase": 2,
+  "title": "Switch Statements",
+  "level_id": "L6",
+  "is_active": false,
+  "task_desc": "Previously, you used if and else if to control your player. Now, let's achieve the same movements using switch!\n\nHello Dunia provides a String variable called keyPressed that stores which arrow key you press.\n\nTest your controls\n\nClick Run, then click inside the game canvas. Try pressing the left, right, up and down arrow keys.\n\nComplete all four objectives to unlock the next activity.\n\nExplore further\n\nWhat happens if you change avatarSpeed or jumpHeight?\n\nTry removing a break statement. Run your code and observe what happens when you press the corresponding arrow key.",
+  "task_goal": "Control your player's movement using a switch statement.",
+  "task_steps": "Move left — The left movement is already written for you. — When you press the left arrow key, keyPressed stores \"left\". Java runs the matching case and moves your player to the left. — Click Run and try pressing the left arrow key.\nMove right — Add a new case for \"right\". Increase avatarX by avatarSpeed to move your player to the right. — Remember to end your case with break.\nJump — Add another case for \"up\". Increase avatarY by jumpHeight to make your player jump. — End this case with break too.\nHandle other keys — Add a default case for keys that do not match any of your cases. — Your player should remain in the same position.",
+  "activity_id": "L6P202",
+  "game_config": {
+    "ui": {
+      "tab_order": [
+        "your_task",
+        "learn",
+        "dunia_assist"
+      ],
+      "default_tab": "your_task",
+      "objective_labels": [
+        "Move left",
+        "Move right",
+        "Jump",
+        "Test default"
+      ],
+      "task_desc_source": "activities.task_desc_json",
+      "task_steps_source": "activities.task_steps_json",
+      "show_live_coordinates": true
+    },
+    "hud": {
+      "unchanged": true,
+      "health_unit": "percent",
+      "heart_count": 10,
+      "initial_coins": 8,
+      "initial_health": 45.5
+    },
+    "input": {
+      "focus": "game_canvas",
+      "bindings": {
+        "ArrowUp": "up",
+        "ArrowDown": "down",
+        "ArrowLeft": "left",
+        "ArrowRight": "right"
+      },
+      "key_event": "keydown_edge",
+      "all_other_keys": "ignore physical keys outside the four arrows; verify additional unmatched string in backend; no movement expected from unmatched input for completion",
+      "case_sensitive": true,
+      "ignore_key_repeat": true,
+      "provided_variables": {
+        "keyPressed": "String"
+      },
+      "one_input_per_event": true,
+      "dispatch_down_for_default": true,
+      "ignore_when_editor_focused": true
+    },
+    "reset": {
+      "on_stop": "cancel movement and pending runs; restore initial canvas state and disable active controls until successful Run; preserve code and completion",
+      "on_enter": "fresh initial_canvas_state; do not carry over previous activity position or attributes",
+      "preserve_completion": true
+    },
+    "bridge": {
+      "source": "trusted_java_runner_instrumentation",
+      "bindings": {
+        "avatarX": "player.logicalX",
+        "avatarY": "player.logicalY",
+        "jumpHeight": "player.jumpHeight",
+        "avatarSpeed": "player.horizontalStep"
+      },
+      "fallthrough": {
+        "enabled": true,
+        "show_executed_case_trace": true,
+        "never_invent_intermediate_trace": true,
+        "preserve_verified_final_java_result": true,
+        "allow_successful_run_even_if_objective_wrong": true,
+        "animate_intermediate_assignments_if_supported": true,
+        "avoid_per_assignment_clamp_changing_net_result": true
+      },
+      "default_input": "ArrowDown must dispatch keyPressed=down even when no movement occurs",
+      "local_keypress": "apply trusted verified switch result for current logical position; clamp final horizontal displacement to platform bounds; apply grounded jump rules; show verified executed cases including fall-through",
+      "on_successful_run": "Preserve current position for unchanged coordinate initializer values, even when other code changes. Apply each changed coordinate initializer to that axis only. Apply verified movement changes after successful Run.",
+      "coordinate_compare": "compare initializers from last successfully applied run; do not compare live position",
+      "ignore_stale_run_results": true,
+      "on_invalid_or_failed_run": "retain last successful control mapping and player position; show feedback",
+      "no_hardcoded_key_movement": true,
+      "require_verified_case_trace": true,
+      "allow_partial_valid_controls": true,
+      "verify_additional_unmatched_value": true,
+      "require_verified_final_runtime_values": true,
+      "apply_only_after_successful_run_and_valid_payload": true,
+      "verify_relative_displacements_for_current_coordinates": true,
+      "derive_relative_displacements_from_verified_java_execution_and_parsed_source": true
+    },
+    "canvas": {
+      "layout": "existing_2d_platformer",
+      "reuse_scene": "avatar_variables",
+      "x_increases": "right",
+      "y_increases": "up",
+      "fixed_camera": true,
+      "ground_y_logical": 0,
+      "allow_double_jump": false,
+      "coordinate_origin": "initial_ground_position",
+      "show_live_coordinates": [
+        "avatarX",
+        "avatarY"
+      ],
+      "preserve_existing_assets": true,
+      "physics_jump_return_to_ground": true,
+      "reuse_movement_controller_from": "L6P2",
+      "clamp_horizontal_to_platform_bounds": true,
+      "translate_logical_y_to_phaser_screen_y": true
+    },
+    "editor": {
+      "language": "java",
+      "file_name": "Main.java",
+      "run_button_label": "RUN",
+      "starter_code_source": "activities.starter_code"
+    },
+    "player": {
+      "initial_state": {
+        "avatarX": 0,
+        "avatarY": 0,
+        "jumpHeight": 50,
+        "avatarSpeed": 5
+      },
+      "shooting_enabled": false,
+      "fresh_state_on_enter": true
+    },
+    "execution": {
+      "run_mode": "compile_then_execute",
+      "runtime_input": "one String keyPressed per event; left, right, up, down; also test an additional unmatched value",
+      "source_subset": "parsed integer declarations and traditional colon-style switch with String case labels, break, default and safe arithmetic assignments; reject unsupported constructs clearly",
+      "wrap_snippet_in_main": true,
+      "compile_verify_on_run": true,
+      "requires_backend_runner": true,
+      "do_not_auto_insert_break": true,
+      "partial_controls_allowed": true,
+      "preserve_java_fallthrough": true,
+      "provided_string_declaration": "trusted harness; learner does not redeclare keyPressed",
+      "no_remote_compiler_per_keypress": true,
+      "allow_missing_break_when_valid_java": true
+    },
+    "scene_key": "avatar_switch_movement",
+    "navigation": {
+      "next_activity_id": "L7P1",
+      "back_button_label": "BACK",
+      "next_button_label": "NEXT",
+      "previous_activity_id": "L6P2",
+      "next_requires_existing_active_destination": true
+    },
+    "progression": {
+      "auto_advance": false,
+      "next_activity_id": "L7P1",
+      "preserve_completion": true,
+      "require_all_missions": true,
+      "allow_free_exploration": true,
+      "live_prerequisite_change_deferred_until_phase2_ready": true
+    },
+    "schema_version": 2,
+    "implementation_status": "pending_implementation"
+  },
+  "sequence_no": 4,
+  "starter_code": "int avatarX = 0;\nint avatarY = 0;\n\nint avatarSpeed = 5;\nint jumpHeight = 50;\n\nswitch (keyPressed) {\n    case \"left\":\n        avatarX = avatarX - avatarSpeed;\n        break;\n\n    // Add the remaining cases\n}",
+  "activity_type": "code",
+  "learn_content": [
+    {
+      "text": "Another way to make decisions",
+      "type": "heading"
+    },
+    {
+      "text": "Remember how you used if and else if to check which button was pressed? A switch statement allows you to compare one value against several possible matches.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Instead of checking three separate boolean variables, we can check one variable that stores the pressed key.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Understanding keyboard input",
+      "type": "heading"
+    },
+    {
+      "text": "Hello Dunia provides a String variable called keyPressed.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "Left",
+          "\"left\""
+        ],
+        [
+          "Right",
+          "\"right\""
+        ],
+        [
+          "Up",
+          "\"up\""
+        ],
+        [
+          "Down",
+          "\"down\""
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Arrow key",
+        "Value stored"
+      ]
+    },
+    {
+      "text": "You do not need to declare this variable yourself. Hello Dunia updates it based on your keyboard input.",
+      "type": "paragraph"
+    },
+    {
+      "text": "How switch works",
+      "type": "heading"
+    },
+    {
+      "code": "switch (keyPressed) {\n    case \"left\":\n        avatarX = avatarX - avatarSpeed;\n        break;\n}",
+      "type": "code",
+      "language": "java"
+    },
+    {
+      "text": "The switch checks the value stored in keyPressed. If it matches \"left\", Java runs the code under that case.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Understanding the keywords",
+      "type": "heading"
+    },
+    {
+      "rows": [
+        [
+          "switch",
+          "Specifies the value to check."
+        ],
+        [
+          "case",
+          "Specifies a possible matching value."
+        ],
+        [
+          "break",
+          "Exits the switch statement."
+        ],
+        [
+          "default",
+          "Handles values with no matching case."
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Keyword",
+        "What it does"
+      ]
+    },
+    {
+      "text": "Why do we need break?",
+      "type": "heading"
+    },
+    {
+      "text": "A break statement tells Java to exit the switch after completing an action. Without break, Java continues running the code in the following case, if one exists, even if that case does not match the original value.",
+      "type": "paragraph"
+    },
+    {
+      "text": "This behaviour is called fall-through. For example, your player might move left and then perform another movement when you only pressed one key.",
+      "type": "paragraph"
+    },
+    {
+      "text": "What is default?",
+      "type": "heading"
+    },
+    {
+      "text": "Remember the default lane in the animal activity? When none of the cases match, Java runs the default block, if one is present.",
+      "type": "paragraph"
+    },
+    {
+      "code": "default:\n    break;",
+      "type": "code",
+      "language": "java"
+    },
+    {
+      "text": "In this activity, we do not want any movement when an unmatched key is pressed. We can leave the default case without a movement instruction.",
+      "type": "paragraph"
+    },
+    {
+      "text": "If/Else vs Switch",
+      "type": "heading"
+    },
+    {
+      "text": "Both structures allow your program to make decisions.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "Checks boolean conditions.",
+          "Matches one value against cases."
+        ],
+        [
+          "Uses if and else if.",
+          "Uses case."
+        ],
+        [
+          "Uses else when nothing matches.",
+          "Uses default when nothing matches."
+        ],
+        [
+          "Can check ranges and complex conditions.",
+          "Useful for specific matching values."
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "If/Else",
+        "Switch"
+      ]
+    },
+    {
+      "text": "Use switch when you have several possible values to match, such as keyboard buttons. Use if/else when you need to check conditions such as whether your player's health is greater than zero.",
+      "type": "paragraph"
+    }
+  ],
+  "task_desc_json": [
+    {
+      "text": "Previously, you used if and else if to control your player. Now, let's achieve the same movements using switch!",
+      "type": "paragraph"
+    },
+    {
+      "text": "Hello Dunia provides a String variable called keyPressed that stores which arrow key you press.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Test your controls",
+      "type": "heading"
+    },
+    {
+      "text": "Click Run, then click inside the game canvas. Try pressing the left, right, up and down arrow keys.",
+      "type": "paragraph"
+    },
+    {
+      "keys": [
+        {
+          "key": "ArrowLeft",
+          "label": "Left",
+          "enabled": true
+        },
+        {
+          "key": "ArrowRight",
+          "label": "Right",
+          "enabled": true
+        },
+        {
+          "key": "ArrowUp",
+          "label": "Jump",
+          "enabled": true
+        },
+        {
+          "key": "ArrowDown",
+          "label": "Default (no movement)",
+          "enabled": true
+        }
+      ],
+      "type": "keyboard_guide"
+    },
+    {
+      "text": "Complete all four objectives to unlock the next activity.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Explore further",
+      "type": "heading"
+    },
+    {
+      "text": "What happens if you change avatarSpeed or jumpHeight?",
+      "type": "paragraph"
+    },
+    {
+      "text": "Try removing a break statement. Run your code and observe what happens when you press the corresponding arrow key.",
+      "type": "paragraph"
+    }
+  ],
+  "task_steps_json": [
+    {
+      "type": "step",
+      "title": "Move left",
+      "number": 1,
+      "content": [
+        {
+          "text": "The left movement is already written for you.",
+          "type": "paragraph"
+        },
+        {
+          "code": "switch (keyPressed) {\n    case \"left\":\n        avatarX = avatarX - avatarSpeed;\n        break;\n}",
+          "type": "code",
+          "language": "java"
+        },
+        {
+          "text": "When you press the left arrow key, keyPressed stores \"left\". Java runs the matching case and moves your player to the left.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Click Run and try pressing the left arrow key.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Move right",
+      "number": 2,
+      "content": [
+        {
+          "text": "Add a new case for \"right\". Increase avatarX by avatarSpeed to move your player to the right.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Remember to end your case with break.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Jump",
+      "number": 3,
+      "content": [
+        {
+          "text": "Add another case for \"up\". Increase avatarY by jumpHeight to make your player jump.",
+          "type": "paragraph"
+        },
+        {
+          "text": "End this case with break too.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Handle other keys",
+      "number": 4,
+      "content": [
+        {
+          "text": "Add a default case for keys that do not match any of your cases.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Your player should remain in the same position.",
+          "type": "paragraph"
+        }
+      ]
+    }
+  ],
+  "validation_rules": {
+    "kind": "java_switch_avatar_movement",
+    "score": 100,
+    "completion": {
+      "next_activity_id": "L7P1",
+      "preserve_once_completed": true,
+      "unlock_next_without_navigation": true,
+      "persist_across_runs_and_sessions": true,
+      "live_prerequisite_change_deferred": true,
+      "do_not_unlock_nonexistent_activity": true,
+      "allow_experimentation_after_completion": true
+    },
+    "count_scope": "current_successfully_verified_code_version_until_completion",
+    "source_check": {
+      "method": "trusted Java parser/compiler and verified harness; never substring matching or learner stdout alone",
+      "required": true,
+      "provided_inputs": [
+        "keyPressed"
+      ],
+      "required_variables": [
+        {
+          "name": "avatarX",
+          "type": "int"
+        },
+        {
+          "name": "avatarY",
+          "type": "int"
+        },
+        {
+          "name": "avatarSpeed",
+          "type": "int"
+        },
+        {
+          "name": "jumpHeight",
+          "type": "int"
+        }
+      ],
+      "provided_input_types": {
+        "keyPressed": "String"
+      },
+      "require_switch_selector": "keyPressed",
+      "require_explicit_default": true,
+      "verify_no_unmatched_action": true,
+      "require_verified_case_trace": true,
+      "require_explicit_case_labels": [
+        "left",
+        "right",
+        "up"
+      ],
+      "require_relative_calculation": true,
+      "allow_partial_valid_code_execution": true,
+      "require_break_for_each_movement_case": true,
+      "accept_equivalent_valid_relative_expressions": true,
+      "allow_valid_java_fallthrough_for_exploration": true,
+      "verify_all_input_cases_and_multiple_positions": true,
+      "disallow_explicit_down_case_for_default_credit": true,
+      "require_traditional_switch_case_for_completion": true,
+      "require_no_fallthrough_for_correct_movement_credit": true,
+      "require_default_reached_for_down_and_additional_unmatched_value": true
+    },
+    "schema_version": 2,
+    "checkpoint_policy": "none",
+    "required_missions": [
+      {
+        "id": "move_left",
+        "input": "ArrowLeft",
+        "label": "Move left",
+        "require_verified_case": "left",
+        "require_no_fallthrough": true,
+        "expected_relative_change": {
+          "avatarX": "-avatarSpeed",
+          "avatarY": 0
+        },
+        "require_observed_movement": true,
+        "require_case_exit_with_break": true,
+        "require_positive_movement_setting": true
+      },
+      {
+        "id": "move_right",
+        "input": "ArrowRight",
+        "label": "Move right",
+        "require_verified_case": "right",
+        "require_no_fallthrough": true,
+        "expected_relative_change": {
+          "avatarX": "avatarSpeed",
+          "avatarY": 0
+        },
+        "require_observed_movement": true,
+        "require_case_exit_with_break": true,
+        "require_positive_movement_setting": true
+      },
+      {
+        "id": "jump",
+        "input": "ArrowUp",
+        "label": "Jump",
+        "require_verified_case": "up",
+        "require_no_fallthrough": true,
+        "expected_relative_change": {
+          "avatarX": 0,
+          "avatarY": "jumpHeight"
+        },
+        "require_observed_movement": true,
+        "require_case_exit_with_break": true,
+        "require_positive_movement_setting": true
+      },
+      {
+        "id": "test_default",
+        "input": "ArrowDown",
+        "label": "Test default",
+        "expected_relative_change": {
+          "avatarX": 0,
+          "avatarY": 0
+        },
+        "require_explicit_default": true,
+        "require_grounded_stable_test": true,
+        "require_observed_no_movement": true,
+        "require_verified_default_reached": true,
+        "require_no_matching_explicit_case": true,
+        "require_no_movement_assignments_changing_coordinates": true
+      }
+    ],
+    "require_all_missions": true,
+    "implementation_status": "pending_implementation",
+    "require_compile_success": true,
+    "require_runtime_success": true,
+    "require_learner_interaction": true,
+    "require_valid_bridge_payload": true,
+    "ignore_failed_runs_for_credit": true,
+    "credit_only_after_successful_run": true,
+    "ignore_blocked_movement_and_held_repeat": true,
+    "preserve_incomplete_credit_on_unchanged_run": true,
+    "require_verified_actual_keyboard_event_for_each_mission": true,
+    "require_all_behaviours_correct_in_same_successful_code_version": true,
+    "reset_incomplete_mission_credit_on_changed_successful_code_version": true
+  },
+  "prerequisite_activity_id": "L6P2"
+}

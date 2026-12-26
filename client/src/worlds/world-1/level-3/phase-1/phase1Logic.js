@@ -2,11 +2,12 @@ export const CASTING_MISSIONS = [
   { id: 'widen_int_to_double', label: 'Whole number → double' },
   { id: 'decimal_to_float', label: 'Decimal → float' },
   { id: 'decimal_to_int', label: 'Decimal → int' },
+  { id: 'truncation_not_rounding', label: 'New .5+ → int' },
 ]
 
 export function convertNumber(input, target) {
   const text = input.trim()
-  if (!/^\d+(?:\.\d)?$/.test(text) || text.length > 16) throw new Error('Enter a number from 0 to 10 with at most one decimal place.')
+  if (!/^\d+(?:\.\d{1,2})?$/.test(text) || text.length > 16) throw new Error('Enter a number from 0 to 10 with at most two decimal places.')
   const value = Number(text)
   if (value < 0 || value > 10) throw new Error('Use a number between 0 and 10, including decimals.')
   if (!['int', 'float', 'double'].includes(target)) throw new Error('Choose FLOAT, DOUBLE or INT.')
@@ -31,7 +32,8 @@ export function convertNumber(input, target) {
 // One tile per whole unit; fractional artwork is a bucketed teaching aid.
 export function castingSequence(conversion) {
   const whole = Math.trunc(conversion.value)
-  const tenth = Math.round(conversion.fraction * 10)
+  // Even .01 needs a tile for the discarded fraction to leave from.
+  const tenth = conversion.fraction > 0 ? Math.max(1, Math.round(conversion.fraction * 10)) : 0
   const tileKeys = Array(whole).fill('tile')
   if (tenth) tileKeys.push(tenth <= 3 ? 'thirdTile' : 'twoThirdTile')
   // Compress the longer paths within the existing artwork for values up to 10.
@@ -77,5 +79,6 @@ export function creditConversion(credits, conversion) {
   if (!Object.hasOwn(next, 'widen_int_to_double') && sourceType === 'int' && target === 'double') next.widen_int_to_double = value
   else if (!Object.hasOwn(next, 'decimal_to_float') && sourceType === 'double' && target === 'float' && fraction > 0) next.decimal_to_float = value
   else if (!Object.hasOwn(next, 'decimal_to_int') && sourceType === 'double' && target === 'int' && fraction > 0) next.decimal_to_int = value
+  else if (!Object.hasOwn(next, 'truncation_not_rounding') && sourceType === 'double' && target === 'int' && fraction >= .5 && next.decimal_to_int !== value) next.truncation_not_rounding = value
   return next
 }

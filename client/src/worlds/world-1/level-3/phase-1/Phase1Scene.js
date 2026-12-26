@@ -11,8 +11,9 @@ export function createCastingScene(Phaser, bridge) {
       for (const [digit, url] of Object.entries(art.numbers)) this.load.svg(`casting-digit-${digit}`, url, { scale: 1 })
     }
     create() {
+      this.cameras.main.setOrigin(0, 0).setZoom(2).setScroll(0, 0)
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      this.add.image(0, 0, 'casting-background').setOrigin(0).setDisplaySize(814, 410)
+      this.add.image(0, 0, 'casting-background').setOrigin(0).setScale(814 / this.textures.get('casting-background').getSourceImage().width)
       this.objects = []
       let generation = 0
       let timer

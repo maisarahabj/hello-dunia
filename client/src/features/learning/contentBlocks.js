@@ -1,9 +1,12 @@
+import { taskBlocks } from '../../../../shared/taskContent.mjs'
 const text = value => typeof value === 'string'
 const cell = value => typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || value === null
 
 export function validContentBlock(block) {
   if (!block || typeof block !== 'object' || Array.isArray(block)) return false
   switch (block.type) {
+    case 'step':
+    case 'keyboard_guide': return taskBlocks([block]).length > 0
     case 'heading':
     case 'paragraph': return text(block.text)
     case 'datatype': return text(block.label) && text(block.description)

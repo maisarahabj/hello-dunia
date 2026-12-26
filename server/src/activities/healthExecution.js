@@ -1,6 +1,8 @@
 import { MAIN_PREFIX, MAIN_SUFFIX } from '../../../shared/variablesContract.mjs'
 import { HEALTH_MISSIONS, validateHealthState } from '../../../shared/healthContract.mjs'
 import { executeJava } from '../services/executionService.js'
+import { wrapSource } from '../diagnostics/sourceMap.js'
+import { runUninstrumented } from './plainRun.js'
 import { HealthSourceError, parseHealthBody } from './healthSource.js'
 
 export function decodeHealthOutput(stdout, declarations) {
@@ -29,20 +31,21 @@ export async function executeHealth(body, config, options = {}) {
   try { declarations = parseHealthBody(body) }
   catch (error) {
     if (!(error instanceof HealthSourceError)) throw error
-    return { stdout: null, stderr: null, compile_output: null, message: null, status: { id: null, description: 'Check your health declarations' }, sourceDiagnostic: { line: error.line, message: error.message }, gameState: null, activityValidation: null, bridgeError: null, truncated: [] }
+    return runUninstrumented(body, error, options.executeJava || executeJava, config, options)
   }
   // The accepted source is executed by the existing Java compiler/runner. The
   // grammar proves names, types, conversion and output provenance; javac proves
   // assignment compatibility, including missing-cast errors.
-  const result = await (options.executeJava || executeJava)({ sourceCode: MAIN_PREFIX + body + '\n' + MAIN_SUFFIX }, config, options)
-  const response = { ...result, gameState: null, activityValidation: null, bridgeError: null, sourceDiagnostic: null }
+  const { sourceCode, sourceMap } = wrapSource(MAIN_PREFIX, body, '\n' + MAIN_SUFFIX)
+  const result = await (options.executeJava || executeJava)({ sourceCode }, config, options)
+  const response = { ...result, sourceMap, gameState: null, activityValidation: null, bridgeError: null, sourceDiagnostic: null }
   if (result.status.id !== 3) return response
   try {
     if (result.truncated?.includes('stdout')) throw new Error('The health output was truncated. Please run again.')
     response.gameState = decodeHealthOutput(result.stdout, declarations)
     const state = response.gameState
     const mission = HEALTH_MISSIONS.find(m => m.sourceType === state.sourceType && m.targetType === state.targetType && m.cast === declarations.cast && Math.abs(m.original - state.originalHealth) < 1e-6 && Math.abs(m.result - state.health) < 1e-6)
-    response.activityValidation = { passed: Boolean(mission), missionId: mission?.id ?? null }
+    response.activityValidation = { passed: Boolean(mission), partial: true, missionId: mission?.id ?? null, messages: [mission ? 'Conversion verified.' : 'Your health was updated. Compare this conversion with the list above.'] }
   } catch (error) { response.bridgeError = error.message }
   return response
 }

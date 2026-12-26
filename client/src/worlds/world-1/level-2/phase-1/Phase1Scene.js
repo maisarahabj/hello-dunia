@@ -43,7 +43,7 @@ export function createMatchingScene(Phaser, bridge, spec) {
       this.input.on('dragend', (pointer, view) => {
         if (this.activeDrag !== view) return
         this.activeDrag = null
-        this.tryPlacement(view.name, slotAtPoint(pointer.x, pointer.y))
+        this.tryPlacement(view.name, slotAtPoint(pointer.worldX, pointer.worldY))
       })
       const cancel = () => {
         const view = this.activeDrag

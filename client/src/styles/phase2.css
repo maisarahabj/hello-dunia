@@ -12,7 +12,7 @@
 .editor-title{height:54px;flex-shrink:0;background:#000;padding:14px 24px;font:20px/26px var(--font-body);border-bottom:1px solid #fff}
 .java-editor-mount{flex:1;min-height:200px;min-width:0;overflow:hidden}
 .editor-loading{flex:1;padding:24px;font:20px var(--font-mono)}
-.java-results{flex:0 1 316px;min-height:130px;overflow:auto;background:#191919;padding:16px 20px 16px 29px;font:16px/1.3 var(--font-mono);scrollbar-color:#777 #191919}
+.java-results{flex:0 1 370px;min-height:130px;overflow:auto;background:#191919;padding:16px 20px 16px 29px;font:16px/1.3 var(--font-mono);scrollbar-color:#777 #191919}
 .java-results>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .java-results h2{font:700 16px var(--font-heading);color:#fff}
 .java-results>header>span{font-size:14px;color:#f7dfb1}
@@ -21,13 +21,26 @@
 .execution-stream pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;color:#ffedbc;font:16px/1.4 var(--font-mono)}
 .execution-stream.diagnostic pre,.execution-error{color:#ff8279}
 .java-results .execution-note,.java-results .execution-placeholder{margin-top:12px;font:16px/1.4 var(--font-mono);color:#f7dfb1}
+.java-results>header{position:relative;min-height:26px}
+.problem-count{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#fff;color:#333;font:14px/22px var(--font-body);text-align:center}
+.problem-dismiss{width:113px;height:26px;border:1px solid #000;border-radius:8px;background:#ef3a5d;color:#fff;font:700 18px/1 var(--font-mono)}
+.problem-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.problem-heading{display:inline;padding:0;border:0;background:none;color:#ffedbc;font:16px/1.3 var(--font-mono);text-align:left}
+button.problem-heading:not(:disabled){cursor:pointer}
+button.problem-heading:not(:disabled):hover{text-decoration:underline}
+.problem .execution-stream{margin-top:8px}
+.problem-card section{padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid #8d836b}
+.problem-card section:last-child{padding:0;margin:0;border:0}
+.problem-card p,.task-feedback p{margin:8px 0 0;color:#ffedbc;font:16px/1.4 var(--font-mono);overflow-wrap:anywhere}
+.problem-card .problem-java{color:#ff8279}
+.java-error-glyph,.java-warning-glyph{width:15px!important;height:15px!important;margin:7px 0 0 9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3a8,#f01c2e 45%,#8d0016)}
+.java-warning-glyph{background:radial-gradient(circle at 35% 30%,#fff3c4,#ffb81c 45%,#8d5a00)}
 .java-results .execution-error{font:16px/1.4 var(--font-mono)}
 .editor-actions{height:46px;flex-shrink:0;background:#666;display:flex;align-items:center;justify-content:flex-end;padding:8px 23px;border-top:1px solid #aaa}
 .editor-actions button{width:113px;height:26px;border:1px solid #000;border-radius:8px;background:#65a95c;color:#fff;font:700 18px/1 var(--font-mono)}
 .variables-phase2-layout .activity-panel{max-height:415px}
 .variables-phase2-layout .activity-panel-body{max-height:376px;min-height:0;scrollbar-color:#7e5800 #fff7ec;scrollbar-width:thin}
 .variables-phase2-layout .activity-panel-assist .activity-panel-body{height:376px}
-.variables-phase2-layout .java-results{flex-basis:160px;min-height:90px}
 .health-task-progress{font:14px/1.3 var(--font-mono);color:#f7dfb1;margin-bottom:12px}
 .health-task-progress ul{display:flex;flex-wrap:wrap;gap:5px 14px;list-style:none;padding:0;margin:6px 0 0}
 .variables-phase2-layout .task-goal{margin:18px 0 20px}
@@ -36,3 +49,26 @@
 .variables-game-preview canvas{width:100%!important;height:100%!important;object-fit:contain;outline-offset:-4px}
 .variables-game-preview footer{height:40px;flex-shrink:0;background:#666;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;font:700 16px var(--font-mono)}
 .variables-game-preview footer button{width:113px;height:26px;border:1px solid #000;border-radius:8px;background:#e51c48;color:#fff;font:700 18px/1 var(--font-mono)}
+
+.movement-coordinates{position:absolute;right:14px;top:14px;font:16px var(--font-mono);color:#181818;background:#ffffffa8;padding:4px 8px;border-radius:5px}
+.movement-save-error{position:absolute;left:55%;bottom:47px;background:#fff4dd;color:#8b331e;padding:8px;z-index:3}
+.movement-preview canvas:focus-visible{outline:3px solid #815b00}
+
+@font-face{font-family:'Press Start 2P';src:url('/assets/shared/fonts/pixel.ttf') format('truetype');font-weight:400;font-display:swap}
+.canvas-activation-anchor{display:contents}
+.canvas-activation{position:absolute;inset:0 0 40px;z-index:5;border:0;padding:20px;background:rgb(0 0 0 / 40%);color:#fff;display:grid;place-items:center;width:100%;cursor:pointer}
+.canvas-activation span{font:400 clamp(13px,1.5vw,23px)/1.65 'Press Start 2P',monospace;text-align:center;letter-spacing:.02em;-webkit-text-stroke:.6px #1d2528;paint-order:stroke fill;text-shadow:1px 1px 0 #161c20,-1px -1px 0 #161c20,0 3px 3px rgb(0 0 0 / 65%)}
+.ammo-hud{inset:96px 18px auto}.ammo-guns{gap:12px}.ammo-guns img{width:30px;height:20px;object-fit:contain}
+.ammo-status{position:absolute;bottom:55px;left:20px;right:20px;text-align:center;color:#202020;font:20px var(--font-mono);pointer-events:none}
+.ammo-preview footer>div{display:flex;gap:6px}.ammo-preview footer button{width:auto;min-width:100px;padding:0 10px}
+.ammo-reset-code{margin-right:auto;background:#fff4db!important;color:#5a4300!important;width:140px!important}
+.ammo-steps .step-number[data-complete=true]{background:#538c3e}
+.ammo-preview .ammo-hud{inset:96px 18px auto}
+.ammo-guns svg{width:30px;height:20px;flex-shrink:0;overflow:visible}
+
+/* L7P2 reserves two thirds of the working area for learner code. */
+.ammo-workspace{display:grid;grid-template-rows:54px minmax(0,2fr) minmax(0,1fr) 46px}
+.ammo-workspace>.java-editor-mount,.ammo-workspace>.java-results{min-height:0;box-sizing:border-box}
+.item-array-preview footer>span{font-size:14px}
+.item-array-preview footer button{min-width:70px;font-size:15px}
+.structured-task-step[data-locked=true]{opacity:.6}

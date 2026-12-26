@@ -1,0 +1,574 @@
+[
+  {
+    "activity_id": "L6P101",
+    "learn_content": [
+      {
+        "text": "How Java makes decisions",
+        "type": "heading"
+      },
+      {
+        "text": "An if/else chain checks conditions in order. It runs the first true branch, or else when none match.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "if",
+            "Checks the first condition."
+          ],
+          [
+            "else if",
+            "Checks another condition if earlier ones are false."
+          ],
+          [
+            "else",
+            "Runs when no condition is true."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Keyword",
+          "Purpose"
+        ]
+      },
+      {
+        "code": "String car = \"green\";\nif (car.equals(\"blue\")) {\n    System.out.println(\"Blue lane\");\n} else if (car.equals(\"green\")) {\n    System.out.println(\"Green lane\");\n} else if (car.equals(\"yellow\")) {\n    System.out.println(\"Yellow lane\");\n} else {\n    System.out.println(\"Other colours\");\n}",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "The pseudocode panel previews the current check using short pseudocode. A dimmed enter instruction means the condition failed. Only the first matching branch runs; later branches are skipped. In Java, compare String contents with .equals().",
+        "type": "paragraph"
+      }
+    ],
+    "task_goal": "Route cars using if, else if and else.",
+    "task_steps": "Choose a blue, green or yellow car and follow its route.\nFollow the current condition in the pseudocode panel as the car moves.\nChoose any other colour to explore the default lane.\nFinish one matching branch and one default branch to unlock Switch. You may keep exploring.\nUse Pause and Play to pause or resume. Stop returns the car to the start; an unfinished run does not count.",
+    "task_desc": "The first true condition selects a lane. Other colours use the default lane. Complete one matching branch and one default branch. Selecting a car starts the animation automatically; completed objectives stay saved.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Choose a blue, green or yellow car and follow its route.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Follow the current condition in the pseudocode panel as the car moves.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Choose any other colour to explore the default lane.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Finish one matching branch and one default branch to unlock Switch. You may keep exploring.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Use Pause and Play to pause or resume. Stop returns the car to the start; an unfinished run does not count.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "The first true condition selects a lane. Other colours use the default lane. Complete one matching branch and one default branch.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Selecting a car starts the animation automatically; completed objectives stay saved.",
+        "type": "paragraph"
+      }
+    ],
+    "game_config": {
+      "tv": {
+        "display": "current_check_snippet",
+        "language": "pseudocode",
+        "else_state": [
+          "executed",
+          "skipped"
+        ],
+        "allow_enlarge": false,
+        "code_template": "if (car == blue)\n    car.enter;\nelse if (car == green)\n    car.enter;\nelse if (car == yellow)\n    car.enter;\nelse\n    car.enter;",
+        "show_full_code": false,
+        "show_branch_states": [
+          "true",
+          "false",
+          "skipped"
+        ],
+        "show_selected_branch": true,
+        "show_evaluation_in_order": true,
+        "update_variable_on_selection": true,
+        "presentation": "pseudocode_container"
+      },
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "content_source": "selected_activity_record",
+        "next_button_label": "SWITCH",
+        "active_activity_id": "L6P101",
+        "show_activity_tabs": false,
+        "show_equivalent_java": true,
+        "retain_current_tab_on_completion": true
+      },
+      "input": {
+        "selection": "one_car_at_a_time",
+        "available_car_colours": [
+          "orange",
+          "white",
+          "red",
+          "green",
+          "purple",
+          "pink",
+          "blue",
+          "yellow"
+        ]
+      },
+      "routing": {
+        "strategy": "first_true_else_default",
+        "common_endpoint": "end_black_block",
+        "evaluation_order": [
+          {
+            "lane": "blue",
+            "colour": "blue",
+            "output": "Blue lane",
+            "keyword": "if"
+          },
+          {
+            "lane": "green",
+            "colour": "green",
+            "output": "Green lane",
+            "keyword": "else if"
+          },
+          {
+            "lane": "yellow",
+            "colour": "yellow",
+            "output": "Yellow lane",
+            "keyword": "else if"
+          },
+          {
+            "lane": "other",
+            "output": "Other colours",
+            "keyword": "else"
+          }
+        ],
+        "default_lane_label": "OTHER COLOURS",
+        "default_lane_visual": "red"
+      },
+      "playback": {
+        "pause_freezes_checks": true,
+        "autoplay_on_selection": true,
+        "stop_returns_to_start": true,
+        "credit_on_arrival_only": true
+      },
+      "animation": {
+        "route": "selected_branch_then_common_endpoint",
+        "start": "car_selected",
+        "trail": false,
+        "completion_event": "car_arrived_at_endpoint",
+        "failed_check_pause_ms": 1500,
+        "highlight_active_route": false
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "scope": "fixed_colour_conditions",
+        "runs_java": false
+      },
+      "scene_key": "conditional_traffic_controller",
+      "interaction": {
+        "trigger": "car_selected",
+        "allow_retry": true,
+        "allow_repeat_selection": true,
+        "activation_button_required": false,
+        "disable_controls_during_animation": true
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "next_level_activity_id": "L7P1",
+        "unlock_next_activity_id": "L6P102",
+        "prerequisite_activity_id": "L5P1",
+        "allow_revisit_unlocked_tabs": true,
+        "level_requires_completed_activity_ids": [
+          "L6P101",
+          "L6P102",
+          "L6P2",
+          "L6P202"
+        ]
+      },
+      "schema_version": 2,
+      "implementation_status": "implemented",
+      "canvas": {
+        "board_asset": "worlds/world-2/level-6/phase-1/l6_bg.png",
+        "shared_car_board": true
+      }
+    },
+    "validation_rules": {
+      "kind": "conditional_branch_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "car_arrived_at_endpoint",
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "matching_branches",
+          "min_distinct_matching_branches": 1
+        },
+        {
+          "id": "default_branch",
+          "min_default_branches": 1
+        }
+      ],
+      "require_all_missions": true,
+      "implementation_status": "implemented",
+      "credit_once_per_branch": true
+    },
+    "is_active": true,
+    "phase": 1,
+    "activity_type": "visual",
+    "level_id": "L6",
+    "title": "If Else Statements",
+    "prerequisite_activity_id": "L5P1"
+  },
+  {
+    "activity_id": "L6P102",
+    "learn_content": [
+      {
+        "type": "heading",
+        "text": "Switch statements"
+      },
+      {
+        "type": "paragraph",
+        "text": "A switch selects a case using one value. In both activities, the same car colours reach the same lanes. The decision is written differently."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Keyword",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "switch (car)",
+            "Selects a case using the car colour."
+          ],
+          [
+            "case",
+            "Runs when the colour matches."
+          ],
+          [
+            "break",
+            "Ends the switch after the selected case."
+          ],
+          [
+            "default",
+            "Runs when no case matches."
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "language": "java",
+        "code": "String car = \"green\";\nswitch (car) {\n    case \"blue\":\n        System.out.println(\"Blue lane\");\n        break;\n    case \"green\":\n        System.out.println(\"Green lane\");\n        break;\n    case \"yellow\":\n        System.out.println(\"Yellow lane\");\n        break;\n    default:\n        System.out.println(\"Other colours\");\n}"
+      },
+      {
+        "type": "paragraph",
+        "text": "The animation visits blue, green, yellow and default in order as a teaching visualisation, stopping at the matching lane. Java selects a matching switch case directly; the visual journey does not represent Java evaluating earlier Boolean conditions."
+      },
+      {
+        "type": "paragraph",
+        "text": "The pseudocode panel uses car.enter as a simplified action. The Java example shows the corresponding switch structure and break statements."
+      }
+    ],
+    "task_goal": "Route cars using switch, case and default.",
+    "task_steps": "Choose a blue, green or yellow car and follow its route.\nWatch the car check blue, then green, then yellow, and finally default if none match. Follow the highlighted case in the pseudocode panel.\nNotice how break ends the selected case.\nChoose another colour to explore the default lane.\nComplete one matching case and one default case. You may keep exploring.\nUse Pause and Play to pause or resume. Stop returns the car to the start; unfinished runs do not count.",
+    "task_desc": "Switch checks the car\u2019s colour and selects a matching case. Other colours use default. Compare this with If Else: the same cars reach the same destinations using different syntax.\n\nSelecting a car starts the animation automatically. Complete one matching case and one default case. Completed objectives stay saved.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Choose a blue, green or yellow car and follow its route."
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Watch the car check blue, then green, then yellow, and finally default if none match. Follow the highlighted case in the pseudocode panel."
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Notice how break ends the selected case."
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Choose another colour to explore the default lane."
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Complete one matching case and one default case. You may keep exploring."
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 6,
+        "content": [
+          {
+            "type": "paragraph",
+            "text": "Use Pause and Play to pause or resume. Stop returns the car to the start; unfinished runs do not count."
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "type": "paragraph",
+        "text": "Switch checks the car\u2019s colour and selects a matching case. Other colours use default. Compare this with If Else: the same cars reach the same destinations using different syntax."
+      },
+      {
+        "type": "paragraph",
+        "text": "Selecting a car starts the animation automatically. Complete one matching case and one default case. Completed objectives stay saved."
+      }
+    ],
+    "game_config": {
+      "tv": {
+        "display": "current_case_snippet",
+        "language": "pseudocode",
+        "allow_enlarge": false,
+        "code_template": "switch (car)\n    case blue:\n        car.enter;\n        break;\n    case green:\n        car.enter;\n        break;\n    case yellow:\n        car.enter;\n        break;\n    default:\n        car.enter;",
+        "show_full_code": false,
+        "show_selected_case": true,
+        "update_variable_on_selection": true,
+        "presentation": "pseudocode_container"
+      },
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "content_source": "selected_activity_record",
+        "objective_labels": [
+          "Explore a matching case",
+          "Explore default"
+        ],
+        "next_button_label": "NEXT",
+        "active_activity_id": "L6P102",
+        "show_activity_tabs": false,
+        "show_equivalent_java": true,
+        "retain_current_tab_on_completion": true
+      },
+      "input": {
+        "selection": "one_car_at_a_time",
+        "subject": "car",
+        "available_values": [
+          "orange",
+          "white",
+          "red",
+          "green",
+          "purple",
+          "pink",
+          "blue",
+          "yellow"
+        ]
+      },
+      "routing": {
+        "strategy": "matching_string_case_or_default",
+        "java_semantics": "select one matching colour case directly; break prevents fallthrough",
+        "common_endpoint": "end_black_block",
+        "evaluation_order": [
+          {
+            "lane": "blue",
+            "value": "blue",
+            "output": "Blue lane"
+          },
+          {
+            "lane": "green",
+            "value": "green",
+            "output": "Green lane"
+          },
+          {
+            "lane": "yellow",
+            "value": "yellow",
+            "output": "Yellow lane"
+          }
+        ],
+        "default": {
+          "lane": "other",
+          "output": "Other colours"
+        },
+        "visual_checks_in_order": true
+      },
+      "playback": {
+        "pause_freezes_checks": true,
+        "autoplay_on_selection": true,
+        "stop_returns_to_start": true,
+        "credit_on_arrival_only": true
+      },
+      "animation": {
+        "route": "shared_car_board_selected_lane_then_common_endpoint",
+        "start": "car_selected",
+        "trail": false,
+        "completion_event": "switch_arrived_at_endpoint",
+        "failed_check_pause_ms": 1500,
+        "highlight_active_route": false,
+        "speech_bubble_at_endpoint": false
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "runs_java": false
+      },
+      "scene_key": "car_switch_controller",
+      "interaction": {
+        "trigger": "car_selected",
+        "allow_repeat_selection": true,
+        "activation_button_required": false,
+        "disable_controls_during_animation": true
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "next_activity_id": "L6P2",
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "unlock_next_activity_id": "L6P2",
+        "prerequisite_activity_id": "L6P101",
+        "allow_revisit_unlocked_tabs": true,
+        "level_requires_completed_activity_ids": [
+          "L6P101",
+          "L6P102",
+          "L6P2",
+          "L6P202"
+        ],
+        "legacy_value_map": {
+          "cat": "blue",
+          "eagle": "green",
+          "duck": "yellow",
+          "dog": "blue",
+          "candle": "orange",
+          "tree": "orange",
+          "television": "orange"
+        }
+      },
+      "schema_version": 2,
+      "implementation_status": "implemented",
+      "canvas": {
+        "board_asset": "worlds/world-2/level-6/phase-1/l6_bg.png",
+        "shared_car_board": true
+      }
+    },
+    "validation_rules": {
+      "kind": "switch_case_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "switch_arrived_at_endpoint",
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "matching_cases",
+          "min_distinct_matching_cases": 1
+        },
+        {
+          "id": "default_case",
+          "min_default_cases": 1
+        }
+      ],
+      "count_initial_state": false,
+      "require_all_missions": true,
+      "implementation_status": "implemented",
+      "require_animation_completed": true,
+      "require_learner_interaction": true,
+      "credit_once_per_distinct_case": true
+    },
+    "is_active": true,
+    "phase": 1,
+    "activity_type": "visual",
+    "level_id": "L6",
+    "title": "Switch Statements",
+    "prerequisite_activity_id": "L6P101"
+  }
+]

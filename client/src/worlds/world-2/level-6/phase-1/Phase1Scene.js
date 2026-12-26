@@ -1,7 +1,8 @@
+import { createRoutePlayback } from '../../shared/routePlayback.js'
 import { ASSETS } from '../../../../lib/assets.js'
 import { COLOURS, BOARD, ROUTES, trafficPlan, carFacing } from './trafficLogic.js'
 
-export function createTrafficScene(Phaser, bridge) {
+export function createTrafficScene(Phaser, bridge, { detachArrow = false } = {}) {
   return class TrafficScene extends Phaser.Scene {
     constructor() { super('L6P1') }
     preload() {
@@ -15,23 +16,45 @@ export function createTrafficScene(Phaser, bridge) {
       // Render at 2× logical resolution; the React stage handles viewport scaling.
       this.cameras.main.setOrigin(0, 0).setZoom(2).setScroll(0, 0)
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      this.add.image(0, BOARD.top, 'traffic-board').setOrigin(0).setDisplaySize(BOARD.width, BOARD.height)
+      let boardKey = 'traffic-board'
+      if (detachArrow) {
+        // The new source places the arrow under the reference's car palette.
+        // Separate that transparent area at render time; keep the original file.
+        const source = this.textures.get(boardKey).getSourceImage()
+        const composite = this.textures.createCanvas('traffic-board-composite', source.width, source.height)
+        const context = composite.context
+        context.drawImage(source, 0, 0)
+        const scale = source.width / BOARD.width
+        context.clearRect(490 * scale, 100 * scale, 90 * scale, 120 * scale)
+        composite.refresh()
+        boardKey = 'traffic-board-composite'
+      }
+      this.add.image(0, BOARD.top, boardKey).setOrigin(0).setDisplaySize(BOARD.width, BOARD.height)
       const car = this.add.image(...ROUTES.blue[0], 'traffic-white-right').setOrigin(.5, .85).setDepth(5)
       const fitCar = () => car.setDisplaySize(64, 64 * car.frame.realHeight / car.frame.realWidth)
       fitCar()
       const canvas = this.game.canvas
       let busy = false
+      let selectedColour = 'white'
+      const playback = createRoutePlayback(this, bridge, () => {
+        busy = false
+        car.setPosition(...ROUTES.blue[0]).setTexture(`traffic-${selectedColour}-right`); fitCar()
+        canvas.dataset.trafficArrived = 'false'; canvas.dataset.trafficCheck = ''
+      })
       const select = ({ detail }) => {
         if (busy || !ROUTES[detail.branch]) return
         busy = true
+        selectedColour = detail.colour
+        const run = playback.begin()
         const steps = trafficPlan(detail)
         car.setPosition(...ROUTES.blue[0]); canvas.dataset.trafficColour = detail.colour
         canvas.dataset.trafficArrived = 'false'; canvas.dataset.trafficCheck = ''
         const next = index => {
+          if (!playback.isCurrent(run)) return
           const step = steps[index]
           if (!step) return
           if (step.kind === 'arrived') {
-            busy = false; canvas.dataset.trafficArrived = 'true'
+            busy = false; playback.finish(); canvas.dataset.trafficArrived = 'true'
             bridge.dispatchEvent(new CustomEvent('arrived', { detail }))
             return
           }

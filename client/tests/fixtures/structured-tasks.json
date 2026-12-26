@@ -1,0 +1,2659 @@
+[
+  {
+    "activity_id": "L10P1",
+    "level_id": "L10",
+    "title": "CONTENT PENDING — L10P1",
+    "phase": 1,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L10P2",
+    "level_id": "L10",
+    "title": "CONTENT PENDING — L10P2",
+    "phase": 2,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L11P1",
+    "level_id": "L11",
+    "title": "CONTENT PENDING — L11P1",
+    "phase": 1,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L11P2",
+    "level_id": "L11",
+    "title": "CONTENT PENDING — L11P2",
+    "phase": 2,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L12P1",
+    "level_id": "L12",
+    "title": "CONTENT PENDING — L12P1",
+    "phase": 1,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L12P2",
+    "level_id": "L12",
+    "title": "CONTENT PENDING — L12P2",
+    "phase": 2,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L1P1",
+    "level_id": "L1",
+    "title": "First Output",
+    "phase": 1,
+    "task_goal": "Make your avatar speak by displaying two messages using Java.",
+    "task_steps": "Find the main method in the code editor.\nInside its braces, write a System.out.println() statement with a message in double quotes.\nWrite another println statement with your own message.\nPress RUN and compare the console with the avatar’s speech bubbles.\nOnce two non-empty lines appear in one successful run, select NEXT.",
+    "task_desc": "Each println starts a new line. You can choose any messages; blank lines do not count.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Find the main method in the code editor.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Inside its braces, write a System.out.println() statement with a message in double quotes.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Write another println statement with your own message.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Press RUN and compare the console with the avatar’s speech bubbles.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Once two non-empty lines appear in one successful run, select NEXT.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Each println starts a new line. You can choose any messages; blank lines do not count.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Displaying output",
+        "type": "heading"
+      },
+      {
+        "text": "Java can display messages and results. A println statement sends a value to the console and starts a new line. Hello Dunia also shows the latest two non-empty lines above your avatar.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "System.out.println(...)",
+            "Prints a value and starts a new line."
+          ],
+          [
+            "\"Hello Dunia\"",
+            "Text inside double quotes."
+          ],
+          [
+            ";",
+            "Ends the statement."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Code",
+          "Purpose"
+        ]
+      },
+      {
+        "code": "System.out.println(\"Welcome!\");\nSystem.out.println(\"Ready to play!\");",
+        "type": "example",
+        "result": "Welcome!\nReady to play!",
+        "language": "java"
+      }
+    ]
+  },
+  {
+    "activity_id": "L1P2",
+    "level_id": "L1",
+    "title": "Make Dunia Speak",
+    "phase": 2,
+    "task_goal": "Write two Java output statements and display their output in the terminal.",
+    "task_steps": "Find the main method in the code editor. In this starter program, Java executes the statements inside this method.\nInside main, use System.out.println() to print Ready Player One without a full stop at the end.\nOn the next line, use another System.out.println() to print Hello Dunia without a full stop at the end.\nPress RUN. Check the output console in the editor panel on your left.",
+    "task_desc": "Syntax\nSystem.out.println(\"Your message here\");\n\nYour Java code must compile and run successfully. Print exactly these two lines, in this order:\nReady Player One\nHello Dunia\n\nMatch the capital letters and spaces. Do not include quotation marks in the output.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Find the main method in the code editor. In this starter program, Java executes the statements inside this method.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Inside main, use System.out.println() to print Ready Player One without a full stop at the end.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "On the next line, use another System.out.println() to print Hello Dunia without a full stop at the end.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Press RUN. Check the output console in the editor panel on your left.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Syntax",
+        "type": "heading"
+      },
+      {
+        "code": "System.out.println(\"Your message here\");",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "Your Java code must compile and run successfully. Print exactly these two lines, in this order:",
+        "type": "paragraph"
+      },
+      {
+        "code": "Ready Player One\nHello Dunia",
+        "type": "code",
+        "language": "text"
+      },
+      {
+        "text": "Match the capital letters and spaces. Do not include quotation marks in the output.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Java programs can display information using System.out.println().",
+        "type": "paragraph"
+      },
+      {
+        "text": "It evaluates the value or expression inside the parentheses and prints the result to the output console.",
+        "type": "paragraph"
+      },
+      {
+        "code": "System.out.println(\"Hello Dunia\");",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "For example, System.out.println(\"Hello Dunia\"); displays the text Hello Dunia. The double quotation marks identify a Java string literal; they are not part of the output.",
+        "type": "paragraph"
+      },
+      {
+        "text": "println() also adds a line break, so the next printed result begins on a new line.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Hello Dunia displays these messages in the output console within the editor panel on your left. You can experiment with messages, then use the exact text in Your Task to complete this activity.",
+        "type": "paragraph"
+      },
+      {
+        "text": "In Phase 1, you printed messages through an avatar without writing Java code. In Phase 2, you will write and execute the Java output statements yourself.",
+        "type": "paragraph"
+      }
+    ]
+  },
+  {
+    "activity_id": "L2P1",
+    "level_id": "L2",
+    "title": "Store data that can change",
+    "phase": 1,
+    "task_goal": "Drag each block into the machine slot.",
+    "task_steps": "Examine the four data types and the values.\nDrag each value into its matching storage slot.\nIf a value is rejected, think about why and try again.\nMatch all four values to complete this phase.",
+    "task_desc": "A variable has a name, a declared type and a value. Shapes here are a teaching aid, not a picture of real memory sizes.\n\nA variable's data type matters because Java checks whether the assigned value is compatible with that type.\n\nIn this activity, you practise recognising different kinds of values and matching them to their appropriate Java data types.\n\nThis matching exercise uses each value's displayed type. Java can also assign an int value to a double variable through widening conversion; the single-slot matching rule is specific to this exercise.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Examine the four data types and the values.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Drag each value into its matching storage slot.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "If a value is rejected, think about why and try again.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Match all four values to complete this phase.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "A variable has a name, a declared type and a value. Shapes here are a teaching aid, not a picture of real memory sizes.",
+        "type": "paragraph"
+      },
+      {
+        "text": "A variable's data type matters because Java checks whether the assigned value is compatible with that type.",
+        "type": "paragraph"
+      },
+      {
+        "text": "In this activity, you practise recognising different kinds of values and matching them to their appropriate Java data types.",
+        "type": "paragraph"
+      },
+      {
+        "text": "This matching exercise uses each value's displayed type. Java can also assign an int value to a double variable through widening conversion; the single-slot matching rule is specific to this exercise.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Programs need to store information so that they can use or change it later.",
+        "type": "paragraph"
+      },
+      {
+        "text": "In Java, we use variables to store values. Every variable has a name and a data type.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Think of a variable as a labelled box. Its name identifies it, while its data type determines what it can store.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Java has several data types.",
+        "type": "paragraph"
+      },
+      {
+        "type": "datatype",
+        "label": "int",
+        "description": "Whole numbers, like 10 or 50."
+      },
+      {
+        "type": "datatype",
+        "label": "double",
+        "description": "Numbers that can include a fractional part, like 3.14"
+      },
+      {
+        "type": "datatype",
+        "label": "String",
+        "description": "Text in quotation marks, like \"Dunia\""
+      },
+      {
+        "type": "datatype",
+        "label": "boolean",
+        "description": "Either true or false"
+      },
+      {
+        "text": "For example: int score = 50;",
+        "type": "paragraph"
+      },
+      {
+        "code": "int score = 50;",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "Here, int is the data type, score is the variable name, and 50 is its value.",
+        "type": "paragraph"
+      },
+      {
+        "text": "In this activity, you'll explore how Java stores different types of values.",
+        "type": "paragraph"
+      }
+    ]
+  },
+  {
+    "activity_id": "L2P2",
+    "level_id": "L2",
+    "title": "Configure the avatar",
+    "phase": 2,
+    "task_goal": "Configure the avatar’s starting properties using Java variables",
+    "task_steps": "Inside main, declare an int variable named avatarX and assign it 80. This represents the avatar's horizontal position.\nDeclare another int variable named avatarY and assign it 240. This represents its vertical position.\nDeclare a String variable named avatarName and store the text \"Hello Dunia\" using double quotation marks.\nDeclare a double variable named moveSpeed and assign it 3.5.\nDeclare a boolean variable named isVisible and assign it true without quotation marks.\nPress RUN. Check the feedback and observe the avatar in the game canvas.",
+    "task_desc": "Syntax and More\ndataType variableName = value;\nFor example:\nint avatarX = 80;\n\nWrite the five declarations above the supplied output statements. Keep those statements: they report your values to Hello Dunia. Until all five variables are declared, running the starter reports \"cannot find symbol\".\n\nFirst complete the task using 80, 240, \"Hello Dunia\", 3.5 and true. The avatar appears at the reported position and displays its name. isVisible controls both the avatar and its name label. moveSpeed is stored but causes no movement in this activity.\n\nAfter completing the task, change avatarX from 80 to 160 and run again. Observe the avatar move further right. You can experiment with other values without losing your completed status.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Inside main, declare an int variable named avatarX and assign it 80. This represents the avatar's horizontal position.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Declare another int variable named avatarY and assign it 240. This represents its vertical position.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Declare a String variable named avatarName and store the text \"Hello Dunia\" using double quotation marks.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Declare a double variable named moveSpeed and assign it 3.5.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Declare a boolean variable named isVisible and assign it true without quotation marks.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 6,
+        "content": [
+          {
+            "text": "Press RUN. Check the feedback and observe the avatar in the game canvas.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Syntax and More",
+        "type": "heading"
+      },
+      {
+        "code": "dataType variableName = value;",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "For example:",
+        "type": "paragraph"
+      },
+      {
+        "code": "int avatarX = 80;",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "Write the five declarations above the supplied output statements. Keep those statements: they report your values to Hello Dunia. Until all five variables are declared, running the starter reports \"cannot find symbol\".",
+        "type": "paragraph"
+      },
+      {
+        "text": "First complete the task using 80, 240, \"Hello Dunia\", 3.5 and true. The avatar appears at the reported position and displays its name. isVisible controls both the avatar and its name label.",
+        "type": "paragraph"
+      },
+      {
+        "text": "moveSpeed is stored but causes no movement in this activity.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Explore further",
+        "type": "heading"
+      },
+      {
+        "text": "After completing the task, change avatarX from 80 to 160 and run again. Observe the avatar move further right. You can experiment with other values without losing your completed status.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Java uses variables to store information that a program can use or change.",
+        "type": "paragraph"
+      },
+      {
+        "text": "A variable declaration follows this structure:",
+        "type": "paragraph"
+      },
+      {
+        "code": "dataType variableName = value;",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "In Hello Dunia, variables can define your avatar's position, name, speed and visibility.\nWhen you change a variable's value and run the program again, you can observe how it affects the scene.",
+        "type": "paragraph"
+      },
+      {
+        "text": "For this activity, the intended behaviour is:",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "avatarX",
+            "Changes the avatar's horizontal position"
+          ],
+          [
+            "avatarY",
+            "Changes the avatar's vertical position"
+          ],
+          [
+            "avatarName",
+            "Updates the name label"
+          ],
+          [
+            "moveSpeed",
+            "Stores a speed property for future movement"
+          ],
+          [
+            "isVisible",
+            "Controls whether the avatar is visible"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Variable",
+          "Game canvas behaviour"
+        ]
+      },
+      {
+        "text": "Hello Dunia reads the values reported by the Java program and applies them to the canvas. Java variables do not control the canvas automatically.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Canvas coordinates start at the top-left: increasing avatarX moves right, and increasing avatarY moves down. In this activity, the position refers to the avatar's feet. moveSpeed is stored for a later movement activity; it does not make the avatar move here.",
+        "type": "paragraph"
+      }
+    ]
+  },
+  {
+    "activity_id": "L3P1",
+    "level_id": "L3",
+    "title": "Convert numerical values",
+    "phase": 1,
+    "task_goal": "Explore how int, float and double represent numbers.",
+    "task_steps": "Enter a whole number from 0 to 10. Select DOUBLE and watch it reach the green platform.\nEnter a decimal with a non-zero fraction and select FLOAT. Observe the result.\nEnter a decimal with a non-zero fraction and select INT. Watch the whole number and removed fraction take separate paths.\nTry a different decimal with a fractional part of at least 0.5. Select INT and compare the result with rounding.\nComplete all four objectives to unlock Phase 2.",
+    "task_desc": "Select the target type to start the machine. Use up to two decimal places. The green platform shows the converted result; the red path shows a removed fraction only for INT.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Enter a whole number from 0 to 10. Select DOUBLE and watch it reach the green platform.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Enter a decimal with a non-zero fraction and select FLOAT. Observe the result.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Enter a decimal with a non-zero fraction and select INT. Watch the whole number and removed fraction take separate paths.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Try a different decimal with a fractional part of at least 0.5. Select INT and compare the result with rounding.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Complete all four objectives to unlock Phase 2.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Select the target type to start the machine. Use up to two decimal places. The green platform shows the converted result; the red path shows a removed fraction only for INT.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Type conversion",
+        "type": "heading"
+      },
+      {
+        "text": "A data type determines how a number is stored. The machine converts a value to another type and shows how its representation changes.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "int",
+            "Whole numbers",
+            "5"
+          ],
+          [
+            "float",
+            "Decimal values (lower precision)",
+            "5.3f"
+          ],
+          [
+            "double",
+            "Decimal values (higher precision)",
+            "5.3"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Type",
+          "Stores",
+          "Example"
+        ]
+      },
+      {
+        "rows": [
+          [
+            "int to double",
+            "double n = 5;",
+            "5.0"
+          ],
+          [
+            "double to float",
+            "float n = (float) 5.3;",
+            "5.3 (displayed)"
+          ],
+          [
+            "double to int",
+            "int n = (int) 5.9;",
+            "5"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Conversion",
+          "Java example",
+          "Result"
+        ]
+      },
+      {
+        "text": "Widening can happen automatically. Narrowing requires a cast: put the target type in parentheses before the value.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Casting to int discards the fractional part towards zero, not rounding. The red path illustrates the discarded fraction; Java does not store it separately.",
+        "type": "callout",
+        "title": "Truncation",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L3P2",
+    "level_id": "L3",
+    "title": "Configure player health",
+    "phase": 2,
+    "task_goal": "Convert your player’s health and observe the ten-heart HUD.",
+    "task_steps": "Find calculatedHealth in the starter code. Declare health as int and cast calculatedHealth. Press RUN with 60.5.\nChange the original value to 60.9. Run again and compare the whole-number result.\nChange the original value to 45.5. Declare health as float, update the cast and run.\nChange calculatedHealth itself to int with the value 75. Declare health as double without a cast and run.\nKeep both supplied output statements and complete all four missions.",
+    "task_desc": "The original and converted values drive the HUD. Use values from 0 to 100. The original variable remains unchanged during conversion. After completing the missions, experiment freely.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Find calculatedHealth in the starter code. Declare health as int and cast calculatedHealth. Press RUN with 60.5.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Change the original value to 60.9. Run again and compare the whole-number result.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Change the original value to 45.5. Declare health as float, update the cast and run.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Change calculatedHealth itself to int with the value 75. Declare health as double without a cast and run.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Keep both supplied output statements and complete all four missions.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "The original and converted values drive the HUD. Use values from 0 to 100. The original variable remains unchanged during conversion.",
+        "type": "paragraph"
+      },
+      {
+        "text": "After completing the missions, experiment freely.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Casting player health",
+        "type": "heading"
+      },
+      {
+        "text": "calculatedHealth stores the original value. health stores the converted value. Each full heart represents 10% of maximum health.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "int",
+            "Whole numbers",
+            "5"
+          ],
+          [
+            "float",
+            "Decimal values (lower precision)",
+            "5.3f"
+          ],
+          [
+            "double",
+            "Decimal values (higher precision)",
+            "5.3"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Type",
+          "Stores",
+          "Example"
+        ]
+      },
+      {
+        "rows": [
+          [
+            "double to int",
+            "int converted = (int) original;"
+          ],
+          [
+            "double to float",
+            "float converted = (float) original;"
+          ],
+          [
+            "int to double",
+            "double converted = original;"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Conversion",
+          "How to write it"
+        ]
+      },
+      {
+        "code": "double original = 8.7;\nint converted = (int) original;",
+        "type": "example",
+        "result": "original: 8.7, converted: 8",
+        "language": "java"
+      },
+      {
+        "text": "Casting does not change the original variable. Casting to int truncates; float retains fractions with lower precision.",
+        "type": "callout",
+        "title": "Remember",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L4P101",
+    "level_id": "L4",
+    "title": "Arithmetic Operators",
+    "phase": 1,
+    "task_goal": "Explore a basic calculation, order of operations and remainder.",
+    "task_steps": "Choose INT, FLOAT or DOUBLE\nEnter any basic calculation with (+ - x or /) and press evaluate. Note how x becomes * in Java\nTry 3 + 2 x 4 then (3 + 2) x 4 to explore order of operation\nFeel free to explore more operations",
+    "task_desc": "The selected type determines all operands. Java uses * and / for multiplication and division. Press Evaluate after changing an expression or type. Invalid and non-finite results do not count.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Choose INT, FLOAT or DOUBLE",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Enter any basic calculation with (+ - x or /) and press evaluate. Note how x becomes * in Java",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Try 3 + 2 x 4 then (3 + 2) x 4 to explore order of operation",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Feel free to explore more operations",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "The selected type determines all operands. Java uses * and / for multiplication and division. Press Evaluate after changing an expression or type.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Invalid and non-finite results do not count.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Arithmetic operators",
+        "type": "heading"
+      },
+      {
+        "text": "Operators tell Java what to do with values. Arithmetic operators calculate numerical results.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "+",
+            "Add",
+            "2 + 3",
+            "5"
+          ],
+          [
+            "-",
+            "Subtract",
+            "7 - 3",
+            "4"
+          ],
+          [
+            "*",
+            "Multiply",
+            "2 * 3",
+            "6"
+          ],
+          [
+            "/",
+            "Divide",
+            "8 / 2",
+            "4"
+          ],
+          [
+            "%",
+            "Remainder",
+            "10 % 3",
+            "1"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Symbol",
+          "Action",
+          "Example",
+          "Result"
+        ]
+      },
+      {
+        "text": "Order of operations",
+        "type": "heading"
+      },
+      {
+        "text": "Multiplication, division and remainder run before addition and subtraction. Parentheses change the order.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "2 + 3 * 4",
+            "14"
+          ],
+          [
+            "(2 + 3) * 4",
+            "20"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Expression",
+          "Result"
+        ]
+      },
+      {
+        "text": "Data types and division",
+        "type": "heading"
+      },
+      {
+        "rows": [
+          [
+            "7 / 2",
+            "int",
+            "3"
+          ],
+          [
+            "7.0f / 2.0f",
+            "float",
+            "3.5"
+          ],
+          [
+            "7.0 / 2.0",
+            "double",
+            "3.5"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Expression",
+          "Type",
+          "Result"
+        ]
+      },
+      {
+        "text": "% gives the remainder, not a percentage. Integer division discards the fractional part.",
+        "type": "callout",
+        "title": "Remember",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L4P102",
+    "level_id": "L4",
+    "title": "Comparison Operators",
+    "phase": 1,
+    "task_goal": "Compare two fixed values and observe true or false.",
+    "task_steps": "Look at the fixed numbers 6 and 2.\nSelect < and >. Predict each result and check the TV.\nSelect == and !=. Compare the results.\nSelect <= and >=. Review the equal-value examples in Learn.\nExplore all six operators to unlock Logical.",
+    "task_desc": "The numbers stay the same. Selecting an operator automatically updates the result.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Look at the fixed numbers 6 and 2.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Select < and >. Predict each result and check the TV.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Select == and !=. Compare the results.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Select <= and >=. Review the equal-value examples in Learn.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Explore all six operators to unlock Logical.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "The numbers stay the same. Selecting an operator automatically updates the result.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Comparison operators",
+        "type": "heading"
+      },
+      {
+        "text": "A comparison asks a question about two values. Java returns true or false.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "<",
+            "Less than",
+            "6 < 2",
+            "false"
+          ],
+          [
+            ">",
+            "Greater than",
+            "6 > 2",
+            "true"
+          ],
+          [
+            "==",
+            "Equal to",
+            "6 == 2",
+            "false"
+          ],
+          [
+            "!=",
+            "Not equal to",
+            "6 != 2",
+            "true"
+          ],
+          [
+            "<=",
+            "Less than or equal to",
+            "2 <= 2",
+            "true"
+          ],
+          [
+            ">=",
+            "Greater than or equal to",
+            "6 >= 6",
+            "true"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Operator",
+          "Meaning",
+          "Example",
+          "Result"
+        ]
+      },
+      {
+        "text": "= assigns a value. == compares values.",
+        "type": "callout",
+        "title": "One or two equals signs?",
+        "variant": "info"
+      },
+      {
+        "code": "int age = 65;\nSystem.out.println(age >= 60);",
+        "type": "example",
+        "result": "true",
+        "language": "java"
+      }
+    ]
+  },
+  {
+    "activity_id": "L4P103",
+    "level_id": "L4",
+    "title": "Logical Operators",
+    "phase": 1,
+    "task_goal": "Explore how logical operators control a result.",
+    "task_steps": "Select AND (&&). Try all four combinations of the two switches. Watch the torch.\nSelect OR (||). Try all four combinations again and compare the results.\nSelect NOT (!). Only the first switch remains. Try both states.\nFinish all three objectives. Revisit unlocked operator tabs or continue exploring.",
+    "task_desc": "Results update automatically when an operator or input changes. AND needs both inputs, OR at least one, and NOT reverses one input. All three tabs are required before Phase 2.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Select AND (&&). Try all four combinations of the two switches. Watch the torch.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Select OR (||). Try all four combinations again and compare the results.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Select NOT (!). Only the first switch remains. Try both states.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Finish all three objectives. Revisit unlocked operator tabs or continue exploring.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Results update automatically when an operator or input changes. AND needs both inputs, OR at least one, and NOT reverses one input. All three tabs are required before Phase 2.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Logical operators",
+        "type": "heading"
+      },
+      {
+        "text": "Logical operators combine or reverse boolean values. The switches represent true or false and the torch shows the result.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "&&",
+            "AND",
+            "Both A and B are true."
+          ],
+          [
+            "||",
+            "OR",
+            "At least one input is true."
+          ],
+          [
+            "!",
+            "NOT",
+            "The input is false."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Operator",
+          "Meaning",
+          "When true"
+        ]
+      },
+      {
+        "rows": [
+          [
+            "false",
+            "false",
+            "false",
+            "false"
+          ],
+          [
+            "false",
+            "true",
+            "false",
+            "true"
+          ],
+          [
+            "true",
+            "false",
+            "false",
+            "true"
+          ],
+          [
+            "true",
+            "true",
+            "true",
+            "true"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "A",
+          "B",
+          "A && B",
+          "A || B"
+        ]
+      },
+      {
+        "rows": [
+          [
+            "false",
+            "true"
+          ],
+          [
+            "true",
+            "false"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "A",
+          "!A"
+        ]
+      },
+      {
+        "code": "boolean senior = true;\nboolean member = false;\nSystem.out.println(senior || member);",
+        "type": "example",
+        "result": "true",
+        "language": "java"
+      }
+    ]
+  },
+  {
+    "activity_id": "L4P2",
+    "level_id": "L4",
+    "title": "Arithmetic Operators",
+    "phase": 2,
+    "task_goal": "Change Your Player's Stats",
+    "task_steps": "Declare a double variable named newHealth. Use the existing health variable to increase health by 1.\nDeclare an int variable named newCoins. Use the existing coins variable to decrease coins by 1.\nClick Run to observe the changes in the game canvas.",
+    "task_desc": "Your player currently has 2.5 health points and 8 coins. Use arithmetic operators to calculate new values for your player.\nExpected outcome: Health 2.5 → 3.5; Coins 8 → 7.\nExplore further: After completing the task, try different arithmetic operators, numbers and parentheses to observe how they affect your player's stats.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Declare a double variable named newHealth. Use the existing health variable to increase health by 1.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Declare an int variable named newCoins. Use the existing coins variable to decrease coins by 1.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Click Run to observe the changes in the game canvas.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Your player currently has 2.5 health points and 8 coins. Use arithmetic operators to calculate new values for your player.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Expected outcome",
+        "type": "heading"
+      },
+      {
+        "rows": [
+          [
+            "Health",
+            "2.5",
+            "3.5"
+          ],
+          [
+            "Coins",
+            "8",
+            "7"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Stat",
+          "Before",
+          "After"
+        ]
+      },
+      {
+        "text": "Explore further",
+        "type": "heading"
+      },
+      {
+        "text": "After completing the task, try different arithmetic operators, numbers and parentheses to observe how they affect your player's stats.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "What are arithmetic operators?",
+        "type": "heading"
+      },
+      {
+        "text": "Arithmetic operators are symbols used in Java to perform mathematical calculations. They allow you to calculate new values using numbers or existing variables. In games, they can increase health, decrease coins, calculate scores and determine remaining lives.",
+        "type": "paragraph"
+      },
+      {
+        "text": "1. Arithmetic operators in Java",
+        "type": "heading"
+      },
+      {
+        "rows": [
+          [
+            "+",
+            "Addition",
+            "8 + 2",
+            "10"
+          ],
+          [
+            "-",
+            "Subtraction",
+            "8 - 2",
+            "6"
+          ],
+          [
+            "*",
+            "Multiplication",
+            "8 * 2",
+            "16"
+          ],
+          [
+            "/",
+            "Division",
+            "8 / 2",
+            "4"
+          ],
+          [
+            "%",
+            "Remainder",
+            "8 % 3",
+            "2"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Operator",
+          "Meaning",
+          "Example",
+          "Result"
+        ]
+      },
+      {
+        "text": "Java uses * for multiplication and / for division. % returns the remainder, not a percentage.",
+        "type": "callout",
+        "title": "Remember",
+        "variant": "info"
+      },
+      {
+        "text": "2. Using operators with variables",
+        "type": "heading"
+      },
+      {
+        "text": "Instead of calculating using numbers directly, you can use values stored inside variables.",
+        "type": "paragraph"
+      },
+      {
+        "code": "int score = 10;\nint newScore = score + 5;",
+        "type": "example",
+        "result": "score = 10; newScore = 15",
+        "language": "java"
+      },
+      {
+        "text": "Java retrieves the value stored in score, adds 5, and stores the result in newScore. The original score remains 10.",
+        "type": "paragraph"
+      },
+      {
+        "text": "3. Choosing the correct data type",
+        "type": "heading"
+      },
+      {
+        "code": "int points = 6 + 2;\ndouble energy = 4.5 + 2;",
+        "type": "example",
+        "result": "points = 8; energy = 6.5",
+        "language": "java"
+      },
+      {
+        "text": "Use int to store whole numbers and double to store values that may contain decimals.",
+        "type": "paragraph"
+      },
+      {
+        "text": "When both operands are integers, Java performs integer division. 5 / 2 gives 2, while 5.0 / 2 gives 2.5.",
+        "type": "callout",
+        "title": "Be careful with division",
+        "variant": "info"
+      },
+      {
+        "text": "4. Order of operations",
+        "type": "heading"
+      },
+      {
+        "text": "Multiplication, division and remainder are evaluated before addition and subtraction. Operators with the same priority are evaluated from left to right. Parentheses control which calculation happens first.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "2 + 3 * 4",
+            "2 + 12",
+            "14"
+          ],
+          [
+            "(2 + 3) * 4",
+            "5 * 4",
+            "20"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Expression",
+          "Calculation",
+          "Result"
+        ]
+      },
+      {
+        "text": "5. Connecting code to the game",
+        "type": "heading"
+      },
+      {
+        "text": "Your Java variables represent your player's health and coins. When you run your code, the calculated values will be reflected in the game canvas. Change your arithmetic expressions to observe how different calculations affect your player's stats.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Ready to practise?",
+        "type": "heading"
+      },
+      {
+        "text": "Return to the Your Task tab and apply what you have learned.",
+        "type": "paragraph"
+      }
+    ]
+  },
+  {
+    "activity_id": "L5P1",
+    "level_id": "L5",
+    "title": "Booleans",
+    "phase": 1,
+    "task_goal": "Explore how a boolean changes the circuit path and output.",
+    "task_steps": "Flick the switch to TRUE and follow the glowing signal.\nObserve the value 1 when the signal arrives.\nFlick the switch to FALSE and follow the other path to value 0.\nExplore both states to finish the activity. Switch again to compare.",
+    "task_desc": "Each switch position represents a boolean. The signal reveals its output once it reaches the tile.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Flick the switch to TRUE and follow the glowing signal.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Observe the value 1 when the signal arrives.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Flick the switch to FALSE and follow the other path to value 0.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Explore both states to finish the activity. Switch again to compare.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Each switch position represents a boolean. The signal reveals its output once it reaches the tile.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Boolean values",
+        "type": "heading"
+      },
+      {
+        "text": "Java uses boolean values when a program needs to decide between two states, such as whether a player is alive.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "true",
+            "Condition is true",
+            "1 (visual)"
+          ],
+          [
+            "false",
+            "Condition is false",
+            "0 (visual)"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Value",
+          "Meaning",
+          "Circuit output"
+        ]
+      },
+      {
+        "code": "boolean isAlive = true;\nSystem.out.println(isAlive);",
+        "type": "example",
+        "result": "true",
+        "language": "java"
+      },
+      {
+        "text": "The tiles 1 and 0 are visual signals. Java booleans are true and false, not numbers.",
+        "type": "callout",
+        "title": "Java values",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L5P2",
+    "level_id": "L5",
+    "title": "Booleans",
+    "phase": 2,
+    "task_goal": "Equip Your Player",
+    "task_steps": "Change the value of hasWeapon to equip your player.\nClick Run and observe the changes.",
+    "task_desc": "Your player does not have a weapon yet. Change the boolean value to equip your player.\n\nExplore further\nTry declaring more boolean variables to control your player's state.\nisAlive — Control whether your player is alive.\nisSitting — Control whether your player is sitting.\nTry different combinations of boolean values and observe what happens.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Change the value of hasWeapon to equip your player.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Click Run and observe the changes.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Your player does not have a weapon yet. Change the boolean value to equip your player.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Explore further",
+        "type": "heading"
+      },
+      {
+        "text": "Try declaring more boolean variables to control your player's state.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "isAlive",
+            "Whether your player is alive."
+          ],
+          [
+            "isSitting",
+            "Whether your player is sitting."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Variable",
+          "Controls"
+        ]
+      },
+      {
+        "text": "Try different combinations of boolean values and observe what happens.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "What is a boolean?",
+        "type": "heading"
+      },
+      {
+        "text": "A boolean is a data type that stores only two possible values: true or false. Unlike numbers and strings, booleans represent whether something is true or not.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "true",
+            "Yes / On / Active"
+          ],
+          [
+            "false",
+            "No / Off / Inactive"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Value",
+          "Example meaning"
+        ]
+      },
+      {
+        "text": "Why do we need booleans?",
+        "type": "heading"
+      },
+      {
+        "text": "Programs need to remember the state of different things, such as whether a light is on, a player is alive or a mission is completed. Booleans allow us to store this information using just two possible values.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Declaring a boolean",
+        "type": "heading"
+      },
+      {
+        "text": "Just like other variables, a boolean has a data type, a name and a value.",
+        "type": "paragraph"
+      },
+      {
+        "code": "boolean lightOn = true;",
+        "type": "example",
+        "result": "lightOn = true",
+        "language": "java"
+      },
+      {
+        "rows": [
+          [
+            "Data type",
+            "boolean"
+          ],
+          [
+            "Variable name",
+            "lightOn"
+          ],
+          [
+            "Value",
+            "true"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Part",
+          "Example"
+        ]
+      },
+      {
+        "text": "The variable name helps us understand what the boolean represents. Here, lightOn stores whether the light is on.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Changing a boolean value",
+        "type": "heading"
+      },
+      {
+        "text": "A boolean value can be changed after it has been declared.",
+        "type": "paragraph"
+      },
+      {
+        "code": "boolean lightOn = true;\nlightOn = false;",
+        "type": "example",
+        "result": "lightOn = false",
+        "language": "java"
+      },
+      {
+        "text": "You do not need to write the data type again when changing an existing variable.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "lightOn = true;",
+            "Light is on"
+          ],
+          [
+            "lightOn = false;",
+            "Light is off"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Assignment",
+          "State"
+        ]
+      },
+      {
+        "text": "Booleans in games",
+        "type": "heading"
+      },
+      {
+        "text": "Games use boolean variables to represent different player states.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "hasWeapon",
+            "Whether the player has a weapon"
+          ],
+          [
+            "isAlive",
+            "Whether the player is alive"
+          ],
+          [
+            "isSitting",
+            "Whether the player is sitting"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Variable",
+          "Represents"
+        ]
+      },
+      {
+        "text": "A player can have multiple boolean variables at the same time. Each variable stores a different piece of information. In Hello Dunia, the game reads these values and updates your player's appearance.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Booleans and decisions",
+        "type": "heading"
+      },
+      {
+        "text": "Booleans can also help programs make decisions. For example, a game can check whether a player is alive before allowing the player to perform an action. You will learn how programs make these decisions in the next level.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Common mistakes",
+        "type": "heading"
+      },
+      {
+        "rows": [
+          [
+            "bool",
+            "boolean"
+          ],
+          [
+            "True",
+            "true"
+          ],
+          [
+            "False",
+            "false"
+          ],
+          [
+            "\"true\"",
+            "true"
+          ],
+          [
+            "1 or 0",
+            "true or false"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Incorrect",
+          "Correct"
+        ]
+      },
+      {
+        "text": "Java uses lowercase boolean values without quotation marks. Numbers such as 1 and 0 cannot be directly assigned to boolean variables.",
+        "type": "callout",
+        "title": "Remember",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L6P101",
+    "level_id": "L6",
+    "title": "If Else Statements",
+    "phase": 1,
+    "task_goal": "Route cars using if, else if and else.",
+    "task_steps": "Choose a blue, green or yellow car and follow its route.\nFollow the current condition on the TV as the car moves.\nChoose any other colour to explore the default lane.\nFinish one matching branch and one default branch to unlock Switch. You may keep exploring.\nUse Pause and Play to pause or resume. Stop returns the car to the start; an unfinished run does not count.",
+    "task_desc": "The first true condition selects a lane. Other colours use the default lane. Complete one matching branch and one default branch. Selecting a car starts the animation automatically; completed objectives stay saved.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Choose a blue, green or yellow car and follow its route.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Follow the current condition on the TV as the car moves.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Choose any other colour to explore the default lane.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Finish one matching branch and one default branch to unlock Switch. You may keep exploring.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Use Pause and Play to pause or resume. Stop returns the car to the start; an unfinished run does not count.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "The first true condition selects a lane. Other colours use the default lane. Complete one matching branch and one default branch.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Selecting a car starts the animation automatically; completed objectives stay saved.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "How Java makes decisions",
+        "type": "heading"
+      },
+      {
+        "text": "An if/else chain checks conditions in order. It runs the first true branch, or else when none match.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "if",
+            "Checks the first condition."
+          ],
+          [
+            "else if",
+            "Checks another condition if earlier ones are false."
+          ],
+          [
+            "else",
+            "Runs when no condition is true."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Keyword",
+          "Purpose"
+        ]
+      },
+      {
+        "code": "String car = \"green\";\nif (car.equals(\"blue\")) {\n    System.out.println(\"Blue lane\");\n} else if (car.equals(\"green\")) {\n    System.out.println(\"Green lane\");\n} else {\n    System.out.println(\"Other colours\");\n}",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "The TV previews the current check using short pseudocode. A dimmed enter instruction means the condition failed. Only the first matching branch runs; later branches are skipped. In Java, compare String contents with .equals().",
+        "type": "paragraph"
+      }
+    ]
+  },
+  {
+    "activity_id": "L6P102",
+    "level_id": "L6",
+    "title": "Switch Statements",
+    "phase": 1,
+    "task_goal": "Match animals to their cases and explore default.",
+    "task_steps": "Click an animal or object to start its animation.\nFollow the current case on the TV as it moves through the circuit.\nFinish at least one matching case and read its sound at the endpoint.\nChoose a value with no matching case and finish the default lane.\nOne matching case and one default case are enough to complete. You may keep exploring.\nUse Pause and Play to pause or resume. Stop returns the selection to the start; an unfinished run does not count.",
+    "task_desc": "A matching case prints its sound. An unmatched value uses default and prints No matching case! Complete one match and one default; repeated matches alone do not complete the activity. Completed objectives stay saved.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Click an animal or object to start its animation.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Follow the current case on the TV as it moves through the circuit.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Finish at least one matching case and read its sound at the endpoint.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Choose a value with no matching case and finish the default lane.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "One matching case and one default case are enough to complete. You may keep exploring.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 6,
+        "content": [
+          {
+            "text": "Use Pause and Play to pause or resume. Stop returns the selection to the start; an unfinished run does not count.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "A matching case prints its sound. An unmatched value uses default and prints No matching case! Complete one match and one default; repeated matches alone do not complete the activity.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Completed objectives stay saved.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Switch statements",
+        "type": "heading"
+      },
+      {
+        "text": "A switch is useful when one value has several possible matches. Each case handles a value. If none match, default runs.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "switch (animal)",
+            "Selects a case using the value."
+          ],
+          [
+            "case",
+            "Runs when the value matches."
+          ],
+          [
+            "break",
+            "Stops the switch after the case."
+          ],
+          [
+            "default",
+            "Runs if none match."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Keyword",
+          "Purpose"
+        ]
+      },
+      {
+        "code": "String animal = \"cat\";\nswitch (animal) {\n    case \"cat\":\n        System.out.println(\"Meow!\");\n        break;\n    case \"dog\":\n        System.out.println(\"Woof!\");\n        break;\n    default:\n        System.out.println(\"No matching case!\");\n}",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "The moving object illustrates the matching decision. Java selects the matching case; it does not literally move an object past each lane.",
+        "type": "paragraph"
+      }
+    ]
+  },
+  {
+    "activity_id": "L6P2",
+    "level_id": "L6",
+    "title": "If Else Statements",
+    "phase": 2,
+    "task_goal": "Control your player's movement using conditional statements.",
+    "task_steps": "Move left\nThe starter code checks whether the left arrow key is pressed. When leftButton is true, subtracting avatarSpeed from avatarX moves your avatar left.\nif (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}\nClick Run, then click inside the game canvas and press the left arrow key. Watch the avatarX value change.\n\nMove right\nAdd an else if condition that checks rightButton. Inside it, increase avatarX by avatarSpeed to move your avatar right.\nClick Run and press the right arrow key to test your code.\n\nJump\nAdd another else if condition that checks upButton. Inside it, increase avatarY by jumpHeight to make your avatar jump.\nClick Run and press the up arrow key to test your code.",
+    "task_desc": "Test your controls\nClick Run, then click inside the game canvas. Try pressing the left, right and up arrow keys to test each movement. Complete all three movements to unlock the next activity.\n\nExplore further\nAfter completing the task, try changing avatarSpeed or jumpHeight. Click Run and observe how the movement changes.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "title": "Move left",
+        "number": 1,
+        "content": [
+          {
+            "text": "The starter code checks whether the left arrow key is pressed. When leftButton is true, subtracting avatarSpeed from avatarX moves your avatar left.",
+            "type": "paragraph"
+          },
+          {
+            "code": "if (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}",
+            "type": "code",
+            "language": "java"
+          },
+          {
+            "text": "Click Run, then click inside the game canvas and press the left arrow key. Watch the avatarX value change.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "title": "Move right",
+        "number": 2,
+        "content": [
+          {
+            "text": "Add an else if condition that checks rightButton. Inside it, increase avatarX by avatarSpeed to move your avatar right.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Click Run and press the right arrow key to test your code.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "title": "Jump",
+        "number": 3,
+        "content": [
+          {
+            "text": "Add another else if condition that checks upButton. Inside it, increase avatarY by jumpHeight to make your avatar jump.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Click Run and press the up arrow key to test your code.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Test your controls",
+        "type": "heading"
+      },
+      {
+        "text": "Click Run, then click inside the game canvas. Try pressing the left, right and up arrow keys to test each movement.",
+        "type": "paragraph"
+      },
+      {
+        "keys": [
+          {
+            "key": "ArrowLeft",
+            "label": "Left",
+            "enabled": true
+          },
+          {
+            "key": "ArrowRight",
+            "label": "Right",
+            "enabled": true
+          },
+          {
+            "key": "ArrowUp",
+            "label": "Jump",
+            "enabled": true
+          },
+          {
+            "key": "ArrowDown",
+            "label": "No action",
+            "enabled": false
+          }
+        ],
+        "type": "keyboard_guide"
+      },
+      {
+        "text": "Complete all three movements to unlock the next activity.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Explore further",
+        "type": "heading"
+      },
+      {
+        "text": "After completing the task, try changing avatarSpeed or jumpHeight. Click Run and observe how the movement changes.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Making decisions with if and else if",
+        "type": "heading"
+      },
+      {
+        "text": "Conditional statements let your program choose what to do based on a condition. In Hello Dunia, your avatar can perform different actions depending on which arrow key you press.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Keyboard buttons as booleans",
+        "type": "heading"
+      },
+      {
+        "text": "Hello Dunia provides three boolean variables to your code. Each is true when its corresponding arrow key is pressed and false otherwise. You do not need to declare them yourself.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "leftButton",
+            "Left arrow pressed"
+          ],
+          [
+            "rightButton",
+            "Right arrow pressed"
+          ],
+          [
+            "upButton",
+            "Up arrow pressed"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Variable",
+          "When true"
+        ]
+      },
+      {
+        "text": "An if condition must be true or false. A boolean already stores one of these values, so you can put its name directly inside the parentheses.",
+        "type": "paragraph"
+      },
+      {
+        "code": "if (leftButton) {\n    avatarX = avatarX - avatarSpeed;\n}",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "If leftButton is true, Java runs the code between the braces. Otherwise, Java skips that block.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Checking another condition",
+        "type": "heading"
+      },
+      {
+        "text": "Use else if when the program should check another condition only if the previous condition was false. Java runs the first matching block in the chain.",
+        "type": "paragraph"
+      },
+      {
+        "code": "if (condition1) {\n    // First action\n} else if (condition2) {\n    // Second action\n} else {\n    // No matching condition\n}",
+        "type": "code",
+        "language": "java"
+      },
+      {
+        "text": "The names condition1 and condition2 are placeholders for boolean conditions. An else block is optional; if no condition is true and there is no else, nothing in the chain runs.",
+        "type": "paragraph"
+      },
+      {
+        "text": "Position and movement",
+        "type": "heading"
+      },
+      {
+        "rows": [
+          [
+            "avatarX",
+            "Horizontal position"
+          ],
+          [
+            "avatarY",
+            "Height above the ground"
+          ],
+          [
+            "avatarSpeed",
+            "Horizontal distance per key press"
+          ],
+          [
+            "jumpHeight",
+            "Height gained when jumping"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Variable",
+          "What it controls"
+        ]
+      },
+      {
+        "text": "Subtracting from avatarX moves your avatar left. Adding to avatarX moves it right. In this activity, increasing avatarY moves the avatar upwards.",
+        "type": "paragraph"
+      },
+      {
+        "text": "The game handles the jump animation and landing. Java calculates the position changes; Hello Dunia applies them to the canvas.",
+        "type": "paragraph"
+      },
+      {
+        "text": "The keyboard booleans are supplied by Hello Dunia. The game handles keyboard input for you; you will learn more about methods and classes in later levels.",
+        "type": "callout",
+        "title": "Remember",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L7P1",
+    "level_id": "L7",
+    "title": "Loops",
+    "phase": 1,
+    "task_goal": "Explore how loop conditions control football shots.",
+    "task_steps": "Select FOR LOOP. Enter a starting goal and target between 0 and 10, choose a comparison and ++ or --.\nPress Play. Watch the condition, goals and attempts after each shot.\nTry WHILE LOOP with a condition that starts true and stops naturally.\nTry DO WHILE LOOP with a condition false at the start. Observe its first shot.\nComplete all three objectives. If a run cannot finish within 10 shots, change the condition or update and retry.",
+    "task_desc": "Attempts increase once per iteration. For and while check before a shot; do-while checks after. The game rejects configurations that cannot stop within ten iterations.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Select FOR LOOP. Enter a starting goal and target between 0 and 10, choose a comparison and ++ or --.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Press Play. Watch the condition, goals and attempts after each shot.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Try WHILE LOOP with a condition that starts true and stops naturally.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Try DO WHILE LOOP with a condition false at the start. Observe its first shot.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Complete all three objectives. If a run cannot finish within 10 shots, change the condition or update and retry.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Attempts increase once per iteration. For and while check before a shot; do-while checks after. The game rejects configurations that cannot stop within ten iterations.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Loops repeat actions",
+        "type": "heading"
+      },
+      {
+        "text": "A loop repeats its body while the condition is true. One repetition is one shot. The goal counter changes by one and attempts count the number of repetitions.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "for",
+            "Before each repetition",
+            "Yes"
+          ],
+          [
+            "while",
+            "Before each repetition",
+            "Yes"
+          ],
+          [
+            "do-while",
+            "After each repetition",
+            "No"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Loop",
+          "Condition checked",
+          "Can run zero times?"
+        ]
+      },
+      {
+        "rows": [
+          [
+            "Start goal",
+            "Initial counter value."
+          ],
+          [
+            "Operator and target",
+            "Condition that decides whether to repeat."
+          ],
+          [
+            "++ / --",
+            "Add or subtract 1 each repetition."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Part",
+          "Purpose"
+        ]
+      },
+      {
+        "code": "for (int goals = 0; goals < 3; goals++) {\n    System.out.println(goals);\n}",
+        "type": "example",
+        "result": "0\n1\n2",
+        "language": "java"
+      },
+      {
+        "text": "For and while skip the body. Do-while runs it once before checking.",
+        "type": "callout",
+        "title": "Initially false condition",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L7P2",
+    "level_id": "L7",
+    "title": "CONTENT PENDING — L7P2",
+    "phase": 2,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L8P1",
+    "level_id": "L8",
+    "title": "Arrays",
+    "phase": 1,
+    "task_goal": "Fill five slots, find a stored animal and replace one value.",
+    "task_steps": "Click an animal. Watch it move to the next empty slot. Repeat until all five are filled.\nEnter an index from 0 to 4 and select FIND ANIMAL. Watch the animal move out and return.\nEnter an index in the replace field, select REPLACE ANIMAL and click a different animal.\nSelect VIEW OUTPUT to see the current Java array and printed contents. Compare the TV with the slots.\nFinish the Fill, Find and Replace objectives. Keep exploring if you wish.",
+    "task_desc": "Finding reads a stored value without deleting it. Replacing changes only that index; the array always contains five slots. Invalid indices do not change it.",
+    "task_steps_json": [
+      {
+        "type": "step",
+        "number": 1,
+        "content": [
+          {
+            "text": "Click an animal. Watch it move to the next empty slot. Repeat until all five are filled.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 2,
+        "content": [
+          {
+            "text": "Enter an index from 0 to 4 and select FIND ANIMAL. Watch the animal move out and return.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 3,
+        "content": [
+          {
+            "text": "Enter an index in the replace field, select REPLACE ANIMAL and click a different animal.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 4,
+        "content": [
+          {
+            "text": "Select VIEW OUTPUT to see the current Java array and printed contents. Compare the TV with the slots.",
+            "type": "paragraph"
+          }
+        ]
+      },
+      {
+        "type": "step",
+        "number": 5,
+        "content": [
+          {
+            "text": "Finish the Fill, Find and Replace objectives. Keep exploring if you wish.",
+            "type": "paragraph"
+          }
+        ]
+      }
+    ],
+    "task_desc_json": [
+      {
+        "text": "Finding reads a stored value without deleting it. Replacing changes only that index; the array always contains five slots. Invalid indices do not change it.",
+        "type": "paragraph"
+      }
+    ],
+    "learn_content": [
+      {
+        "text": "Arrays store values in order",
+        "type": "heading"
+      },
+      {
+        "text": "An array keeps several values of the same type under one name. Java starts counting at index 0, so five slots use indices 0 to 4.",
+        "type": "paragraph"
+      },
+      {
+        "code": "String[] animals = {\"cat\", \"dog\", \"duck\"};",
+        "type": "example",
+        "result": "A three-slot String array",
+        "language": "java"
+      },
+      {
+        "rows": [
+          [
+            "Value",
+            "cat",
+            "dog",
+            "duck"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Index",
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      {
+        "rows": [
+          [
+            "Find",
+            "animals[1]",
+            "Reads dog without removing it."
+          ],
+          [
+            "Replace",
+            "animals[1] = \"pig\";",
+            "Changes that slot to pig."
+          ],
+          [
+            "View",
+            "java.util.Arrays.toString(animals)",
+            "Shows values in order."
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Action",
+          "Java example",
+          "What happens"
+        ]
+      },
+      {
+        "text": "An array with length 5 has no index 5. Use 0 through 4.",
+        "type": "callout",
+        "title": "Index vs length",
+        "variant": "info"
+      }
+    ]
+  },
+  {
+    "activity_id": "L8P2",
+    "level_id": "L8",
+    "title": "CONTENT PENDING — L8P2",
+    "phase": 2,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L9P1",
+    "level_id": "L9",
+    "title": "CONTENT PENDING — L9P1",
+    "phase": 1,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  },
+  {
+    "activity_id": "L9P2",
+    "level_id": "L9",
+    "title": "CONTENT PENDING — L9P2",
+    "phase": 2,
+    "task_goal": null,
+    "task_steps": null,
+    "task_desc": null,
+    "task_steps_json": null,
+    "task_desc_json": null,
+    "learn_content": null
+  }
+]

@@ -1,18 +1,27 @@
 export const MAIN_PREFIX = 'public class Main {\n    public static void main(String[] args) {\n'
 export const MAIN_SUFFIX = '    }\n}\n'
 export const VARIABLE_TYPES = Object.freeze({ avatarX: 'int', avatarY: 'int', avatarName: 'String', moveSpeed: 'double', isVisible: 'boolean' })
-export const VARIABLES_STARTER = `${MAIN_PREFIX}        // Declare the five variables here, following Your Task.\n        \n${MAIN_SUFFIX}`
+export const VARIABLES_STARTER = `${MAIN_PREFIX}        int avatarX = 80;\n        // Continue with the remaining declarations and print statements.\n        System.out.println("avatarX=" + avatarX);\n${MAIN_SUFFIX}`
 
-export function mainBodyFromSource(source) {
+// Finds the code inside main() and where it starts in the editor, so server
+// line numbers can be shown as editor line numbers for any class layout.
+export function locateMainBody(source) {
   // Pasted programs need not reproduce the editor's indentation or final LF.
   // Normalize rich-text indentation without changing spaces inside literals.
   const normalized = source.replace(/\r\n?/g, '\n').replace(/^[\t \u00a0]+/gm, indentation => indentation.replace(/\u00a0/g, ' '))
-  if (normalized.startsWith(MAIN_PREFIX) && normalized.endsWith(MAIN_SUFFIX)) return normalized.slice(MAIN_PREFIX.length, -MAIN_SUFFIX.length)
-  const match = normalized.match(/^\s*public\s+class\s+Main\s*\{\s*public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+args\s*\)\s*\{([\s\S]*?)\}\s*\}\s*$/)
+  const at = (start, body) => {
+    const before = normalized.slice(0, start)
+    return { body, line: before.split('\n').length, column: before.length - before.lastIndexOf('\n') - 1 }
+  }
+  if (normalized.startsWith(MAIN_PREFIX) && normalized.endsWith(MAIN_SUFFIX)) return at(MAIN_PREFIX.length, normalized.slice(MAIN_PREFIX.length, -MAIN_SUFFIX.length))
+  const match = normalized.match(/^\s*public\s+class\s+Main\s*\{\s*public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+args\s*\)\s*\{([\s\S]*?)\}\s*\}\s*$/d)
   if (!match) throw new Error('Keep public class Main and public static void main(String[] args). Edit the declarations and output statements inside main().')
   // The server still parses every body token and rejects extra classes/methods.
-  return match[1].replace(/^\n/, '').replace(/[\t ]+$/, '')
+  const start = match.indices[1][0] + (match[1].startsWith('\n') ? 1 : 0)
+  return at(start, match[1].replace(/^\n/, '').replace(/[\t ]+$/, ''))
 }
+
+export const mainBodyFromSource = source => locateMainBody(source).body
 
 export function variablesStarterCode(source) {
   try { mainBodyFromSource(source); return source }

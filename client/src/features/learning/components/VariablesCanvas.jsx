@@ -16,8 +16,8 @@ export default function VariablesCanvas({ gameState }) {
   useEffect(() => {
     if (ready && gameState) bridge.dispatchEvent(new CustomEvent('apply-state', { detail: gameState.state }))
   }, [ready, bridge, gameState])
-  return <section className="variables-game-preview" aria-label="Variables game view">
-    <PhaserCanvas sceneFactory={sceneFactory} config={config} label="Java-controlled avatar game" />
-    <footer><span>2D CANVAS - GAME VIEW</span><button disabled={!ready} onClick={() => bridge.dispatchEvent(new Event('stop'))}>STOP</button></footer>
+  return <section className="variables-game-preview" aria-label="Avatar coordinate view">
+    <PhaserCanvas sceneFactory={sceneFactory} config={config} label="Labelled coordinate grid. Origin at the lower left; X increases right and Y increases upward. Avatar coordinates refer to its feet." />
+    <footer><span>COORDINATE VIEW</span><button disabled={!ready} onClick={() => bridge.dispatchEvent(new Event('stop'))}>STOP</button></footer>
   </section>
 }

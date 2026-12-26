@@ -1,0 +1,131 @@
+{
+  "activity": "L8P2",
+  "date": "2026-12-26",
+  "frontend": {
+    "tests": 93,
+    "passed": 93,
+    "failed": 0
+  },
+  "backend": {
+    "tests": 102,
+    "passed": 102,
+    "failed": 0
+  },
+  "focused_java_execution": {
+    "tests": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "canvas_browser_checks": [
+    {
+      "name": "default health, coins, ammo and indexed array",
+      "passed": true
+    },
+    {
+      "name": "decoded Supabase starter displayed",
+      "passed": true
+    },
+    {
+      "name": "SPACE tap fires once",
+      "passed": true
+    },
+    {
+      "name": "holding SPACE fires repeatedly",
+      "passed": true
+    },
+    {
+      "name": "release stops firing",
+      "passed": true
+    },
+    {
+      "name": "editor focus stops firing",
+      "passed": true
+    },
+    {
+      "name": "successful array application resets HUD",
+      "passed": true
+    },
+    {
+      "name": "arrow up jumps",
+      "passed": true
+    },
+    {
+      "name": "arrow right moves and heart collision collects once",
+      "passed": true
+    },
+    {
+      "name": "weapon collision restores ammo",
+      "passed": true
+    },
+    {
+      "name": "coin collision increments coins without array mutation",
+      "passed": true
+    },
+    {
+      "name": "arrow left moves",
+      "passed": true
+    },
+    {
+      "name": "reset respawns items and resets player and HUD",
+      "passed": true
+    },
+    {
+      "name": "continuous fire stops at zero ammo",
+      "passed": true
+    },
+    {
+      "name": "offscreen bullets are removed",
+      "passed": true
+    },
+    {
+      "name": "five array slots supported",
+      "passed": true
+    },
+    {
+      "name": "objective indicators and free exploration render",
+      "passed": true
+    },
+    {
+      "name": "Learn contains table and unrelated animal examples",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    }
+  ],
+  "browser_runtime_errors": [],
+  "remote_java_run_button_checks": [
+    {
+      "name": "Run button executes real Java and applies array",
+      "passed": true
+    },
+    {
+      "name": "indexed replacement updates the same slots",
+      "passed": true
+    },
+    {
+      "name": "console displays real indexed Java output",
+      "passed": true
+    },
+    {
+      "name": "runtime failure retains previous canvas",
+      "passed": true
+    },
+    {
+      "name": "Reset Game preserves learner code",
+      "passed": true
+    },
+    {
+      "name": "Reset Code restores Supabase starter",
+      "passed": true
+    },
+    {
+      "name": "learner draft survives browser reload",
+      "passed": true
+    }
+  ],
+  "browser_session_scope": "isolated browser fixture; no production login or progress changes",
+  "supabase_signed_persistence": "three objective saves verified inside a rolled-back transaction; no retained test learner writes",
+  "configuration_changes": "existing signed progress function supports L8P2; approved activity and hints unchanged"
+}

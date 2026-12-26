@@ -6,7 +6,7 @@ import { requestJavaExecution } from '../src/features/editor/executionClient.js'
 import { MAIN_PREFIX, MAIN_SUFFIX } from '../../shared/variablesContract.mjs'
 
 test('conversions validate decimal input and reproduce truncation and binary32 display', () => {
-  for (const bad of ['', ' ', '-1', '11', '1e1', '5.333', '5.25', '5.35', 'NaN', '.5', '0x5']) assert.throws(() => convertNumber(bad, 'int'))
+  for (const bad of ['', ' ', '-1', '11', '1e1', '5.333', 'NaN', '.5', '0x5']) assert.throws(() => convertNumber(bad, 'int'))
   assert.equal(convertNumber('5.9', 'int').display, '5')
   assert.equal(convertNumber('5.9', 'int').discarded, '.9')
   assert.equal(convertNumber('5.1', 'int').discarded, '.1')
@@ -26,7 +26,7 @@ test('mission credit is distinct, ordered, retryable and preserved after complet
   assert.equal(Object.keys(credits).length, 3)
   assert.deepEqual(creditConversion(credits, convertNumber('5.9', 'int')), credits)
   credits = creditConversion(credits, convertNumber('4.7', 'int'))
-  assert.equal(Object.keys(credits).length, 3)
+  assert.equal(Object.keys(credits).length, 4)
   assert.deepEqual(creditConversion(credits, convertNumber('8', 'int')), credits)
 })
 

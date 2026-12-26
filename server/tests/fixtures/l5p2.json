@@ -1,0 +1,417 @@
+{
+  "activity_id": "L5P2",
+  "level_id": "L5",
+  "prerequisite_activity_id": "L5P1",
+  "title": "Booleans",
+  "phase": 2,
+  "activity_type": "code",
+  "learn_content": [
+    {
+      "text": "What is a boolean?",
+      "type": "heading"
+    },
+    {
+      "text": "A boolean is a data type that stores only two possible values: true or false. Unlike numbers and strings, booleans represent whether something is true or not.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "true",
+          "Yes / On / Active"
+        ],
+        [
+          "false",
+          "No / Off / Inactive"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Value",
+        "Example meaning"
+      ]
+    },
+    {
+      "text": "Why do we need booleans?",
+      "type": "heading"
+    },
+    {
+      "text": "Programs need to remember the state of different things, such as whether a light is on, a player is alive or a mission is completed. Booleans allow us to store this information using just two possible values.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Declaring a boolean",
+      "type": "heading"
+    },
+    {
+      "text": "Just like other variables, a boolean has a data type, a name and a value.",
+      "type": "paragraph"
+    },
+    {
+      "code": "boolean lightOn = true;",
+      "type": "example",
+      "result": "lightOn = true",
+      "language": "java"
+    },
+    {
+      "rows": [
+        [
+          "Data type",
+          "boolean"
+        ],
+        [
+          "Variable name",
+          "lightOn"
+        ],
+        [
+          "Value",
+          "true"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Part",
+        "Example"
+      ]
+    },
+    {
+      "text": "The variable name helps us understand what the boolean represents. Here, lightOn stores whether the light is on.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Changing a boolean value",
+      "type": "heading"
+    },
+    {
+      "text": "A boolean value can be changed after it has been declared.",
+      "type": "paragraph"
+    },
+    {
+      "code": "boolean lightOn = true;\nlightOn = false;",
+      "type": "example",
+      "result": "lightOn = false",
+      "language": "java"
+    },
+    {
+      "text": "You do not need to write the data type again when changing an existing variable.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "lightOn = true;",
+          "Light is on"
+        ],
+        [
+          "lightOn = false;",
+          "Light is off"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Assignment",
+        "State"
+      ]
+    },
+    {
+      "text": "Booleans in games",
+      "type": "heading"
+    },
+    {
+      "text": "Games use boolean variables to represent different player states.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "hasWeapon",
+          "Whether the player has a weapon"
+        ],
+        [
+          "isAlive",
+          "Whether the player is alive"
+        ],
+        [
+          "isSitting",
+          "Whether the player is sitting"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Variable",
+        "Represents"
+      ]
+    },
+    {
+      "text": "A player can have multiple boolean variables at the same time. Each variable stores a different piece of information. In Hello Dunia, the game reads these values and updates your player's appearance.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Booleans and decisions",
+      "type": "heading"
+    },
+    {
+      "text": "Booleans can also help programs make decisions. For example, a game can check whether a player is alive before allowing the player to perform an action. You will learn how programs make these decisions in the next level.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Common mistakes",
+      "type": "heading"
+    },
+    {
+      "rows": [
+        [
+          "bool",
+          "boolean"
+        ],
+        [
+          "True",
+          "true"
+        ],
+        [
+          "False",
+          "false"
+        ],
+        [
+          "\"true\"",
+          "true"
+        ],
+        [
+          "1 or 0",
+          "true or false"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Incorrect",
+        "Correct"
+      ]
+    },
+    {
+      "text": "Java uses lowercase boolean values without quotation marks. Numbers such as 1 and 0 cannot be directly assigned to boolean variables.",
+      "type": "callout",
+      "title": "Remember",
+      "variant": "info"
+    }
+  ],
+  "task_goal": "Equip Your Player",
+  "task_steps": "Change the value of hasWeapon to equip your player.\nClick Run and observe the changes.",
+  "task_desc": "Your player does not have a weapon yet. Change the boolean value to equip your player.\n\nExplore further\nTry declaring more boolean variables to control your player's state.\nisAlive — Control whether your player is alive.\nisSitting — Control whether your player is sitting.\nTry different combinations of boolean values and observe what happens.",
+  "starter_code": "boolean hasWeapon = false;",
+  "game_config": {
+    "ui": {
+      "tab_order": [
+        "your_task",
+        "learn",
+        "dunia_assist"
+      ],
+      "default_tab": "your_task",
+      "objective_labels": [
+        "Equip your player"
+      ],
+      "show_expected_outcome_section": false
+    },
+    "hud": {
+      "fill_mode": "left_to_right_mask",
+      "max_health": 100,
+      "health_unit": "percent",
+      "heart_count": 10,
+      "fill_formula": "clamp(health / 10 - heartIndex, 0, 1)",
+      "initial_coins": 8,
+      "initial_health": 45.5,
+      "coins_unchanged": true,
+      "heart_index_base": 0,
+      "animate_health_change": true,
+      "animation_duration_ms": 1000,
+      "health_by_alive_state": {
+        "true": 45.5,
+        "false": 0
+      },
+      "animate_numeric_label_with_hearts": true,
+      "weapon_and_sitting_do_not_change_health": true,
+      "cancel_previous_animation_on_new_successful_run": true
+    },
+    "reset": {
+      "on_stop": "cancel animation and pending run; restore initial canvas state, preserve learner code and completion",
+      "on_enter": "initial_canvas_state",
+      "preserve_completion": true
+    },
+    "bridge": {
+      "source": "trusted_java_runner_instrumentation",
+      "bindings": {
+        "isAlive": "player.isAlive",
+        "hasWeapon": "player.hasWeapon",
+        "isSitting": "player.isSitting"
+      },
+      "optional_keys": [
+        "isAlive",
+        "isSitting"
+      ],
+      "required_keys": [
+        "hasWeapon"
+      ],
+      "optional_defaults": {
+        "isAlive": true,
+        "isSitting": false
+      },
+      "ignore_stale_run_results": true,
+      "on_invalid_or_failed_run": "retain last successfully applied player state and health; show feedback",
+      "require_verified_final_runtime_values": true,
+      "apply_values_even_if_task_targets_not_met": true,
+      "apply_only_after_successful_run_and_valid_payload": true,
+      "reject_missing_required_key_or_invalid_boolean_payload": true,
+      "require_primitive_boolean_for_declared_supported_variables": true
+    },
+    "canvas": {
+      "layout": "existing_2d_platformer",
+      "reuse_scene": "avatar_variables",
+      "movement_enabled": false,
+      "shooting_enabled": false,
+      "sprite_transition": "instant_texture_swap",
+      "preserve_avatar_and_background": true,
+      "preserve_position_scale_and_ground_alignment": true
+    },
+    "editor": {
+      "language": "java",
+      "file_name": "Main.java",
+      "run_button_label": "RUN",
+      "starter_code_source": "activities.starter_code"
+    },
+    "player": {
+      "asset_names": "suggested; resolve existing supplied assets in code",
+      "initial_state": {
+        "isAlive": true,
+        "hasWeapon": false,
+        "isSitting": false
+      },
+      "sprite_assets": {
+        "sitting": "player_sitting.png",
+        "equipped": "player_armed.png",
+        "standing": "player_idle.png",
+        "lying_down": "player_dead.png"
+      },
+      "sprite_priority": [
+        {
+          "when": {
+            "isAlive": false
+          },
+          "sprite": "lying_down"
+        },
+        {
+          "when": {
+            "isSitting": true
+          },
+          "sprite": "sitting"
+        },
+        {
+          "when": {
+            "hasWeapon": true
+          },
+          "sprite": "equipped"
+        },
+        {
+          "sprite": "standing",
+          "otherwise": true
+        }
+      ],
+      "priority_does_not_mutate_boolean_values": true
+    },
+    "feedback": {
+      "show_guidance": true,
+      "show_runtime_errors": true,
+      "show_compiler_errors": true,
+      "show_mission_progress": true
+    },
+    "execution": {
+      "run_mode": "compile_then_execute",
+      "required_variable": "hasWeapon",
+      "optional_variables": [
+        "isAlive",
+        "isSitting"
+      ],
+      "wrap_snippet_in_main": true,
+      "requires_backend_runner": true,
+      "optional_defaults_each_run": {
+        "isAlive": true,
+        "isSitting": false
+      },
+      "no_duplicate_java_declarations_for_defaults": true
+    },
+    "scene_key": "avatar_boolean_states",
+    "navigation": {
+      "back_button_label": "BACK TO PHASE 1",
+      "next_button_label": "NEXT"
+    },
+    "progression": {
+      "auto_advance": false,
+      "preserve_completion": true,
+      "allow_free_exploration": true
+    },
+    "schema_version": 2,
+    "implementation_status": "proposed_requires_java_runner_scene_adapter_and_source_analysis"
+  },
+  "validation_rules": {
+    "kind": "java_boolean_player_states",
+    "score": 100,
+    "feedback": {
+      "isAlive_false": "Your player must be alive to complete the task.",
+      "isSitting_true": "Your player must be standing to complete the task.",
+      "hasWeapon_false": "Your player does not have a weapon yet.",
+      "invalid_optional_type": "Check the data type of your boolean variable."
+    },
+    "completion": {
+      "preserve_once_completed": true,
+      "unlock_next_without_navigation": true,
+      "persist_across_runs_and_sessions": true,
+      "allow_experimentation_after_completion": true
+    },
+    "count_scope": "current_activity_attempt",
+    "source_check": {
+      "method": "trusted Java parser/compiler analysis and trusted instrumentation of final runtime values; do not infer declarations or values from text matches or printed output",
+      "required": true,
+      "optional_declarations": [
+        {
+          "name": "isAlive",
+          "type": "boolean",
+          "default_if_undeclared": true
+        },
+        {
+          "name": "isSitting",
+          "type": "boolean",
+          "default_if_undeclared": false
+        }
+      ],
+      "required_declarations": [
+        {
+          "name": "hasWeapon",
+          "type": "boolean"
+        }
+      ],
+      "reject_comment_or_string_matches": true,
+      "defaults_only_if_variable_is_undeclared": true,
+      "accept_literal_assignment_and_reassignment": true,
+      "require_reported_values_from_named_variables": true
+    },
+    "schema_version": 2,
+    "checkpoint_policy": "none",
+    "required_missions": [
+      {
+        "id": "equip_player",
+        "label": "Equip your player",
+        "require_all": true,
+        "expected_effective_values": {
+          "isAlive": true,
+          "hasWeapon": true,
+          "isSitting": false
+        }
+      }
+    ],
+    "require_all_missions": true,
+    "implementation_status": "specification_not_implemented",
+    "require_compile_success": true,
+    "require_runtime_success": true,
+    "require_valid_bridge_payload": true
+  },
+  "sequence_no": 2,
+  "is_active": false
+}

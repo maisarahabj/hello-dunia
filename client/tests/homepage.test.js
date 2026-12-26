@@ -42,3 +42,32 @@ test('an active released phase becomes available when its stored prerequisite is
   assert.equal(canOpenActivity({ ...activity, is_active: false }, progress), false)
   assert.equal(canOpenActivity(activity, []), false)
 })
+
+
+test('L1 completion ignores its inactive legacy second phase', () => {
+  const levels = [{ worldId: 'W1', levelId: 'L1', isActive: true }]
+  const activities = [
+    { activity_id: 'L1P1', level_id: 'L1', is_active: true },
+    { activity_id: 'L1P2', level_id: 'L1', is_active: false },
+  ]
+  for (const legacy of [[], [{ activityId: 'L1P2', status: 'unlocked' }], [{ activityId: 'L1P2', status: 'locked' }]]) {
+    const summary = worldProgress('W1', levels, activities, [{ activityId: 'L1P1', status: 'completed' }, ...legacy])
+    assert.equal(summary.completed, 1)
+    assert.equal(summary.levels[0].completed, true)
+    assert.equal(summary.status, 'COMPLETED')
+  }
+  assert.equal(worldProgress('W1', levels, activities, [{ activityId: 'L1P1', status: 'unlocked' }]).completed, 0)
+  assert.equal(canOpenActivity(activities[1], [{ activityId: 'L1P1', status: 'completed' }]), false)
+})
+
+test('an inactive unfinished phase does not block completion while active phases remain required', () => {
+  const levels = [{ worldId: 'W1', levelId: 'L2', isActive: true }]
+  const activities = [
+    { activity_id: 'L2P1', level_id: 'L2', is_active: true },
+    { activity_id: 'L2P2', level_id: 'L2', is_active: true },
+    { activity_id: 'L2OLD', level_id: 'L2', is_active: false },
+  ]
+  assert.equal(worldProgress('W1', levels, activities, [{ activityId: 'L2P1', status: 'completed' }]).completed, 0)
+  assert.equal(worldProgress('W1', levels, activities, ['L2P1', 'L2P2'].map(activityId => ({ activityId, status: 'completed' }))).completed, 1)
+  assert.equal(worldProgress('W1', levels, activities.map(activity => ({ ...activity, is_active: false })), []).completed, 0)
+})

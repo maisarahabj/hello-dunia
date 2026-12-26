@@ -7,7 +7,7 @@ export class VariablesSourceError extends Error {
 // A deliberately small Java grammar for this declarations activity. Every byte
 // is tokenized and every token is parsed. Arbitrary Java is never instrumented.
 export function parseVariablesBody(source) {
-  let offset = 0; let line = 3
+  let offset = 0; let line = 1
   const tokens = []
   const fail = message => { throw new VariablesSourceError(message, line) }
   if (/\\u/i.test(source)) fail('Unicode source escapes are not supported in this activity. Type the characters directly.')
@@ -42,6 +42,7 @@ export function parseVariablesBody(source) {
   }
   let index = 0
   const declarations = {}
+  const reportedVariables = new Set()
   const peek = () => tokens[index]?.text
   const error = message => { throw new VariablesSourceError(message, tokens[index]?.line ?? line) }
   const take = expected => { if (peek() !== expected) error(`Expected ${expected}.`); index++ }
@@ -70,10 +71,11 @@ export function parseVariablesBody(source) {
       declarations[name] = type; index++; take('='); expression(); take(';')
     } else if (peek() === 'System') {
       for (const part of ['System', '.', 'out', '.', 'println', '(']) take(part)
+      const start = index
       if (peek() !== ')') expression()
+      for (const token of tokens.slice(start, index)) if (token.kind === 'word' && Object.hasOwn(VARIABLE_TYPES, token.text)) reportedVariables.add(token.text)
       take(')'); take(';')
     } else error('This activity accepts variable declarations and System.out.println() inside main().')
   }
-  for (const name of Object.keys(VARIABLE_TYPES)) if (!Object.hasOwn(declarations, name)) error(`Declare ${VARIABLE_TYPES[name]} ${name} before running the activity.`)
-  return { declarations }
+  return { declarations, reportedVariables: [...reportedVariables] }
 }

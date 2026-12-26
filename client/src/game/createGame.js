@@ -5,8 +5,8 @@ export function createGameConfig(Phaser, parent, scene) {
     width: 640,
     height: 360,
     backgroundColor: '#1d2423',
-    pixelArt: true,
-    render: { pixelArt: true, antialias: false },
+    pixelArt: false,
+    render: { pixelArt: false, antialias: true, antialiasGL: true, roundPixels: false },
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [scene],
   }

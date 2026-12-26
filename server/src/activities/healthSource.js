@@ -5,7 +5,7 @@ export class HealthSourceError extends Error {
 // Restricted, fully tokenized declaration grammar. Comments/strings never count
 // as declarations. No statements that mutate values or forge output are allowed.
 export function parseHealthBody(source) {
-  let offset = 0; let line = 3
+  let offset = 0; let line = 1
   const tokens = []
   const fail = message => { throw new HealthSourceError(message, line) }
   if (/\\u/i.test(source)) fail('Type Java characters directly; Unicode source escapes are not supported here.')

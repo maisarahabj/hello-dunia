@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { createMatchingScene } from '../../../worlds/world-1/level-2/phase-1/Phase1Scene.js'
 import { matchingSpec, SLOT_LAYOUT, TOKEN_LAYOUT } from '../../../worlds/world-1/level-2/phase-1/phase1Logic.js'
 
 const canvasConfig = { width: 774, height: 650, transparent: true, backgroundColor: undefined, scale: { mode: 0, autoCenter: 0 } }
 
-export default function MatchingWorkspace({ gameConfig, onStateChange }) {
+export default function MatchingWorkspace({ gameConfig, onStateChange, onEvidence }) {
   const [bridge] = useState(() => new EventTarget())
   const [ready, setReady] = useState(false)
+  const reported = useRef(new Set())
   const [selected, setSelected] = useState(null)
   const [state, setState] = useState({ placements: {}, complete: false, feedback: '' })
   const { spec, error } = useMemo(() => {
@@ -20,12 +21,17 @@ export default function MatchingWorkspace({ gameConfig, onStateChange }) {
     const update = event => {
       setState(event.detail)
       onStateChange(event.detail)
+      for (const [slotId, tokenId] of Object.entries(event.detail.placements)) {
+        if (reported.current.has(slotId)) continue
+        reported.current.add(slotId)
+        onEvidence?.({ kind: 'type_match', tokenId, slotId })
+      }
       setSelected(null)
     }
     bridge.addEventListener('ready', ready)
     bridge.addEventListener('match-state', update)
     return () => { bridge.removeEventListener('ready', ready); bridge.removeEventListener('match-state', update) }
-  }, [bridge, onStateChange])
+  }, [bridge, onStateChange, onEvidence])
   function choose(token) {
     setSelected(token.id)
     setState(previous => ({ ...previous, feedback: `${token.label} selected. Choose a data-type slot and press Enter.` }))

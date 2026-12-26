@@ -8,7 +8,7 @@ import { mapActivity } from '../models/activityModel.js'
 export async function listPublicActivities(levelId) {
   const { data, error } = await requireSupabase()
     .from(TABLES.activities)
-    .select('activity_id,level_id,prerequisite_activity_id,title,phase,activity_type,learn_content,task_goal,task_steps,task_desc,starter_code,game_config,sequence_no,is_active')
+    .select('activity_id,level_id,prerequisite_activity_id,title,phase,activity_type,learn_content,task_goal,task_steps,task_desc,task_steps_json,task_desc_json,starter_code,game_config,sequence_no,is_active')
     .eq('level_id', levelId)
     .eq('is_active', true)
     .order('phase')

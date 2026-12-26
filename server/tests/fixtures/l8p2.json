@@ -1,0 +1,496 @@
+{
+  "activity_id": "L8P2",
+  "level_id": "L8",
+  "prerequisite_activity_id": "L8P1",
+  "title": "Fill Your Item Slots",
+  "phase": 2,
+  "activity_type": "code",
+  "learn_content": [
+    {
+      "text": "Arrays",
+      "type": "heading"
+    },
+    {
+      "text": "An array stores multiple values of the same type.",
+      "type": "paragraph"
+    },
+    {
+      "code": "String[] animals = {\"cat\", \"dog\", \"bird\"};",
+      "type": "example",
+      "result": "A three-element String array",
+      "language": "java"
+    },
+    {
+      "text": "Array indexes",
+      "type": "heading"
+    },
+    {
+      "text": "Each element has a position called an index. Indexes start at 0.",
+      "type": "paragraph"
+    },
+    {
+      "rows": [
+        [
+          "Value",
+          "cat",
+          "dog",
+          "bird"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Index",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "text": "Access an element",
+      "type": "heading"
+    },
+    {
+      "text": "Use its index to retrieve a value.",
+      "type": "paragraph"
+    },
+    {
+      "code": "System.out.println(animals[1]);",
+      "type": "example",
+      "result": "dog",
+      "language": "java"
+    },
+    {
+      "text": "Replace an element",
+      "type": "heading"
+    },
+    {
+      "text": "Use its index to change an existing value.",
+      "type": "paragraph"
+    },
+    {
+      "code": "animals[1] = \"rabbit\";",
+      "type": "example",
+      "result": "cat, rabbit, bird",
+      "language": "java"
+    },
+    {
+      "text": "The value changes, but its index stays the same.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Empty strings",
+      "type": "heading"
+    },
+    {
+      "text": "An empty string contains no characters.",
+      "type": "paragraph"
+    },
+    {
+      "code": "String[] colours = {\"red\", \"\", \"blue\"};",
+      "type": "example",
+      "result": "Three elements",
+      "language": "java"
+    },
+    {
+      "text": "This array still contains three elements.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Array length",
+      "type": "heading"
+    },
+    {
+      "code": "System.out.println(animals.length);",
+      "type": "example",
+      "result": "3",
+      "language": "java"
+    },
+    {
+      "text": "Different array types",
+      "type": "heading"
+    },
+    {
+      "code": "int[] numbers = {10, 20, 30};\ndouble[] prices = {2.5, 3.9};\nboolean[] switches = {true, false};",
+      "type": "example",
+      "result": "",
+      "language": "java"
+    },
+    {
+      "text": "An array has a fixed length after creation. You can replace its values, but cannot directly increase its length. Editing the declaration and running again creates a new array.",
+      "type": "callout",
+      "title": "Remember",
+      "variant": "info"
+    },
+    {
+      "text": "Hello Dunia handles displaying your game items for you. You will learn how classes and objects work in a future level.",
+      "type": "paragraph"
+    }
+  ],
+  "task_goal": "Use an array to display, replace and find items on your player's platform.",
+  "task_steps": "Fill the slots\nA heart is already provided for you.\nFill the second slot with a weapon and the third slot with a coin.\nRun your code to display all three items.\n\nReplace an item\nReplace the heart at index 0 with a coin.\nUse its index without rewriting the original array.\nRun your code and observe the change.\n\nFind an item\nPrint the item stored at index 1 using its index.\nRun your code and check the console.",
+  "task_desc": "Test your game\n\nClick Run, then click inside the 2D canvas to activate your controls.\n\nArrowLeft: Move left\nArrowRight: Move right\nArrowUp: Jump\nSpace: Fire\n\nTap SPACE to fire one bullet. Hold SPACE to fire continuously. Release SPACE to stop firing.\n\nMove around and collect your items. Collection is optional.\n\nExplore further\n\nAfter completing all three steps, try changing the order, type or number of items in your array declaration. Use up to five elements.",
+  "starter_code": "String[] items = {\"heart\", \"\", \"\"};",
+  "game_config": {
+    "ui": {
+      "tab_order": [
+        "your_task",
+        "learn",
+        "dunia_assist"
+      ],
+      "default_tab": "your_task",
+      "objective_labels": [
+        "Fill the slots",
+        "Replace an item",
+        "Find an item"
+      ],
+      "task_desc_source": "activities.task_desc_json",
+      "task_steps_source": "activities.task_steps_json",
+      "canvas_focus_reminder": "Click the canvas to activate controls.",
+      "show_objective_completion": true,
+      "show_canvas_focus_reminder": true
+    },
+    "hud": {
+      "health_unit": "percent",
+      "heart_count": 10,
+      "initial_ammo": 100,
+      "maximum_ammo": 100,
+      "minimum_ammo": 0,
+      "ammo_per_icon": 10,
+      "initial_coins": 8,
+      "initial_health": 45.5,
+      "maximum_health": 100,
+      "ammo_icon_count": 10
+    },
+    "array": {
+      "java_type": "String[]",
+      "index_base": 0,
+      "slot_order": "left_to_right",
+      "positioning": "predefined_slots",
+      "variable_name": "items",
+      "allowed_values": [
+        "heart",
+        "weapon",
+        "coin",
+        ""
+      ],
+      "initial_length": 3,
+      "initial_values": [
+        "heart",
+        "",
+        ""
+      ],
+      "maximum_length": 5,
+      "minimum_length": 1,
+      "allow_duplicates": true,
+      "show_index_labels": true,
+      "fixed_length_per_execution": true,
+      "empty_string_renders_nothing": true
+    },
+    "input": {
+      "bindings": {
+        "Space": "fire",
+        "ArrowUp": "jump",
+        "ArrowLeft": "move_left",
+        "ArrowRight": "move_right"
+      },
+      "stop_on_canvas_blur": true,
+      "stop_on_window_blur": true,
+      "require_canvas_focus": true,
+      "focus_on_canvas_click": true,
+      "ignore_native_key_repeat": true,
+      "ignore_when_editor_focused": true,
+      "prevent_page_scroll_when_canvas_focused": true
+    },
+    "reset": {
+      "on_enter": "restore_initial_canvas_state",
+      "on_failed_run": "retain_last_successful_canvas",
+      "on_reset_code": "restore_original_starter_code",
+      "on_reset_game": "restore_last_valid_items_player_and_hud",
+      "on_successful_run": "reset_hud_player_and_recreate_items",
+      "preserve_completion": true,
+      "clear_pending_bullets": true,
+      "preserve_code_on_game_reset": true
+    },
+    "bridge": {
+      "mode": "verified_final_array",
+      "source": "trusted_java_runner_instrumentation",
+      "output_type": "string_array",
+      "variable_name": "items",
+      "ignore_stale_run_results": true,
+      "never_fabricate_java_output": true,
+      "apply_only_after_successful_run": true
+    },
+    "canvas": {
+      "layout": "existing_2d_platformer",
+      "reuse_scene": "avatar_variables",
+      "fixed_camera": true,
+      "preserve_existing_assets": true
+    },
+    "editor": {
+      "language": "java",
+      "file_name": "Main.java",
+      "source_format": "main_body",
+      "auto_replace_code": false,
+      "show_main_wrapper": false,
+      "starter_code_source": "activities.starter_code",
+      "preserve_code_between_steps": true
+    },
+    "firing": {
+      "tap_action": "fire_once",
+      "hold_action": "continuous_fire",
+      "interval_ms": 100,
+      "release_action": "stop_firing",
+      "stop_when_ammo_empty": true,
+      "ammo_decrease_per_bullet": 1,
+      "remove_offscreen_bullets": true
+    },
+    "player": {
+      "position": "left_platform",
+      "jump_enabled": true,
+      "movement_enabled": true,
+      "shooting_enabled": true,
+      "fresh_state_on_enter": true
+    },
+    "pickups": {
+      "coin": {
+        "coins_delta": 1
+      },
+      "heart": {
+        "cap": 100,
+        "health_delta": 10
+      },
+      "weapon": {
+        "cap": 100,
+        "ammo_delta": 10
+      },
+      "optional": true,
+      "mutate_java_array": false,
+      "remove_sprite_on_collection": true
+    },
+    "execution": {
+      "run_mode": "compile_then_execute",
+      "source_format": "main_body",
+      "wrap_snippet_in_main": true,
+      "requires_backend_runner": true,
+      "runtime_timeout_required": true,
+      "no_remote_compiler_per_keypress": true
+    },
+    "scene_key": "avatar_item_array",
+    "navigation": {
+      "back_button_label": "BACK TO PHASE 1",
+      "previous_activity_id": "L8P1",
+      "next_requires_existing_active_destination": true
+    },
+    "progression": {
+      "mode": "sequential_objectives",
+      "auto_advance": false,
+      "preserve_completion": true,
+      "require_all_missions": true,
+      "allow_free_exploration": true,
+      "free_exploration_requires_completion": true
+    },
+    "schema_version": 2,
+    "implementation_status": "proposed_requires_scene_implementation"
+  },
+  "validation_rules": {
+    "kind": "java_item_array",
+    "score": 100,
+    "completion": {
+      "credit_once_per_mission": true,
+      "preserve_once_completed": true,
+      "item_collection_required": false,
+      "credit_only_after_successful_run": true,
+      "persist_across_runs_and_sessions": true,
+      "do_not_unlock_nonexistent_activity": true,
+      "allow_experimentation_after_completion": true
+    },
+    "source_check": {
+      "method": "trusted Java parser and verified runtime instrumentation",
+      "required": true,
+      "required_variables": [
+        {
+          "name": "items",
+          "type": "String[]"
+        }
+      ],
+      "accept_equivalent_valid_syntax": true,
+      "do_not_validate_using_exact_source_match": true
+    },
+    "schema_version": 2,
+    "array_validation": {
+      "reject_null": true,
+      "allowed_values": [
+        "heart",
+        "weapon",
+        "coin",
+        ""
+      ],
+      "required_length": 3,
+      "allow_duplicates": true,
+      "reject_unknown_values": true
+    },
+    "free_exploration": {
+      "maximum_length": 5,
+      "minimum_length": 1,
+      "enabled_after_completion": true,
+      "preserve_completed_objectives": true
+    },
+    "checkpoint_policy": "none",
+    "required_missions": [
+      {
+        "id": "fill",
+        "label": "Fill the slots",
+        "sequence": 1,
+        "expected_array": [
+          "heart",
+          "weapon",
+          "coin"
+        ],
+        "require_array_initialization": true
+      },
+      {
+        "id": "replace",
+        "index": 0,
+        "label": "Replace an item",
+        "sequence": 2,
+        "new_value": "coin",
+        "expected_array": [
+          "coin",
+          "weapon",
+          "coin"
+        ],
+        "previous_value": "heart",
+        "require_executed_indexed_assignment": true
+      },
+      {
+        "id": "access",
+        "index": 1,
+        "label": "Find an item",
+        "sequence": 3,
+        "expected_array": [
+          "coin",
+          "weapon",
+          "coin"
+        ],
+        "expected_console_output": "weapon",
+        "reject_hardcoded_output": true,
+        "require_executed_indexed_access": true
+      }
+    ],
+    "require_all_missions": true,
+    "implementation_status": "specification_not_implemented",
+    "learner_source_format": "main_body",
+    "require_compile_success": true,
+    "require_runtime_success": true,
+    "require_valid_bridge_payload": true,
+    "require_sequential_completion": true
+  },
+  "sequence_no": 2,
+  "is_active": true,
+  "task_steps_json": [
+    {
+      "type": "step",
+      "title": "Fill the slots",
+      "number": 1,
+      "content": [
+        {
+          "text": "A heart is already provided for you.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Fill the second slot with a weapon and the third slot with a coin.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Run your code to display all three items.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Replace an item",
+      "number": 2,
+      "content": [
+        {
+          "text": "Replace the heart at index 0 with a coin.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Use its index without rewriting the original array.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Run your code and observe the change.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Find an item",
+      "number": 3,
+      "content": [
+        {
+          "text": "Print the item stored at index 1 using its index.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Run your code and check the console.",
+          "type": "paragraph"
+        }
+      ]
+    }
+  ],
+  "task_desc_json": [
+    {
+      "text": "Test your game",
+      "type": "heading"
+    },
+    {
+      "text": "Click Run, then click inside the 2D canvas to activate your controls.",
+      "type": "paragraph"
+    },
+    {
+      "keys": [
+        {
+          "key": "ArrowLeft",
+          "label": "Move left",
+          "enabled": true
+        },
+        {
+          "key": "ArrowRight",
+          "label": "Move right",
+          "enabled": true
+        },
+        {
+          "key": "ArrowUp",
+          "label": "Jump",
+          "enabled": true
+        },
+        {
+          "key": "Space",
+          "label": "Fire",
+          "enabled": true
+        }
+      ],
+      "type": "keyboard_guide"
+    },
+    {
+      "text": "Tap SPACE to fire one bullet. Hold SPACE to fire continuously. Release SPACE to stop firing.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Move around and collect your items. Collection is optional.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Explore further",
+      "type": "heading"
+    },
+    {
+      "text": "After completing all three steps, try changing the order, type or number of items in your array declaration. Use up to five elements.",
+      "type": "paragraph"
+    }
+  ]
+}

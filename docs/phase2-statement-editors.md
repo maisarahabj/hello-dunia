@@ -1,0 +1,9 @@
+# Phase 2 statement editors and L7P1 pseudocode
+
+Level 1 keeps the complete Java program visible. Later implemented Phase 2 lessons show only statements. The backend supplies the Main wrapper; all grading remains actual Java execution. L2/L3 use their existing trusted snippet harnesses; L7 now accepts mainBody while retaining compatibility with older full-source requests. Compiler diagnostics map to visible snippet lines.
+
+L7P1 uses l7_bg.png with the supplied 324×218 cream rounded pseudocode container, syntax colours and white active-line highlight. The goals scoreboard follows the actual Java counter, including the update after the last shot; finalGoals is the resulting counter. Each condition check substitutes the current number into the pseudocode and shows green TRUE or red FALSE beside its highlighted line. Attempts counts executed shots. For example, 4 < 5 is true, the shot increments the score to 5, and the next 5 < 5 check is false. An inclusive <= 5 condition ends at 6. Zero-iteration loops retain the start value; do-while still executes before checking.
+
+Supabase: removed wrapper text from L2P2/L3P2/L7P2 starters, aligned editor/execution and minimum source-format metadata for existing configured Phase 2 activities except L1, and changed L2 task wording from “Inside main” to “In the editor”. No IDs, prerequisites, activation flags or learner progress changed.
+
+Validation: 89 client tests and 94 backend tests passed, including actual Java compilation of statement-only ammo code and compiler-error mapping. Browser checks cover every configured Phase 2 Monaco editor, Level 1 wrapper retention, L7 reset, all three Phase 1 loop types with strict/inclusive boundaries, initially false do-while, coloured pseudocode and active-line position. Browser tests use isolated fixture state; Supabase content was separately read back after its transaction.

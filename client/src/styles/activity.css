@@ -74,6 +74,18 @@
 .assist-transcript{display:flex;flex-direction:column;justify-content:safe flex-end;gap:10px;flex:1;min-height:0;overflow:auto;background:#fffcf6;padding:12px 0}
 .assist-message{border-bottom:1px solid #cea35f;padding:0 0 9px;font:16px/1.2 var(--font-mono);overflow-wrap:anywhere}
 .assist-message strong{display:block;color:#c78b00;font-size:20px}
+.assist-message p{white-space:pre-line}
+.assist-message p+p,.assist-message .lesson-content{margin-top:8px}
+.assist-message p code{padding:0 4px;border-radius:4px;background:#fff3d7;font:inherit}
+.assist-message .lesson-code{margin:0;font-size:16px}
+.assist-message-learner strong{color:#55923e}
+.assist-note{color:#67604e;font:14px/1.3 var(--font-mono)}
+.assist-thinking span{animation:assist-pulse 1.2s ease-in-out infinite}
+@keyframes assist-pulse{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.assist-thinking span{animation:none}}
+.assist-failure{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #a32525;border-radius:8px;background:#fff7ec;color:#a32525;font:15px/1.3 var(--font-mono)}
+.assist-failure button{padding:4px 12px;border:1px solid #745100;border-radius:8px;background:#eca602;color:#fff;font:700 13px var(--font-mono)}
+.assist-form button:disabled{background:#aaa}
 .assist-form{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;border-top:1px solid #cea35f;padding:10px 0;flex-shrink:0}
 .assist-form input{min-width:0;border:1px solid #745100;border-radius:8px;background:#fff3d7;padding:5px 14px;font:16px/normal var(--font-mono);color:#434343}
 .assist-form input::placeholder{color:#b88b32}
@@ -90,3 +102,18 @@
 .level-phase-actions button:disabled{background:#aaa}
 .phase-preview{position:absolute;left:103px;right:56px;top:180px;padding:40px;background:#fff;border:1px solid #cea35f;border-radius:18px}
 .phase-preview p{margin:20px 0}
+
+
+.structured-task-step{display:grid;grid-template-columns:29px minmax(0,1fr);gap:22px;margin:0 5px 16px}
+.structured-task-step>div{min-width:0}.structured-task-step h3{margin:0 0 8px}.structured-task-step .lesson-content{gap:12px}
+.structured-task-description{margin:26px 5px 0}.structured-task-steps>.lesson-content{gap:0}
+.structured-task-step .lesson-code{max-width:100%;margin:0;white-space:pre;overflow-x:auto}
+.task-keyboard-guide{display:flex;flex-wrap:wrap;gap:14px;align-items:start}.task-keyboard-guide>div{display:grid;justify-items:center;gap:6px;min-width:64px}
+.task-keyboard-guide kbd{display:grid;place-items:center;min-width:45px;height:42px;padding:4px 10px;border:2px solid #805900;border-bottom-width:5px;border-radius:8px;background:#fff3d7;color:#745100;font:700 24px var(--font-mono)}
+.task-keyboard-guide .task-key-disabled{color:#777}.task-key-disabled kbd{background:#eee;border-color:#999;color:#888}.task-keyboard-guide span{font:18px var(--font-body)}
+@media(max-width:760px){.structured-task-step{gap:12px;margin-left:0;margin-right:0}.structured-task-step .lesson-code{font-size:14px}}
+
+.lesson-code .java-comment{color:#77a866}
+
+/* Verified task steps in Levels 1–4 use the same completion colour as L8P2. */
+.task-step-tracking .step-number[data-complete=true]{background:#538c3e}

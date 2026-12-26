@@ -5,8 +5,8 @@ import Art from '../ui/Art.jsx'
 const icons = ASSETS.shared.icons
 const worldArt = { W1: ['world1', 207, 'Dunia 1: The Basics'], W2: ['world2', 214, 'Dunia 2: Logic'], W3: ['world3', 259, 'Dunia 3: OOP'] }
 const levelArt = [
-  ['inputOutput', 207, 'Intro & Output'], ['variables', 208, 'Variables'],
-  ['typeCastings', 207, 'Type Castings'], ['mathStrings', 207, 'Math & Strings'],
+  ['inputOutput', 207, 'First Output'], ['variables', 208, 'Variables'],
+  ['typeCastings', 207, 'Type Castings'], ['mathStrings', 207, 'Operators'],
   ['boolean', 214, 'Booleans'], ['conditionals', 229, 'If Statements & Switch'],
   ['loops', 229, 'Loops'], ['arrays', 229, 'Arrays'],
   ['oopBasics', 237, 'OOP Basics'], ['constructors', 251, 'Constructors'],

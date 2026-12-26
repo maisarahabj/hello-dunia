@@ -15,9 +15,10 @@ monaco.editor.defineTheme('hello-dunia', {
   colors: { 'editor.background': '#333333', 'editorGutter.background': '#494949', 'editorLineNumber.foreground': '#EEEEEE', 'editorLineNumber.activeForeground': '#FFFFFF' },
 })
 
-export default function JavaEditor({ initialCode, editorRef, readOnly, onChange, onReady, onInvalid, controlledMain = false }) {
+export default function JavaEditor({ initialCode, editorRef, readOnly, onChange, onReady, onInvalid, diagnostics, controlledMain = false }) {
   const mount = useRef(null)
   const instance = useRef(null)
+  const glyphs = useRef(null)
   const changeHandler = useRef(onChange)
   const invalidHandler = useRef(onInvalid)
   useEffect(() => { invalidHandler.current = onInvalid }, [onInvalid])
@@ -27,10 +28,11 @@ export default function JavaEditor({ initialCode, editorRef, readOnly, onChange,
       value: initialCode, language: 'java', theme: 'hello-dunia', automaticLayout: true,
       fontFamily: '"Ubuntu Mono", monospace', fontSize: 20, lineHeight: 29,
       minimap: { enabled: false }, scrollBeyondLastLine: false, padding: { top: 22, bottom: 16 },
-      glyphMargin: false, lineNumbersMinChars: 3, lineDecorationsWidth: 18, folding: false, renderLineHighlight: 'none',
+      glyphMargin: true, lineNumbersMinChars: 3, lineDecorationsWidth: 18, folding: false, renderLineHighlight: 'none',
       tabSize: 4, insertSpaces: true, ariaLabel: 'Java code editor',
     })
     instance.current = editor
+    glyphs.current = editor.createDecorationsCollection()
     editorRef.current = editor
     onReady(true)
     let previous = initialCode
@@ -63,6 +65,20 @@ export default function JavaEditor({ initialCode, editorRef, readOnly, onChange,
       onReady(false)
     }
   }, [initialCode, editorRef, onReady, controlledMain])
+  useEffect(() => {
+    const model = instance.current?.getModel()
+    if (!model) return
+    const located = (diagnostics ?? []).filter(item => item.line <= model.getLineCount())
+    monaco.editor.setModelMarkers(model, 'hello-dunia', located.map(item => {
+      const first = model.getLineFirstNonWhitespaceColumn(item.line) || 1
+      const last = model.getLineMaxColumn(item.line)
+      const word = item.column && model.getWordAtPosition({ lineNumber: item.line, column: Math.min(item.column, last) })
+      // A position at the very end of a line has no character of its own.
+      const start = !item.column ? first : word?.startColumn ?? Math.max(1, Math.min(item.column, last - 1))
+      return { severity: item.severity === 'warning' ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error, message: item.title ?? item.message, startLineNumber: item.line, endLineNumber: item.line, startColumn: start, endColumn: !item.column ? last : word?.endColumn ?? start + 1 }
+    }))
+    glyphs.current.set(located.map(item => ({ range: new monaco.Range(item.line, 1, item.line, 1), options: { glyphMarginClassName: item.severity === 'warning' ? 'java-warning-glyph' : 'java-error-glyph' } })))
+  }, [diagnostics, initialCode, controlledMain])
   useEffect(() => { instance.current?.updateOptions({ readOnly }) }, [readOnly])
   return <div className="java-editor-mount" ref={mount} />
 }

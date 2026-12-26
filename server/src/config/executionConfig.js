@@ -1,3 +1,4 @@
+import { assistConfig } from '../assist/assistConfig.js'
 import { readEnvironmentFile } from './environment.js'
 
 export function executionConfig(env = process.env) {
@@ -18,6 +19,8 @@ export function executionConfig(env = process.env) {
   // Hosted deployments should supply SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.
   const clientPublic = readEnvironmentFile(new URL('../../../client/.env.local', import.meta.url))
   return {
+    assist: assistConfig(env),
+    progressSecret: env.PROGRESS_PROOF_SECRET || '',
     provider, baseUrl: base.replace(/\/+$/, ''), apiKey: env.JUDGE0_API_KEY || '', authHeader,
     languageId: integer('JUDGE0_JAVA_LANGUAGE_ID', 91, 1, 10000),
     runSeconds: integer('EXECUTION_TIME_LIMIT_SECONDS', 5, 1, 15),

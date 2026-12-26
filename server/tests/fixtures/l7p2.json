@@ -1,0 +1,525 @@
+{
+  "phase": 2,
+  "title": "Control Your Ammo",
+  "level_id": "L7",
+  "is_active": false,
+  "task_desc": "Your player starts with 100 bullets. Each gun icon represents up to 10 bullets.\n\nTest your controls\n\nClick Run, then click inside the 2D canvas to activate the game controls.\n\nTap SPACE to fire one bullet.\n\nHold SPACE to fire continuously. Release SPACE to stop firing.\n\nComplete all three loops to finish the activity.\n\nExplore further\n\nAfter completing all three steps, try changing your starting ammo, loop conditions or spacebarButton value.\n\nWhat happens when your loop condition is false from the beginning?\n\nMaximum ammo is 100. Run your code again or reset the game to refill your ammo.",
+  "task_goal": "Use different loops to control your player's ammunition.",
+  "task_steps": "Explore the for loop\nRun the provided code, then click inside the 2D canvas.\nTap or hold SPACE to fire. Observe how your ammo decreases until it reaches 0.\n\nTry a while loop\nReplace the for loop with a while loop.\nKeep firing while ammo is greater than 0.\nClick Run, then click inside the 2D canvas and test your code.\n\nTry a do-while loop\nReplace the while loop with a do-while loop.\nDecrease ammo before checking the condition.\nClick Run, then click inside the 2D canvas and test your code.",
+  "activity_id": "L7P2",
+  "game_config": {
+    "ui": {
+      "tab_order": [
+        "your_task",
+        "learn",
+        "dunia_assist"
+      ],
+      "default_tab": "your_task",
+      "objective_labels": [
+        "Explore the for loop",
+        "Try a while loop",
+        "Try a do-while loop"
+      ],
+      "task_desc_source": "activities.task_desc_json",
+      "task_steps_source": "activities.task_steps_json",
+      "canvas_focus_reminder": "Click the canvas to activate controls.",
+      "show_objective_completion": true,
+      "show_canvas_focus_reminder": true,
+      "hide_reminder_when_canvas_focused": true
+    },
+    "hud": {
+      "health_unit": "percent",
+      "heart_count": 10,
+      "initial_ammo": 100,
+      "maximum_ammo": 100,
+      "minimum_ammo": 0,
+      "ammo_per_icon": 10,
+      "initial_coins": 8,
+      "initial_health": 45.5,
+      "ammo_icon_count": 10,
+      "coins_unchanged": true,
+      "health_unchanged": true,
+      "show_numeric_ammo": true,
+      "ammo_icon_rounding": "ceil"
+    },
+    "input": {
+      "focus": "game_canvas",
+      "bindings": {
+        "Space": "spacebarButton"
+      },
+      "tap_action": "fire_once",
+      "hold_action": "continuous_fire",
+      "release_action": "pause_firing",
+      "stop_on_canvas_blur": true,
+      "stop_on_window_blur": true,
+      "require_canvas_focus": true,
+      "resume_on_next_press": true,
+      "focus_on_canvas_click": true,
+      "ignore_native_key_repeat": true,
+      "ignore_when_editor_focused": true,
+      "prevent_page_scroll_when_canvas_focused": true
+    },
+    "reset": {
+      "on_stop": "cancel_playback_and_require_successful_run",
+      "on_enter": "restore_initial_canvas_state",
+      "on_code_edit": "invalidate_previous_sequence",
+      "on_failed_run": "disable_firing_and_show_feedback",
+      "on_reset_code": "restore_original_for_loop_starter_code",
+      "on_reset_game": "restore_last_validated_initial_ammo_and_rewind_sequence",
+      "on_successful_run": "refill_and_prepare_new_sequence",
+      "preserve_completion": true,
+      "clear_pending_bullets": true,
+      "clear_console_playback": true,
+      "preserve_code_on_game_reset": true
+    },
+    "bridge": {
+      "mode": "validated_ammo_sequence_playback",
+      "source": "trusted_java_runner_instrumentation",
+      "output_type": "integer_sequence",
+      "console_mode": "java_output_playback",
+      "initial_value_variable": "ammo",
+      "ignore_stale_run_results": true,
+      "never_fabricate_java_output": true,
+      "require_verified_final_ammo": true,
+      "sync_console_with_animation": true,
+      "require_verified_ammo_updates": true,
+      "require_verified_initial_ammo": true,
+      "apply_only_after_successful_run": true,
+      "one_bullet_per_validated_ammo_decrement": true
+    },
+    "canvas": {
+      "layout": "existing_2d_platformer",
+      "reuse_scene": "avatar_variables",
+      "fixed_camera": true,
+      "preserve_existing_assets": true
+    },
+    "editor": {
+      "language": "java",
+      "file_name": "Main.java",
+      "run_button_label": "RUN",
+      "auto_replace_code": false,
+      "starter_code_source": "activities.starter_code",
+      "require_rerun_after_edit": true,
+      "preserve_code_between_steps": true
+    },
+    "firing": {
+      "interval_ms": 100,
+      "bullet_direction": "right",
+      "empty_ammo_message": "Out of ammo!",
+      "stop_when_ammo_empty": true,
+      "ammo_decrease_per_bullet": 1,
+      "remove_offscreen_bullets": true,
+      "sequence_finished_message": "Loop finished.",
+      "require_validated_sequence": true,
+      "fire_immediately_on_keydown": true,
+      "stop_when_sequence_finishes": true
+    },
+    "player": {
+      "facing": "right",
+      "position": "center_platform",
+      "jump_enabled": false,
+      "movement_enabled": false,
+      "shooting_enabled": true,
+      "fresh_state_on_enter": true
+    },
+    "execution": {
+      "run_mode": "compile_then_execute",
+      "source_format": "complete_java_program",
+      "max_firing_events": 100,
+      "wrap_snippet_in_main": false,
+      "compile_verify_on_run": true,
+      "requires_backend_runner": true,
+      "simulated_boolean_input": {
+        "name": "spacebarButton",
+        "type": "boolean",
+        "default": true,
+        "declared_in_starter_code": true
+      },
+      "runtime_timeout_required": true,
+      "allow_valid_partial_sequences": true,
+      "no_remote_compiler_per_keypress": true
+    },
+    "scene_key": "avatar_ammo_loops",
+    "navigation": {
+      "next_activity_id": "L8P1",
+      "back_button_label": "BACK TO PHASE 1",
+      "next_button_label": "NEXT",
+      "previous_activity_id": "L7P1",
+      "next_requires_existing_active_destination": true
+    },
+    "progression": {
+      "mode": "sequential_objectives",
+      "auto_advance": false,
+      "preserve_completion": true,
+      "require_all_missions": true,
+      "allow_free_exploration": true,
+      "free_exploration_ammo_range": {
+        "max": 100,
+        "min": 0
+      },
+      "free_exploration_requires_completion": true
+    },
+    "schema_version": 2,
+    "implementation_status": "proposed_requires_scene_implementation"
+  },
+  "sequence_no": 2,
+  "starter_code": "public class Main {\n    public static void main(String[] args) {\n\n        int ammo = 100;\n        boolean spacebarButton = true;\n\n        if (spacebarButton) {\n\n            // Replace this loop for Steps 2 and 3\n            for (int i = ammo; i > 0; i--) {\n                ammo--;\n                System.out.println(ammo);\n            }\n            // End of loop\n\n        }\n\n    }\n}",
+  "activity_type": "code",
+  "learn_content": [
+    {
+      "text": "Loops",
+      "type": "heading"
+    },
+    {
+      "text": "Loops allow you to repeat instructions without writing the same code multiple times.",
+      "type": "paragraph"
+    },
+    {
+      "text": "For loop",
+      "type": "heading"
+    },
+    {
+      "text": "Use a for loop when you know how many times an action should repeat.",
+      "type": "paragraph"
+    },
+    {
+      "code": "for (int i = 5; i > 0; i--) {\n    System.out.println(i);\n}",
+      "type": "example",
+      "result": "5\n4\n3\n2\n1",
+      "language": "java"
+    },
+    {
+      "rows": [
+        [
+          "int i = 5",
+          "Starting value"
+        ],
+        [
+          "i > 0",
+          "Condition to continue"
+        ],
+        [
+          "i--",
+          "Decrease after each repetition"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Part",
+        "Purpose"
+      ]
+    },
+    {
+      "text": "While loop",
+      "type": "heading"
+    },
+    {
+      "text": "Repeats an action while its condition is true.",
+      "type": "paragraph"
+    },
+    {
+      "code": "int energy = 5;\n\nwhile (energy > 0) {\n    System.out.println(energy);\n    energy--;\n}",
+      "type": "example",
+      "result": "5\n4\n3\n2\n1",
+      "language": "java"
+    },
+    {
+      "text": "The condition is checked before the action. If it is false from the beginning, the loop is skipped.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Do-while loop",
+      "type": "heading"
+    },
+    {
+      "text": "Performs an action first, then checks whether it should repeat.",
+      "type": "paragraph"
+    },
+    {
+      "code": "int count = 0;\n\ndo {\n    System.out.println(count);\n    count++;\n} while (count < 3);",
+      "type": "example",
+      "result": "0\n1\n2",
+      "language": "java"
+    },
+    {
+      "text": "The loop body executes at least once when reached. Remember the semicolon after the condition.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Increment and decrement",
+      "type": "heading"
+    },
+    {
+      "rows": [
+        [
+          "++",
+          "Increase by 1"
+        ],
+        [
+          "--",
+          "Decrease by 1"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Operator",
+        "Meaning"
+      ]
+    },
+    {
+      "text": "Which loop should I use?",
+      "type": "heading"
+    },
+    {
+      "rows": [
+        [
+          "For",
+          "When the number of repetitions is known"
+        ],
+        [
+          "While",
+          "When repetition depends on a condition"
+        ],
+        [
+          "Do-while",
+          "When an action must happen at least once"
+        ]
+      ],
+      "type": "table",
+      "headers": [
+        "Loop",
+        "When to use"
+      ]
+    },
+    {
+      "text": "An if statement decides whether an action should start. A loop decides whether an action should repeat. Update your variables so your loop can eventually stop.",
+      "type": "callout",
+      "title": "Remember",
+      "variant": "info"
+    },
+    {
+      "text": "Hello Dunia handles keyboard controls for you. The game visualises your Java output as you fire.",
+      "type": "paragraph"
+    }
+  ],
+  "task_desc_json": [
+    {
+      "text": "Your player starts with 100 bullets. Each gun icon represents up to 10 bullets.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Test your controls",
+      "type": "heading"
+    },
+    {
+      "text": "Click Run, then click inside the 2D canvas to activate the game controls.",
+      "type": "paragraph"
+    },
+    {
+      "keys": [
+        {
+          "key": "Space",
+          "label": "Tap to fire one bullet",
+          "enabled": true
+        }
+      ],
+      "type": "keyboard_guide"
+    },
+    {
+      "text": "Hold SPACE to fire continuously. Release SPACE to stop firing.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Complete all three loops to finish the activity.",
+      "type": "paragraph"
+    },
+    {
+      "text": "Explore further",
+      "type": "heading"
+    },
+    {
+      "text": "After completing all three steps, try changing your starting ammo, loop conditions or spacebarButton value.",
+      "type": "paragraph"
+    },
+    {
+      "text": "What happens when your loop condition is false from the beginning?",
+      "type": "paragraph"
+    },
+    {
+      "text": "Maximum ammo is 100. Run your code again or reset the game to refill your ammo.",
+      "type": "paragraph"
+    }
+  ],
+  "task_steps_json": [
+    {
+      "type": "step",
+      "title": "Explore the for loop",
+      "number": 1,
+      "content": [
+        {
+          "text": "Run the provided code, then click inside the 2D canvas.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Tap or hold SPACE to fire. Observe how your ammo decreases until it reaches 0.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Try a while loop",
+      "number": 2,
+      "content": [
+        {
+          "text": "Replace the for loop with a while loop.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Keep firing while ammo is greater than 0.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Click Run, then click inside the 2D canvas and test your code.",
+          "type": "paragraph"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Try a do-while loop",
+      "number": 3,
+      "content": [
+        {
+          "text": "Replace the while loop with a do-while loop.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Decrease ammo before checking the condition.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Click Run, then click inside the 2D canvas and test your code.",
+          "type": "paragraph"
+        }
+      ]
+    }
+  ],
+  "validation_rules": {
+    "kind": "java_ammo_loop_sequence",
+    "score": 100,
+    "completion": {
+      "next_activity_id": "L8P1",
+      "credit_once_per_mission": true,
+      "preserve_once_completed": true,
+      "no_credit_for_manual_stop": true,
+      "unlock_next_without_navigation": true,
+      "credit_only_after_successful_run": true,
+      "persist_across_runs_and_sessions": true,
+      "do_not_unlock_nonexistent_activity": true,
+      "credit_only_after_playback_finishes": true,
+      "allow_experimentation_after_completion": true
+    },
+    "source_check": {
+      "method": "trusted Java parser and verified runtime instrumentation",
+      "required": true,
+      "required_variables": [
+        {
+          "name": "ammo",
+          "type": "int"
+        },
+        {
+          "name": "spacebarButton",
+          "type": "boolean"
+        }
+      ],
+      "require_actual_loop_execution": true,
+      "accept_equivalent_valid_syntax": true,
+      "require_ammo_output_inside_loop": true,
+      "require_decrement_before_output": true,
+      "require_boolean_firing_condition": true,
+      "reject_hardcoded_output_sequences": true,
+      "require_ammo_decrement_inside_loop": true,
+      "reject_unrelated_or_unreachable_loops": true,
+      "do_not_validate_using_exact_source_match": true
+    },
+    "runtime_safety": {
+      "maximum_ammo": 100,
+      "minimum_ammo": 0,
+      "reject_negative_ammo": true,
+      "require_output_limit": true,
+      "maximum_firing_events": 100,
+      "reject_increasing_ammo": true,
+      "require_execution_timeout": true,
+      "reject_invalid_output_sequence": true
+    },
+    "schema_version": 2,
+    "free_exploration": {
+      "allow_boolean_changes": true,
+      "allow_zero_iterations": true,
+      "allow_condition_changes": true,
+      "enabled_after_completion": true,
+      "allow_all_three_loop_types": true,
+      "allow_initial_ammo_changes": true,
+      "allow_partial_ammo_reduction": true,
+      "preserve_completed_objectives": true
+    },
+    "checkpoint_policy": "none",
+    "output_validation": {
+      "step": -1,
+      "type": "integer_countdown",
+      "expected_end": 0,
+      "expected_count": 100,
+      "expected_start": 99,
+      "require_verified_final_ammo": true,
+      "require_verified_initial_ammo": true,
+      "require_output_matches_verified_ammo": true
+    },
+    "required_missions": [
+      {
+        "id": "for",
+        "label": "Explore the for loop",
+        "sequence": 1,
+        "initial_ammo": 100,
+        "spacebarButton": true,
+        "required_loop_type": "for",
+        "expected_final_ammo": 0,
+        "expected_iterations": 100,
+        "require_complete_firing_playback": true,
+        "require_complete_output_sequence": true
+      },
+      {
+        "id": "while",
+        "label": "Try a while loop",
+        "sequence": 2,
+        "initial_ammo": 100,
+        "spacebarButton": true,
+        "required_loop_type": "while",
+        "expected_final_ammo": 0,
+        "expected_iterations": 100,
+        "require_complete_firing_playback": true,
+        "require_complete_output_sequence": true
+      },
+      {
+        "id": "do_while",
+        "label": "Try a do-while loop",
+        "sequence": 3,
+        "initial_ammo": 100,
+        "spacebarButton": true,
+        "required_loop_type": "do_while",
+        "expected_final_ammo": 0,
+        "expected_iterations": 100,
+        "require_complete_firing_playback": true,
+        "require_complete_output_sequence": true
+      }
+    ],
+    "require_all_missions": true,
+    "implementation_status": "specification_not_implemented",
+    "require_compile_success": true,
+    "require_runtime_success": true,
+    "require_learner_interaction": true,
+    "require_valid_bridge_payload": true,
+    "require_sequential_completion": true
+  },
+  "prerequisite_activity_id": "L7P1"
+}

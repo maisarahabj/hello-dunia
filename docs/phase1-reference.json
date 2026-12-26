@@ -1,0 +1,2217 @@
+[
+  {
+    "activity_id": "L1P1",
+    "level_id": "L1",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": null,
+    "title": "Your First Output",
+    "activity_type": "code",
+    "game_config": {
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "phase_label": "PHASE 1",
+        "show_phase_label": true,
+        "show_phase_2_button": false,
+        "show_back_to_phase_1": false,
+        "show_syntax_intro_panel": false
+      },
+      "avatar": {
+        "source": "java_stdout",
+        "display": "latest_two_non_empty_output_lines_in_order",
+        "clear_before_run": true,
+        "max_visible_bubbles": 2,
+        "speech_bubble_enabled": true
+      },
+      "editor": {
+        "language": "java",
+        "file_name": "Main.java",
+        "run_button_label": "RUN",
+        "starter_code_source": "activities.starter_code"
+      },
+      "console": {
+        "source": "java_stdout",
+        "placement": "beside_code_editor",
+        "clear_before_run": true,
+        "preserve_line_order": true,
+        "render_as_plain_text": true
+      },
+      "feedback": {
+        "show_guidance": true,
+        "show_runtime_errors": true,
+        "show_compiler_errors": true,
+        "show_avatar_output_only_after_successful_run": true
+      },
+      "execution": {
+        "run_mode": "compile_then_execute",
+        "requires_backend_runner": true
+      },
+      "scene_key": "java_avatar_output",
+      "navigation": {
+        "auto_advance": false,
+        "single_phase": true,
+        "next_activity_id": "L2P1",
+        "next_button_label": "NEXT",
+        "show_phase_2_button": false,
+        "show_back_to_phase_1": false,
+        "unlock_next_after_activity_completion": true,
+        "allow_experimentation_after_completion": true
+      },
+      "progression": {
+        "legacy_activity_id": "L1P2",
+        "preserve_legacy_records": true,
+        "preserve_once_completed": true,
+        "legacy_completion_policy": "Only grandfather completed original L1P2 or successful validated revised L1P1. Historical visual-only L1P1 completion is insufficient."
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_java_runner_and_scene_adapter"
+    },
+    "validation_rules": {
+      "kind": "java_stdout_min_nonempty_lines",
+      "score": 100,
+      "language": "java",
+      "completion": {
+        "next_activity_id": "L2P1",
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true,
+        "legacy_visual_only_completion_does_not_qualify": true,
+        "legacy_completion_requires_completed_activity_id": "L1P2"
+      },
+      "count_scope": "single_successful_execution",
+      "source_check": {
+        "require_specific_text": false,
+        "require_exact_statement_count": false
+      },
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "min_nonempty_lines": 2,
+      "exact_message_match": false,
+      "implementation_status": "specification_not_implemented",
+      "normalize_line_endings": true,
+      "allow_additional_output": true,
+      "require_compile_success": true,
+      "require_runtime_success": true,
+      "distinct_messages_required": false,
+      "ignore_whitespace_only_lines": true
+    }
+  },
+  {
+    "activity_id": "L1P2",
+    "level_id": "L1",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": "L1P1",
+    "title": "Make Dunia Speak",
+    "activity_type": "code",
+    "game_config": {
+      "editor": {
+        "language": "java",
+        "file_name": "Main.java",
+        "run_button_label": "RUN",
+        "starter_code_source": "activities.starter_code"
+      },
+      "console": {
+        "source": "java_stdout",
+        "placement": "editor_panel",
+        "clear_before_run": true,
+        "preserve_line_order": true,
+        "render_as_plain_text": true
+      },
+      "feedback": {
+        "show_guidance": true,
+        "show_runtime_errors": true,
+        "show_compiler_errors": true
+      },
+      "execution": {
+        "run_mode": "compile_then_execute",
+        "visualization_mode": "display_returned_output",
+        "requires_backend_runner": true
+      },
+      "scene_key": "java_console_output",
+      "navigation": {
+        "back_button_label": "BACK TO PHASE 1",
+        "next_button_label": "NEXT"
+      },
+      "schema_version": 2
+    },
+    "validation_rules": {
+      "kind": "java_stdout_exact_lines",
+      "score": 100,
+      "language": "java",
+      "case_sensitive": true,
+      "concept_review": {
+        "method": "Author review or a future Java parser check; stdout equality alone cannot prove statement count.",
+        "requirement": "Two System.out.println statements in main",
+        "automatic_check_implemented": false
+      },
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "trim_output_spaces": false,
+      "expected_stdout_lines": [
+        "Ready Player One",
+        "Hello Dunia"
+      ],
+      "normalize_line_endings": true,
+      "allow_additional_output": false,
+      "require_compile_success": true,
+      "require_runtime_success": true,
+      "ignore_one_final_newline": true
+    }
+  },
+  {
+    "activity_id": "L10P1",
+    "level_id": "L10",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L10P1",
+    "activity_type": "visual",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L10P2",
+    "level_id": "L10",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L10P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L11P1",
+    "level_id": "L11",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L11P1",
+    "activity_type": "visual",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L11P2",
+    "level_id": "L11",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L11P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L12P1",
+    "level_id": "L12",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L12P1",
+    "activity_type": "visual",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L12P2",
+    "level_id": "L12",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L12P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L2P1",
+    "level_id": "L2",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": "L1P1",
+    "title": "Store data that can change",
+    "activity_type": "visual",
+    "game_config": {
+      "slots": [
+        {
+          "id": "int",
+          "label": "int",
+          "capacity": 1
+        },
+        {
+          "id": "double",
+          "label": "double",
+          "capacity": 1
+        },
+        {
+          "id": "String",
+          "label": "String",
+          "capacity": 1
+        },
+        {
+          "id": "boolean",
+          "label": "boolean",
+          "capacity": 1
+        }
+      ],
+      "tokens": [
+        {
+          "id": "whole_number",
+          "label": "50",
+          "value": 50,
+          "java_type": "int"
+        },
+        {
+          "id": "decimal_number",
+          "label": "3.14",
+          "value": 3.14,
+          "java_type": "double"
+        },
+        {
+          "id": "text",
+          "label": "\"Dunia\"",
+          "value": "Dunia",
+          "java_type": "String"
+        },
+        {
+          "id": "truth_value",
+          "label": "true",
+          "value": true,
+          "java_type": "boolean"
+        }
+      ],
+      "execution": {
+        "runs_java": false
+      },
+      "scene_key": "data_type_matching",
+      "design_note": "Confirmed against the supplied W1-L2-P1 Figma export and assets: int 50, double 3.14, String \"Dunia\", boolean true.",
+      "interaction": {
+        "match_by": "java_type",
+        "allow_retry": true,
+        "on_incorrect_drop": "return_to_start_with_explanation"
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "all_type_matches",
+      "score": 100,
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "required_matches": [
+        {
+          "slot_id": "int",
+          "token_id": "whole_number"
+        },
+        {
+          "slot_id": "double",
+          "token_id": "decimal_number"
+        },
+        {
+          "slot_id": "String",
+          "token_id": "text"
+        },
+        {
+          "slot_id": "boolean",
+          "token_id": "truth_value"
+        }
+      ],
+      "checkpoint_policy": "none",
+      "implementation_status": "specification_not_implemented",
+      "duplicate_placements_count": false,
+      "require_all_matches_at_once": true,
+      "incorrect_attempts_block_completion": false
+    }
+  },
+  {
+    "activity_id": "L2P2",
+    "level_id": "L2",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": true,
+    "prerequisite_activity_id": "L2P1",
+    "title": "Configure the avatar",
+    "activity_type": "code",
+    "game_config": {
+      "bridge": {
+        "format": "trusted_binary_v1",
+        "source": "backend_gameState",
+        "required_keys": [
+          "avatarX",
+          "avatarY",
+          "avatarName",
+          "moveSpeed",
+          "isVisible"
+        ],
+        "controlled_template": "variables_main_v1",
+        "apply_values_even_if_task_targets_not_met": true,
+        "apply_only_after_successful_run_and_valid_payload": true
+      },
+      "canvas": {
+        "ground_y": 240,
+        "x_increases": "right",
+        "y_increases": "down",
+        "avatar_origin": [
+          0.5,
+          1
+        ],
+        "logical_width": 480,
+        "logical_height": 264,
+        "physics_enabled": false,
+        "coordinate_origin": "top_left"
+      },
+      "editor": {
+        "language": "java",
+        "file_name": "Main.java",
+        "run_button_label": "RUN",
+        "starter_code_source": "activities.starter_code"
+      },
+      "feedback": {
+        "show_guidance": true,
+        "show_runtime_errors": true,
+        "show_compiler_errors": true
+      },
+      "movement": {
+        "input": "focused_canvas_left_right_arrows",
+        "enabled": true,
+        "speed_unit": "logical_pixels_per_60fps_frame",
+        "stop_button": true
+      },
+      "execution": {
+        "run_mode": "compile_then_execute",
+        "requires_backend_runner": true
+      },
+      "scene_key": "avatar_variables",
+      "navigation": {
+        "back_button_label": "BACK TO PHASE 1",
+        "next_button_label": "NEXT"
+      },
+      "schema_version": 2,
+      "implementation_status": "implemented_controlled_harness"
+    },
+    "validation_rules": {
+      "kind": "java_variables_and_trusted_state",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "source_check": {
+        "scope": "main_method",
+        "method": "controlled declaration grammar plus trusted typed Java harness",
+        "required": true,
+        "implementation_note": "Stdout alone cannot prove variable names or declared types. Implement this check before claiming full concept validation; do not use simple substring matching.",
+        "reject_comment_or_string_matches": true,
+        "require_reported_values_from_named_variables": true
+      },
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "numeric_tolerance": 1e-06,
+      "string_comparison": "case_and_space_sensitive",
+      "required_variables": [
+        {
+          "name": "avatarX",
+          "java_type": "int",
+          "expected_value": 80
+        },
+        {
+          "name": "avatarY",
+          "java_type": "int",
+          "expected_value": 240
+        },
+        {
+          "name": "avatarName",
+          "java_type": "String",
+          "expected_value": "Hello Dunia"
+        },
+        {
+          "name": "moveSpeed",
+          "java_type": "double",
+          "expected_value": 3.5
+        },
+        {
+          "name": "isVisible",
+          "java_type": "boolean",
+          "expected_value": true
+        }
+      ],
+      "implementation_status": "implemented_separate_backend_validator_no_progress_writes",
+      "require_compile_success": true,
+      "require_runtime_success": true,
+      "require_valid_bridge_payload": true
+    }
+  },
+  {
+    "activity_id": "L3P1",
+    "level_id": "L3",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": "L2P2",
+    "title": "Convert numerical values",
+    "activity_type": "visual",
+    "game_config": {
+      "ui": {
+        "target_types": [
+          "float",
+          "double",
+          "int"
+        ],
+        "selector_label": "DATA TYPE",
+        "input_placeholder": "Number between 0-10 (decimals accepted)",
+        "next_button_label": "PHASE 2",
+        "show_equivalent_java": true,
+        "selected_type_replaces_label": true
+      },
+      "input": {
+        "max": 10,
+        "min": 0,
+        "format": "unsigned decimal notation; normalize leading zeros before generating Java literals",
+        "inclusive": true,
+        "infer_source_type": {
+          "with_decimal_point": "double",
+          "whole_number_without_decimal_point": "int"
+        },
+        "max_decimal_places": 2,
+        "reject_invalid_input": true
+      },
+      "animation": {
+        "input": "number_tiles",
+        "output": "green_platform",
+        "processor": "central_machine",
+        "fraction_path": "secondary_path_to_red_tile",
+        "completion_event": "conversion_animation_completed",
+        "fraction_display": "decimal difference based on entered text; teaching metaphor only",
+        "fraction_path_condition": "target_type_is_int_and_fraction_nonzero",
+        "float_double_fraction_path": false
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "scope": "supported_decimal_inputs_only",
+        "runs_java": false
+      },
+      "scene_key": "type_casting_processor",
+      "conversion": {
+        "int": "truncate_toward_zero",
+        "float": "binary32_rounding",
+        "double": "binary64_conversion",
+        "format_output": "Java-style decimal display; retain .0 for integral floating-point values; do not claim exact representation",
+        "explicit_cast_when_required": true
+      },
+      "interaction": {
+        "trigger": "target_type_selected_with_valid_input",
+        "allow_retry": true,
+        "on_input_change": "clear_previous_result",
+        "allow_reselect_same_type": true,
+        "disable_controls_during_animation": true
+      },
+      "schema_version": 2,
+      "canvas_rendering": {
+        "non_blurry": true,
+        "preserve_pixel_art": true,
+        "implementation_note": "Use native-resolution assets and nearest-neighbour texture scaling; preserve aspect ratio. Apply the updated Figma input layout when JSON is supplied."
+      },
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "type_conversion_missions",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "conversion_animation_completed",
+      "count_scope": "current_activity_attempt",
+      "mission_credit": "match first unmet eligible mission in listed order; one event per mission; retries allowed",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "widen_int_to_double",
+          "source_type": "int",
+          "target_type": "double",
+          "require_success": true
+        },
+        {
+          "id": "decimal_to_float",
+          "source_type": "double",
+          "target_type": "float",
+          "require_success": true,
+          "require_nonzero_fraction": true
+        },
+        {
+          "id": "decimal_to_int",
+          "source_type": "double",
+          "target_type": "int",
+          "require_success": true,
+          "require_nonzero_fraction": true
+        },
+        {
+          "id": "truncation_not_rounding",
+          "source_type": "double",
+          "target_type": "int",
+          "require_success": true,
+          "fraction_min_inclusive": 0.5,
+          "require_distinct_input_from": "decimal_to_int"
+        }
+      ],
+      "require_valid_input": true,
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented"
+    }
+  },
+  {
+    "activity_id": "L3P2",
+    "level_id": "L3",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": true,
+    "prerequisite_activity_id": "L3P1",
+    "title": "Configure player health",
+    "activity_type": "code",
+    "game_config": {
+      "hud": {
+        "fill_mode": "left_to_right_mask",
+        "max_health": 100,
+        "heart_count": 10,
+        "fill_formula": "clamp(health / 10 - heartIndex, 0, 1)",
+        "heart_index_base": 0,
+        "percent_per_heart": 10,
+        "zero_health_behavior": "empty_hearts_only",
+        "preserve_numeric_label_precision": true,
+        "animate_from_original_to_converted": true,
+        "show_original_and_converted_values": true,
+        "show_removed_percentage_points_for_int_cast": true,
+        "show_original_and_converted_types_when_verified": true
+      },
+      "bridge": {
+        "format": "one_key_value_per_line",
+        "source": "java_stdout",
+        "bindings": {
+          "health": "hud.convertedHealth",
+          "originalHealth": "hud.originalHealth"
+        },
+        "delimiter": "=",
+        "max_health": 100,
+        "min_health": 0,
+        "type_source": "trusted Java source/compiler analysis; never infer declared types from printed formatting",
+        "required_keys": [
+          "originalHealth",
+          "health"
+        ],
+        "on_invalid_or_failed_run": "retain_last_successful_HUD_and_show_error; cancel pending animation",
+        "reject_non_finite_numbers": true,
+        "reject_missing_duplicate_or_unknown_keys": true,
+        "apply_values_even_if_task_targets_not_met": true,
+        "apply_only_after_successful_run_and_valid_payload": true
+      },
+      "canvas": {
+        "layout": "existing_2d_platformer",
+        "reuse_scene": "avatar_variables",
+        "movement_enabled": false,
+        "preserve_avatar_and_background": true
+      },
+      "editor": {
+        "language": "java",
+        "file_name": "Main.java",
+        "run_button_label": "RUN",
+        "starter_code_source": "activities.starter_code"
+      },
+      "feedback": {
+        "show_guidance": true,
+        "show_runtime_errors": true,
+        "show_compiler_errors": true,
+        "show_mission_progress": true
+      },
+      "execution": {
+        "run_mode": "compile_then_execute",
+        "requires_backend_runner": true
+      },
+      "scene_key": "avatar_health_casting",
+      "navigation": {
+        "back_button_label": "BACK TO PHASE 1",
+        "next_button_label": "NEXT"
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_java_runner_scene_adapter_and_source_analysis"
+    },
+    "validation_rules": {
+      "kind": "java_health_conversion_missions",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_scope": "current_activity_attempt",
+      "source_check": {
+        "scope": "main_method",
+        "method": "trusted Java parser/compiler analysis and trusted instrumentation or restricted verified declaration pattern",
+        "required": true,
+        "source_variable": "calculatedHealth",
+        "target_variable": "health",
+        "implementation_note": "Output equality is not proof of casting or declared types. Do not award full concept credit until trusted verification is implemented.",
+        "require_original_unchanged": true,
+        "reject_comment_or_string_matches": true,
+        "require_target_initializer_from_source": true,
+        "require_reported_values_from_named_variables": true
+      },
+      "mission_credit": "one distinct mission per verified successful execution; retain credit across runs",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "numeric_tolerance": 1e-06,
+      "required_missions": [
+        {
+          "id": "double_to_int",
+          "expected": 60,
+          "original": 60.5,
+          "source_type": "double",
+          "target_type": "int",
+          "explicit_cast": true
+        },
+        {
+          "id": "truncation_not_rounding",
+          "expected": 60,
+          "original": 60.9,
+          "source_type": "double",
+          "target_type": "int",
+          "explicit_cast": true
+        },
+        {
+          "id": "double_to_float",
+          "expected": 45.5,
+          "original": 45.5,
+          "source_type": "double",
+          "target_type": "float",
+          "explicit_cast": true
+        },
+        {
+          "id": "int_to_double",
+          "expected": 75,
+          "original": 75,
+          "source_type": "int",
+          "target_type": "double",
+          "explicit_cast": false
+        }
+      ],
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented",
+      "require_compile_success": true,
+      "require_runtime_success": true,
+      "require_valid_bridge_payload": true
+    }
+  },
+  {
+    "phase": 1,
+    "title": "Arithmetic Operators",
+    "level_id": "L4",
+    "is_active": true,
+    "task_desc": "The selected type determines all operands. Java uses * and / for multiplication and division. Press Evaluate after changing an expression or type. Invalid and non-finite results do not count.",
+    "task_goal": "Explore a basic calculation, order of operations and remainder.",
+    "task_steps": "Choose INT, FLOAT or DOUBLE, then enter a calculation using any basic operator (+, -, * or /). Press Evaluate or Enter.\nTry 3 + 2 * 4 to explore order of operations. One successful mixed-operation calculation completes this objective; you can continue exploring parentheses.\nEvaluate a remainder calculation using %.\nComplete the three objectives to unlock Comparison. You can stay and explore or select the next tab.",
+    "activity_id": "L4P101",
+    "game_config": {
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "data_types": [
+          "int",
+          "float",
+          "double"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "operator_tabs": [
+          {
+            "label": "Arithmetic",
+            "order": 1,
+            "activity_id": "L4P101"
+          },
+          {
+            "label": "Comparison",
+            "order": 2,
+            "activity_id": "L4P102"
+          },
+          {
+            "label": "Logical",
+            "order": 3,
+            "activity_id": "L4P103"
+          }
+        ],
+        "output_fields": [
+          "java_expression",
+          "result",
+          "data_type"
+        ],
+        "content_source": "selected_activity_record",
+        "objective_labels": [
+          "Basic calculations",
+          "Order of operations",
+          "Remainder"
+        ],
+        "input_placeholder": "2 x 3 + 4",
+        "next_button_label": "PHASE 2",
+        "active_activity_id": "L4P101",
+        "show_equivalent_java": true,
+        "evaluate_button_label": "Evaluate",
+        "retain_current_tab_on_completion": true
+      },
+      "input": {
+        "symbol_aliases": {
+          "X": "*",
+          "x": "*",
+          "×": "*",
+          "÷": "/"
+        },
+        "allow_parentheses": true,
+        "allow_unary_signs": true,
+        "allowed_operators": [
+          "+",
+          "-",
+          "*",
+          "/",
+          "%"
+        ],
+        "java_literal_format": {
+          "int": "whole number",
+          "float": "decimal with f suffix",
+          "double": "decimal without suffix"
+        },
+        "numeric_literals_only": true,
+        "normalize_leading_zeros": true,
+        "selected_type_applies_to_all_operands": true,
+        "decimal_literals_require_floating_type": true
+      },
+      "output": {
+        "display": "television",
+        "show_numeric_result": true,
+        "show_java_expression": true,
+        "show_selected_operand_type": true
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "scope": "supported_java_operator_expressions",
+        "runs_java": false
+      },
+      "scene_key": "arithmetic_operator_calculator",
+      "evaluation": {
+        "int": "signed_32_bit_integer_arithmetic; division truncates toward zero; integer divide/remainder by zero errors",
+        "float": "round each operation to IEEE 754 binary32",
+        "double": "IEEE 754 binary64",
+        "strategy": "parse_whitelisted_expression_without_eval",
+        "semantics": "Java numeric promotion and evaluation",
+        "precedence": [
+          [
+            "parentheses"
+          ],
+          [
+            "unary_plus",
+            "unary_minus"
+          ],
+          [
+            "*",
+            "/",
+            "%"
+          ],
+          [
+            "+",
+            "-"
+          ]
+        ],
+        "format_output": "Java-style literal and numerical result",
+        "invalid_expression": "show feedback without progress",
+        "floating_zero_division": "display Java Infinity or NaN with explanation; do not count nonfinite results toward objectives",
+        "integer_literal_out_of_range": "reject with feedback",
+        "same_precedence_associativity": "left_to_right"
+      },
+      "interaction": {
+        "trigger": "evaluate_button_pressed",
+        "allow_retry": true,
+        "automatic_evaluation": false,
+        "on_input_or_type_change": "mark_previous_result_stale_until_evaluated",
+        "show_invalid_input_feedback": true
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "phase_2_activity_id": "L4P2",
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "unlock_next_activity_id": "L4P102",
+        "prerequisite_activity_id": "L3P2",
+        "allow_revisit_unlocked_tabs": true,
+        "phase_2_requires_completed_activity_ids": [
+          "L4P101",
+          "L4P102",
+          "L4P103"
+        ]
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "sequence_no": 1,
+    "starter_code": null,
+    "activity_type": "visual",
+    "learn_content": [
+      {
+        "text": "Arithmetic operators",
+        "type": "heading"
+      },
+      {
+        "text": "Operators tell Java what to do with values. Arithmetic operators calculate numerical results.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "+",
+            "Add",
+            "2 + 3",
+            "5"
+          ],
+          [
+            "-",
+            "Subtract",
+            "7 - 3",
+            "4"
+          ],
+          [
+            "*",
+            "Multiply",
+            "2 * 3",
+            "6"
+          ],
+          [
+            "/",
+            "Divide",
+            "8 / 2",
+            "4"
+          ],
+          [
+            "%",
+            "Remainder",
+            "10 % 3",
+            "1"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Symbol",
+          "Action",
+          "Example",
+          "Result"
+        ]
+      },
+      {
+        "text": "Order of operations",
+        "type": "heading"
+      },
+      {
+        "text": "Multiplication, division and remainder run before addition and subtraction. Parentheses change the order.",
+        "type": "paragraph"
+      },
+      {
+        "rows": [
+          [
+            "2 + 3 * 4",
+            "14"
+          ],
+          [
+            "(2 + 3) * 4",
+            "20"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Expression",
+          "Result"
+        ]
+      },
+      {
+        "text": "Data types and division",
+        "type": "heading"
+      },
+      {
+        "rows": [
+          [
+            "7 / 2",
+            "int",
+            "3"
+          ],
+          [
+            "7.0f / 2.0f",
+            "float",
+            "3.5"
+          ],
+          [
+            "7.0 / 2.0",
+            "double",
+            "3.5"
+          ]
+        ],
+        "type": "table",
+        "headers": [
+          "Expression",
+          "Type",
+          "Result"
+        ]
+      },
+      {
+        "text": "% gives the remainder, not a percentage. Integer division discards the fractional part.",
+        "type": "callout",
+        "title": "Remember",
+        "variant": "info"
+      }
+    ],
+    "validation_rules": {
+      "kind": "arithmetic_operator_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "unlock_next_without_navigation": true,
+        "allow_experimentation_after_completion": true,
+        "phase_2_requires_completed_activity_ids": [
+          "L4P101",
+          "L4P102",
+          "L4P103"
+        ],
+        "persist_objective_evidence_across_tabs_refresh_and_sessions": true
+      },
+      "count_event": "valid_evaluation_completed",
+      "count_scope": "learner_activity_cumulative_progress",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "basic_calculations",
+          "label": "Basic calculations",
+          "require_all": false,
+          "required_operators": [
+            "+",
+            "-",
+            "*",
+            "/"
+          ]
+        },
+        {
+          "id": "order_of_operations",
+          "label": "Order of operations",
+          "required_evidence": [
+            "mixed_precedence_expression_without_parentheses",
+            "parenthesized_expression_that_changes_evaluation_order"
+          ]
+        }
+      ],
+      "count_initial_state": false,
+      "require_valid_input": true,
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented",
+      "credit_unique_evidence_only": true,
+      "require_learner_interaction": true
+    },
+    "prerequisite_activity_id": "L3P2"
+  },
+  {
+    "activity_id": "L4P102",
+    "level_id": "L4",
+    "phase": 1,
+    "sequence_no": 2,
+    "is_active": true,
+    "prerequisite_activity_id": "L4P101",
+    "title": "Comparison Operators",
+    "activity_type": "visual",
+    "game_config": {
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "operator_tabs": [
+          {
+            "label": "Arithmetic",
+            "order": 1,
+            "activity_id": "L4P101"
+          },
+          {
+            "label": "Comparison",
+            "order": 2,
+            "activity_id": "L4P102"
+          },
+          {
+            "label": "Logical",
+            "order": 3,
+            "activity_id": "L4P103"
+          }
+        ],
+        "content_source": "selected_activity_record",
+        "objective_labels": [
+          "Compare values",
+          "Check equality",
+          "Inclusive comparisons"
+        ],
+        "operator_buttons": [
+          "<",
+          ">",
+          "==",
+          "!=",
+          "<=",
+          ">="
+        ],
+        "next_button_label": "PHASE 2",
+        "active_activity_id": "L4P102",
+        "show_equivalent_java": true,
+        "retain_current_tab_on_completion": true
+      },
+      "input": {
+        "left_value": 6,
+        "right_value": 2,
+        "values_editable": false,
+        "operator_selection": "one_at_a_time",
+        "values_change_between_objectives": false
+      },
+      "output": {
+        "display": "boolean_output_platform",
+        "true_label": "TRUE",
+        "false_label": "FALSE",
+        "expression_template": "6 ${operator} 2"
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "scope": "supported_java_operator_expressions",
+        "runs_java": false
+      },
+      "scene_key": "comparison_operator_machine",
+      "evaluation": {
+        "strategy": "evaluate_selected_comparison",
+        "result_type": "boolean",
+        "operand_type": "int",
+        "expected_outputs": {
+          "<": false,
+          ">": true,
+          "!=": true,
+          "<=": false,
+          "==": false,
+          ">=": true
+        }
+      },
+      "interaction": {
+        "trigger": "operator_selected",
+        "automatic_evaluation": true,
+        "allow_repeat_selection": true,
+        "activation_button_required": false
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "phase_2_activity_id": "L4P2",
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "unlock_next_activity_id": "L4P103",
+        "prerequisite_activity_id": "L4P101",
+        "allow_revisit_unlocked_tabs": true,
+        "phase_2_requires_completed_activity_ids": [
+          "L4P101",
+          "L4P102",
+          "L4P103"
+        ]
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "comparison_operator_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "unlock_next_without_navigation": true,
+        "allow_experimentation_after_completion": true,
+        "phase_2_requires_completed_activity_ids": [
+          "L4P101",
+          "L4P102",
+          "L4P103"
+        ],
+        "persist_objective_evidence_across_tabs_refresh_and_sessions": true
+      },
+      "count_event": "operator_selected",
+      "count_scope": "learner_activity_cumulative_progress",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "compare_values",
+          "label": "Compare values",
+          "require_all": true,
+          "required_operators": [
+            "<",
+            ">"
+          ]
+        },
+        {
+          "id": "check_equality",
+          "label": "Check equality",
+          "require_all": true,
+          "required_operators": [
+            "==",
+            "!="
+          ]
+        },
+        {
+          "id": "inclusive_comparisons",
+          "label": "Inclusive comparisons",
+          "require_all": true,
+          "required_operators": [
+            "<=",
+            ">="
+          ]
+        }
+      ],
+      "count_initial_state": false,
+      "require_valid_input": true,
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented",
+      "credit_unique_evidence_only": true,
+      "require_learner_interaction": true
+    }
+  },
+  {
+    "activity_id": "L4P103",
+    "level_id": "L4",
+    "phase": 1,
+    "sequence_no": 3,
+    "is_active": true,
+    "prerequisite_activity_id": "L4P102",
+    "title": "Logical Operators",
+    "activity_type": "visual",
+    "game_config": {
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "operator_tabs": [
+          {
+            "label": "Arithmetic",
+            "order": 1,
+            "activity_id": "L4P101"
+          },
+          {
+            "label": "Comparison",
+            "order": 2,
+            "activity_id": "L4P102"
+          },
+          {
+            "label": "Logical",
+            "order": 3,
+            "activity_id": "L4P103"
+          }
+        ],
+        "content_source": "selected_activity_record",
+        "objective_labels": [
+          "Explore AND",
+          "Explore OR",
+          "Explore NOT"
+        ],
+        "operator_buttons": [
+          "&&",
+          "||",
+          "!"
+        ],
+        "next_button_label": "PHASE 2",
+        "active_activity_id": "L4P103",
+        "show_equivalent_java": true,
+        "retain_current_tab_on_completion": true
+      },
+      "input": {
+        "switches": [
+          {
+            "id": "A",
+            "type": "boolean"
+          },
+          {
+            "id": "B",
+            "type": "boolean"
+          }
+        ],
+        "not_operand": "A",
+        "switch_labels": {
+          "on": "TRUE",
+          "off": "FALSE"
+        },
+        "initial_states": {
+          "A": false,
+          "B": false
+        },
+        "initial_operator": "&&",
+        "not_hide_switch_b": true,
+        "not_hide_connection_b": true,
+        "preserve_switch_b_state": true
+      },
+      "output": {
+        "display": "torch",
+        "true_state": "lit",
+        "false_state": "unlit",
+        "expression_templates": {
+          "!": "!${A}",
+          "&&": "${A} && ${B}",
+          "||": "${A} || ${B}"
+        }
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "scope": "supported_java_operator_expressions",
+        "runs_java": false
+      },
+      "scene_key": "logical_operator_circuit",
+      "evaluation": {
+        "or": "at least one input true",
+        "and": "both inputs true",
+        "not": "reverse A; ignore B",
+        "result_type": "boolean",
+        "operator_arity": {
+          "!": 1,
+          "&&": 2,
+          "||": 2
+        }
+      },
+      "interaction": {
+        "trigger": [
+          "operator_selected",
+          "switch_toggled"
+        ],
+        "automatic_evaluation": true,
+        "allow_repeat_selection": true,
+        "activation_button_required": false
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "phase_2_activity_id": "L4P2",
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "unlock_next_activity_id": null,
+        "prerequisite_activity_id": "L4P102",
+        "allow_revisit_unlocked_tabs": true,
+        "phase_2_requires_completed_activity_ids": [
+          "L4P101",
+          "L4P102",
+          "L4P103"
+        ]
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "logical_operator_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "unlock_next_without_navigation": true,
+        "allow_experimentation_after_completion": true,
+        "phase_2_requires_completed_activity_ids": [
+          "L4P101",
+          "L4P102",
+          "L4P103"
+        ],
+        "persist_objective_evidence_across_tabs_refresh_and_sessions": true
+      },
+      "count_event": "logical_evaluation_completed",
+      "count_scope": "learner_activity_cumulative_progress",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "explore_and",
+          "label": "Explore AND",
+          "operator": "&&",
+          "require_all": true,
+          "required_inputs": [
+            [
+              false,
+              false
+            ],
+            [
+              false,
+              true
+            ],
+            [
+              true,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "id": "explore_or",
+          "label": "Explore OR",
+          "operator": "||",
+          "require_all": true,
+          "required_inputs": [
+            [
+              false,
+              false
+            ],
+            [
+              false,
+              true
+            ],
+            [
+              true,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "id": "explore_not",
+          "label": "Explore NOT",
+          "operator": "!",
+          "require_all": true,
+          "ignore_switch_b": true,
+          "required_inputs": [
+            [
+              false
+            ],
+            [
+              true
+            ]
+          ]
+        }
+      ],
+      "count_initial_state": false,
+      "require_valid_input": true,
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented",
+      "credit_unique_evidence_only": true,
+      "require_learner_interaction": true
+    }
+  },
+  {
+    "activity_id": "L4P2",
+    "level_id": "L4",
+    "phase": 2,
+    "sequence_no": 4,
+    "is_active": false,
+    "prerequisite_activity_id": "L4P103",
+    "title": "CONTENT PENDING — L4P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L5P1",
+    "level_id": "L5",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": "L4P103",
+    "title": "Booleans",
+    "activity_type": "visual",
+    "game_config": {
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "next_button_label": "PHASE 2"
+      },
+      "input": {
+        "positions": {
+          "left": {
+            "route": "false",
+            "output_tile": 0,
+            "boolean_value": false
+          },
+          "right": {
+            "route": "true",
+            "output_tile": 1,
+            "boolean_value": true
+          }
+        },
+        "initial_state": null
+      },
+      "output": {
+        "initial_tile": null,
+        "reveal_event": "glowball_arrived_at_output",
+        "representation": "visual_only"
+      },
+      "animation": {
+        "route": "selected_letters_then_other_side_of_letters_then_output_platform",
+        "subject": "glowball",
+        "completion_event": "glowball_arrived_at_output"
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "runs_java": false
+      },
+      "scene_key": "boolean_switch_circuit",
+      "interaction": {
+        "trigger": "switch_flicked",
+        "clear_output_on_start": true,
+        "allow_repeat_selection": true,
+        "disable_controls_during_animation": true
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "boolean_state_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "glowball_arrived_at_output",
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "required_states": [
+        true,
+        false
+      ],
+      "checkpoint_policy": "none",
+      "require_all_states": true,
+      "credit_once_per_state": true,
+      "implementation_status": "specification_not_implemented"
+    }
+  },
+  {
+    "activity_id": "L5P2",
+    "level_id": "L5",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": "L5P1",
+    "title": "CONTENT PENDING — L5P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L6P101",
+    "level_id": "L6",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": "L5P1",
+    "title": "If/Else: Conditional Traffic Controller",
+    "activity_type": "visual",
+    "game_config": {
+      "tv": {
+        "display": "isometric_text",
+        "language": "java",
+        "else_state": [
+          "executed",
+          "skipped"
+        ],
+        "code_template": "String car = \"${selectedColour}\";\n\nif (car.equals(\"blue\")) {\n    System.out.println(\"Blue lane\");\n} else if (car.equals(\"green\")) {\n    System.out.println(\"Green lane\");\n} else if (car.equals(\"yellow\")) {\n    System.out.println(\"Yellow lane\");\n} else {\n    System.out.println(\"Other colours\");\n}",
+        "show_branch_states": [
+          "true",
+          "false",
+          "skipped"
+        ],
+        "show_selected_branch": true,
+        "show_evaluation_in_order": true,
+        "update_variable_on_selection": true
+      },
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "content_source": "selected_activity_record",
+        "next_button_label": "SWITCH",
+        "active_activity_id": "L6P101",
+        "show_equivalent_java": true,
+        "retain_current_tab_on_completion": true,
+        "show_activity_tabs": false
+      },
+      "input": {
+        "selection": "one_car_at_a_time",
+        "available_car_colours": [
+          "orange",
+          "white",
+          "red",
+          "green",
+          "purple",
+          "pink",
+          "blue",
+          "yellow"
+        ]
+      },
+      "routing": {
+        "strategy": "first_true_else_default",
+        "common_endpoint": "end_black_block",
+        "evaluation_order": [
+          {
+            "lane": "blue",
+            "colour": "blue",
+            "output": "Blue lane",
+            "keyword": "if"
+          },
+          {
+            "lane": "green",
+            "colour": "green",
+            "output": "Green lane",
+            "keyword": "else if"
+          },
+          {
+            "lane": "yellow",
+            "colour": "yellow",
+            "output": "Yellow lane",
+            "keyword": "else if"
+          },
+          {
+            "lane": "other",
+            "output": "Other colours",
+            "keyword": "else"
+          }
+        ],
+        "default_lane_label": "OTHER COLOURS",
+        "default_lane_visual": "black"
+      },
+      "animation": {
+        "route": "selected_branch_then_common_endpoint",
+        "start": "car_selected",
+        "completion_event": "car_arrived_at_endpoint",
+        "highlight_active_route": true
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "scope": "fixed_colour_conditions",
+        "runs_java": false
+      },
+      "scene_key": "conditional_traffic_controller",
+      "interaction": {
+        "trigger": "car_selected",
+        "allow_retry": true,
+        "allow_repeat_selection": true,
+        "activation_button_required": false,
+        "disable_controls_during_animation": true
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "next_level_activity_id": "L7P1",
+        "unlock_next_activity_id": "L6P102",
+        "prerequisite_activity_id": "L5P1",
+        "allow_revisit_unlocked_tabs": true,
+        "level_requires_completed_activity_ids": [
+          "L6P101",
+          "L6P102"
+        ]
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "conditional_branch_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "car_arrived_at_endpoint",
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "implementation_status": "specification_not_implemented",
+      "credit_once_per_branch": true,
+      "required_missions": [
+        {
+          "id": "matching_branches",
+          "min_distinct_matching_branches": 1
+        },
+        {
+          "id": "default_branch",
+          "min_default_branches": 1
+        }
+      ],
+      "require_all_missions": true
+    }
+  },
+  {
+    "activity_id": "L6P102",
+    "level_id": "L6",
+    "phase": 1,
+    "sequence_no": 2,
+    "is_active": true,
+    "prerequisite_activity_id": "L6P101",
+    "title": "Switch Statements",
+    "activity_type": "visual",
+    "game_config": {
+      "tv": {
+        "display": "isometric_text",
+        "language": "java",
+        "code_template": "String animal = \"${selectedValue}\";\nswitch (animal) {\n    case \"cat\":\n        System.out.println(\"Meow!\");\n        break;\n    case \"eagle\":\n        System.out.println(\"Screech!\");\n        break;\n    case \"duck\":\n        System.out.println(\"Quack!\");\n        break;\n    case \"dog\":\n        System.out.println(\"Woof!\");\n        break;\n    default:\n        System.out.println(\"No matching case!\");\n}",
+        "show_selected_case": true,
+        "update_variable_on_selection": true
+      },
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "synchronize": [
+          "sandbox",
+          "your_task",
+          "learn",
+          "objectives",
+          "hints",
+          "dunia_assist"
+        ],
+        "content_source": "selected_activity_record",
+        "objective_labels": [
+          "Explore two matching cases",
+          "Explore default"
+        ],
+        "next_button_label": "NEXT",
+        "active_activity_id": "L6P102",
+        "show_equivalent_java": true,
+        "retain_current_tab_on_completion": true,
+        "show_activity_tabs": false
+      },
+      "input": {
+        "selection": "one_at_a_time",
+        "available_values": [
+          "candle",
+          "duck",
+          "cat",
+          "dog",
+          "tree",
+          "eagle",
+          "television"
+        ],
+        "allow_non_animal_values": true,
+        "allow_unconfigured_animal_values": true
+      },
+      "routing": {
+        "default": {
+          "lane": "?",
+          "output": "No matching case!"
+        },
+        "strategy": "matching_string_case_or_default",
+        "java_semantics": "single matching case; break prevents fallthrough; lane traversal is visual metaphor",
+        "common_endpoint": "end_white_block",
+        "evaluation_order": [
+          {
+            "lane": "cat",
+            "value": "cat",
+            "output": "Meow!"
+          },
+          {
+            "lane": "eagle",
+            "value": "eagle",
+            "output": "Screech!"
+          },
+          {
+            "lane": "duck",
+            "value": "duck",
+            "output": "Quack!"
+          },
+          {
+            "lane": "dog",
+            "value": "dog",
+            "output": "Woof!"
+          }
+        ],
+        "visual_checks_in_order": true
+      },
+      "animation": {
+        "route": "start_to_case_checks_to_selected_lane_to_endpoint",
+        "start": "value_selected",
+        "completion_event": "switch_arrived_at_endpoint",
+        "highlight_active_route": true,
+        "speech_bubble_at_endpoint": true
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "runs_java": false
+      },
+      "scene_key": "animal_switch_controller",
+      "interaction": {
+        "trigger": "value_selected",
+        "allow_repeat_selection": true,
+        "activation_button_required": false,
+        "disable_controls_during_animation": true
+      },
+      "progression": {
+        "auto_advance": false,
+        "sequential_tabs": true,
+        "preserve_completion": true,
+        "allow_free_exploration": true,
+        "next_level_activity_id": "L7P1",
+        "unlock_next_activity_id": "L7P1",
+        "prerequisite_activity_id": "L6P101",
+        "allow_revisit_unlocked_tabs": true,
+        "level_requires_completed_activity_ids": [
+          "L6P101",
+          "L6P102"
+        ]
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "switch_case_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "switch_arrived_at_endpoint",
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "matching_cases",
+          "min_distinct_matching_cases": 1
+        },
+        {
+          "id": "default_case",
+          "min_default_cases": 1
+        }
+      ],
+      "count_initial_state": false,
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented",
+      "require_animation_completed": true,
+      "require_learner_interaction": true,
+      "credit_once_per_distinct_case": true
+    }
+  },
+  {
+    "activity_id": "L7P1",
+    "level_id": "L7",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": "L6P102",
+    "title": "Loops",
+    "activity_type": "visual",
+    "game_config": {
+      "tv": {
+        "display": "isometric_text",
+        "language": "java",
+        "show_attempts": true,
+        "show_current_condition": true,
+        "dynamic_code_template_by_type": {
+          "for": "int attempts = 0;\nint goals = ${start};\nfor (; goals ${op} ${target}; goals${update}) {\n    attempts++;\n}",
+          "while": "int attempts = 0;\nint goals = ${start};\nwhile (goals ${op} ${target}) {\n    attempts++;\n    goals${update};\n}",
+          "do_while": "int attempts = 0;\nint goals = ${start};\ndo {\n    attempts++;\n    goals${update};\n} while (goals ${op} ${target});"
+        }
+      },
+      "ui": {
+        "controls": {
+          "play": "play",
+          "stop": "stop",
+          "pause": "pause",
+          "reset": "reset",
+          "start": "start goal",
+          "target": "target",
+          "update": "repeat goals",
+          "operator": "operator"
+        },
+        "loop_tabs": [
+          "for",
+          "while",
+          "do_while"
+        ],
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "default_tab": "your_task",
+        "scoreboards": [
+          "goals",
+          "attempts"
+        ],
+        "error_display": "inline",
+        "condition_board": true,
+        "objective_labels": [
+          "Explore for",
+          "Explore while",
+          "Explore do-while"
+        ],
+        "next_button_label": "PHASE 2",
+        "show_equivalent_java": true
+      },
+      "input": {
+        "target": {
+          "max": 10,
+          "min": 0,
+          "type": "integer"
+        },
+        "updates": [
+          "++",
+          "--"
+        ],
+        "loop_types": [
+          "for",
+          "while",
+          "do_while"
+        ],
+        "start_goal": {
+          "max": 10,
+          "min": 0,
+          "type": "integer"
+        },
+        "update_amount": 1,
+        "comparison_operators": [
+          "<",
+          "<=",
+          ">",
+          ">=",
+          "==",
+          "!="
+        ]
+      },
+      "animation": {
+        "pause_resume": true,
+        "completion_event": "loop_finished_naturally",
+        "one_shot_per_iteration": true,
+        "stop_cancels_without_credit": true,
+        "scoreboard_updates_after_shot": true,
+        "reset_clears_run_not_completed_objectives": true,
+        "show_condition_before_or_after_as_appropriate": true
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "preflight": {
+          "required": true,
+          "on_nonterminating_or_exceeds_cap": "reject_before_animation_with_suggestion",
+          "simulate_until_termination_or_cap": true,
+          "allow_zero_iterations_for_precheck": true,
+          "check_next_condition_after_tenth_iteration": true
+        },
+        "runs_java": false,
+        "counter_update": "after each shot before next condition",
+        "max_iterations": 10,
+        "runtime_safety": {
+          "max_iterations": 10,
+          "abort_if_exceeded": true
+        },
+        "condition_check": {
+          "for": "before_body",
+          "while": "before_body",
+          "do_while": "after_body"
+        },
+        "initial_attempts": 0,
+        "goal_value_render": "signed integer; final value may be -1 or 11 after a naturally terminating inclusive boundary",
+        "attempts_increment_per_iteration": 1
+      },
+      "scene_key": "football_loop_arena",
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "loop_type_exploration",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "loop_finished_naturally",
+      "count_scope": "current_activity_attempt",
+      "max_iterations": 10,
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "for",
+          "loop_type": "for",
+          "min_iterations": 1,
+          "require_natural_termination": true
+        },
+        {
+          "id": "while",
+          "loop_type": "while",
+          "min_iterations": 1,
+          "require_natural_termination": true
+        },
+        {
+          "id": "do_while_initially_false",
+          "loop_type": "do_while",
+          "min_iterations": 1,
+          "initial_condition": false,
+          "require_natural_termination": true
+        }
+      ],
+      "count_initial_state": false,
+      "require_valid_input": true,
+      "require_all_missions": true,
+      "implementation_status": "specification_not_implemented",
+      "credit_once_per_mission": true,
+      "no_credit_for_manual_stop": true,
+      "require_learner_interaction": true,
+      "no_credit_for_invalid_preflight": true
+    }
+  },
+  {
+    "activity_id": "L7P2",
+    "level_id": "L7",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": "L7P1",
+    "title": "CONTENT PENDING — L7P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L8P1",
+    "level_id": "L8",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": true,
+    "prerequisite_activity_id": "L7P1",
+    "title": "Arrays",
+    "activity_type": "visual",
+    "game_config": {
+      "tv": {
+        "display": "isometric_text",
+        "trigger": "view_output_clicked",
+        "language": "java",
+        "does_not_mutate": true,
+        "show_declaration": "String[] animals = { ... };",
+        "null_slots_display": "null",
+        "render_current_array": true,
+        "show_print_statement": "System.out.println(java.util.Arrays.toString(animals));",
+        "show_printed_contents": true
+      },
+      "ui": {
+        "tab_order": [
+          "your_task",
+          "learn",
+          "dunia_assist"
+        ],
+        "find_label": "FIND ANIMAL",
+        "default_tab": "your_task",
+        "error_display": "inline",
+        "replace_label": "REPLACE ANIMAL",
+        "objective_labels": [
+          "Fill animal",
+          "Find animals",
+          "Replace sequence"
+        ],
+        "next_button_label": "PHASE 2",
+        "view_output_label": "VIEW OUTPUT",
+        "show_equivalent_java": true
+      },
+      "array": {
+        "capacity": 5,
+        "java_type": "String[]",
+        "index_base": 0,
+        "fixed_length": true,
+        "fill_strategy": "next_empty_slot_left_to_right",
+        "variable_name": "animals",
+        "initial_values": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "input": {
+        "index": {
+          "max": 4,
+          "min": 0,
+          "type": "integer"
+        },
+        "animals": [
+          "pig",
+          "dog",
+          "penguin",
+          "duck",
+          "cat",
+          "dinosaur"
+        ],
+        "selection": "click_animal",
+        "allow_repeated_animals": true
+      },
+      "animation": {
+        "fill_completion_event": "fill_animation_completed",
+        "preserve_figma_slots_and_paths": true
+      },
+      "execution": {
+        "mode": "deterministic_simulation",
+        "runs_java": false
+      },
+      "scene_key": "animal_array_slots",
+      "interaction": {
+        "fill": {
+          "trigger": "animal_clicked",
+          "when_full": "show_use_replace_instruction_no_overwrite",
+          "animate_to": "next_empty_slot",
+          "commit_on_animation_complete": true
+        },
+        "find": {
+          "animate": "selected_animal_moves_out_then_returns",
+          "trigger": "find_animal_clicked",
+          "mutate_array": false,
+          "completion_event": "find_animation_completed",
+          "requires_filled_slot": true
+        },
+        "replace": {
+          "animate": "old_animal_leaves_new_animal_moves_into_same_slot",
+          "trigger": "replace_animal_clicked_then_animal_selected",
+          "completion_event": "replace_animation_completed",
+          "requires_filled_slot": true,
+          "commit_on_animation_complete": true,
+          "require_different_value_for_credit": true
+        },
+        "invalid_index": "show_inline_error_keep_array_unchanged",
+        "disable_conflicting_controls_during_animation": true
+      },
+      "schema_version": 2,
+      "implementation_status": "proposed_requires_scene_implementation"
+    },
+    "validation_rules": {
+      "kind": "array_fill_find_replace",
+      "score": 100,
+      "completion": {
+        "preserve_once_completed": true,
+        "allow_experimentation_after_completion": true
+      },
+      "count_event": "array_action_completed",
+      "count_scope": "current_activity_attempt",
+      "schema_version": 2,
+      "checkpoint_policy": "none",
+      "required_missions": [
+        {
+          "id": "fill",
+          "event": "fill_animation_completed",
+          "capacity": 5,
+          "require_all_slots_filled": true
+        },
+        {
+          "id": "find",
+          "event": "find_animation_completed",
+          "min_valid_finds": 1,
+          "require_stored_value_unchanged": true
+        },
+        {
+          "id": "replace",
+          "event": "replace_animation_completed",
+          "require_same_length": true,
+          "min_valid_replacements": 1,
+          "require_different_value": true
+        }
+      ],
+      "valid_index_range": [
+        0,
+        4
+      ],
+      "count_initial_state": false,
+      "require_all_missions": true,
+      "view_output_required": false,
+      "implementation_status": "specification_not_implemented",
+      "require_animation_completed": true,
+      "require_learner_interaction": true
+    }
+  },
+  {
+    "activity_id": "L8P2",
+    "level_id": "L8",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": "L8P1",
+    "title": "CONTENT PENDING — L8P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L9P1",
+    "level_id": "L9",
+    "phase": 1,
+    "sequence_no": 1,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L9P1",
+    "activity_type": "visual",
+    "game_config": null,
+    "validation_rules": null
+  },
+  {
+    "activity_id": "L9P2",
+    "level_id": "L9",
+    "phase": 2,
+    "sequence_no": 2,
+    "is_active": false,
+    "prerequisite_activity_id": null,
+    "title": "CONTENT PENDING — L9P2",
+    "activity_type": "code",
+    "game_config": null,
+    "validation_rules": null
+  }
+]

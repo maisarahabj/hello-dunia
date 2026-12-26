@@ -1,30 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ASSETS } from '../../../lib/assets.js'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
+import { avatarSceneConfig, createAvatarStatsScene } from '../../../worlds/world-1/shared/avatarStatsScene.js'
 import { heartFill } from '../../../../../shared/healthContract.mjs'
 
-const config = { width: 688, height: 376, transparent: true, backgroundColor: undefined, scale: { mode: 0, autoCenter: 0 } }
-const world = ASSETS.worlds.world1.level2.shared
 const heartArt = ASSETS.worlds.world1.level3.phase2
 
-function healthScene(Phaser) {
-  return class HealthScene extends Phaser.Scene {
-    constructor() { super('L3P2') }
-    preload() {
-      this.load.image('health-sky', world.sky)
-      this.load.image('health-ground', world.platformTile)
-      this.load.image('health-avatar', ASSETS.shared.characters.platformer.idle)
-    }
-    create() {
-      this.add.image(0, -46, 'health-sky').setOrigin(0).setDisplaySize(688, 688)
-      this.add.tileSprite(0, 344, 688, 32, 'health-ground').setOrigin(0).setTileScale(.5)
-      this.add.image(344, 344, 'health-avatar').setOrigin(.5, 1).setScale(40 / 66 * 376 / 264)
-    }
-  }
-}
-
 export default function HealthCanvas({ gameState, running }) {
-  const sceneFactory = useMemo(() => healthScene, [])
+  const sceneFactory = useMemo(() => createAvatarStatsScene('L3P2'), [])
   const [displayHealth, setDisplayHealth] = useState(null)
   const [stopped, setStopped] = useState(null)
   const paused = Boolean(gameState && stopped === gameState.runId)
@@ -57,7 +40,7 @@ export default function HealthCanvas({ gameState, running }) {
   const health = displayHealth ?? state?.health ?? 0
   const label = Number(health.toFixed(1))
   return <section className="variables-game-preview health-preview" aria-label="Player health game view">
-    <PhaserCanvas sceneFactory={sceneFactory} config={config} label="Stationary player in the platformer world" />
+    <PhaserCanvas sceneFactory={sceneFactory} config={avatarSceneConfig} label="Stationary player in the platformer world" />
     <div className="casting-health-hud" aria-label="Player health">
       <span className="health-value" aria-live="polite">Health {label}%</span>
       <div className="health-hearts" role="img" aria-label={`${label}% health`}>{Array.from({ length: 10 }, (_, index) => <span className="health-heart" key={index}><img src={heartArt.heartEmpty} alt="" /><img src={heartArt.heartFull} alt="" style={{ clipPath: `inset(0 ${(1 - heartFill(health, index)) * 100}% 0 0)` }} /></span>)}</div>

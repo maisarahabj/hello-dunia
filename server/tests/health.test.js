@@ -33,19 +33,20 @@ test('missing casts reach the compiler and failed Java never changes the health 
     return { status: { id: 6, description: 'Compilation Error' }, stderr: 'incompatible types' }
   } })
   assert.equal(called, true); assert.equal(result.gameState, null)
-  const forged = await executeHealth(body().replace('"health=" + health', '"health=60"'), {}, { executeJava: async () => { throw Error('Must not execute'); } })
-  assert.ok(forged.sourceDiagnostic); assert.equal(forged.activityValidation, null)
+  const forged = await executeHealth(body().replace('"health=" + health', '"health=60"'), {}, { executeJava: async () => ({ status: { id: 3, description: 'Accepted' }, stdout: 'originalHealth=60.5\nhealth=60\n' }) })
+  assert.ok(forged.sourceDiagnostic); assert.equal(forged.activityValidation.passed, false); assert.equal(forged.gameState, null)
 })
 
 test('health HTTP route requires authentication and accepts only the controlled main body', async t => {
+  let received
   const config = executionConfig({ JUDGE0_API_KEY: 'test-only' })
-  const server = createApp(config, { authenticate: async () => 'health-test-user', executeHealth: async source => ({ status: { id: 3, description: 'Accepted' }, received: source }) })
+  const server = createApp(config, { authenticate: async () => 'health-test-user', recordJavaResult: async () => ({ progress: { completed: false }, attemptId: 'fixture' }), executeHealth: async source => { received = source; return { status: { id: 3, description: 'Accepted' }, stderr: 'internal trace', compile_output: 'raw' } } })
   server.listen(0, '127.0.0.1'); await once(server, 'listening')
   t.after(() => new Promise(resolve => server.close(resolve)))
   const url = `http://127.0.0.1:${server.address().port}/api/activities/L3P2/executions`
   const options = value => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) })
   const accepted = await fetch(url, options({ mainBody: body() }))
-  assert.equal(accepted.status, 200); assert.equal((await accepted.json()).received, body())
+  assert.equal(accepted.status, 200); assert.equal(received, body()); assert.doesNotMatch(await accepted.text(), /internal trace.*raw|compile_output/)
   for (const invalid of [{ sourceCode: body() }, { mainBody: body(), expected: 60 }, { mainBody: 5 }]) assert.equal((await fetch(url, options(invalid))).status, 400)
   const protectedServer = createApp(config)
   protectedServer.listen(0, '127.0.0.1'); await once(protectedServer, 'listening')

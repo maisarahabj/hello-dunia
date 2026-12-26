@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createGameConfig } from './createGame.js'
+import { canvasDensity, denseScene } from './canvasDensity.js'
 
 export default function PhaserCanvas({ sceneFactory, config, label = 'Phaser preview canvas' }) {
   const mountRef = useRef(null)
@@ -13,8 +14,11 @@ export default function PhaserCanvas({ sceneFactory, config, label = 'Phaser pre
         const Phaser = mod.default ?? mod
         await document.fonts.ready
         if (disposed || !mountRef.current) return
-        const scene = sceneFactory(Phaser)
-        game = new Phaser.Game({ ...createGameConfig(Phaser, mountRef.current, scene), ...config })
+        const base = { ...createGameConfig(Phaser, mountRef.current, sceneFactory(Phaser)), ...config }
+        const density = canvasDensity(base.width, mountRef.current.getBoundingClientRect().width, window.devicePixelRatio || 1)
+        const scene = denseScene(base.scene[0], density)
+        game = new Phaser.Game({ ...base, width: base.width * density, height: base.height * density, scene: [scene] })
+        game.canvas.dataset.renderDensity = String(density)
       } catch (err) {
         if (!disposed) setError(err.message || String(err))
       }

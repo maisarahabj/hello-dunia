@@ -1,19 +1,22 @@
 import { randomBytes } from 'node:crypto'
+import { wrapSource } from '../diagnostics/sourceMap.js'
 import { parseVariablesBody } from './variablesSource.js'
 
 export function buildVariablesHarness(body) {
   // Java treats CR and CRLF as line endings too; parse and compile identical text.
   body = body.replace(/\r\n?/g, '\n')
-  const { declarations } = parseVariablesBody(body)
+  const { declarations, reportedVariables } = parseVariablesBody(body)
+  const defaults = { avatarX: '80', avatarY: '0', avatarName: '"Dunia"', moveSpeed: '0.0', isVisible: 'true' }
+  const values = Object.keys(defaults).map(name => Object.hasOwn(declarations, name) ? name : defaults[name]).join(', ')
   const nonce = randomBytes(16).toString('hex')
   // Learner code can only reach System.out.println, which writes to the captured
   // console. The original stream and helper names are outside the allowed grammar.
-  const sourceCode = `public class Main {
+  const wrapped = wrapSource(`public class Main {
     public static void main(String[] args) throws Exception {
         System.setOut(new java.io.PrintStream(__Hd.console, true, java.nio.charset.StandardCharsets.UTF_8));
         try {
-${body}
-        __Hd.state(avatarX, avatarY, avatarName, moveSpeed, isVisible);
+`, body, `
+        __Hd.state(${values});
         } finally { __Hd.send(); }
     }
     private static class __Hd {
@@ -42,8 +45,8 @@ ${body}
             wire.print(java.util.Base64.getEncoder().encodeToString(bytes.toByteArray()));
         }
     }
-}`
-  return { sourceCode, nonce, declarations, lineOffset: 2 }
+}`)
+  return { ...wrapped, nonce, declarations, reportedVariables }
 }
 
 export function decodeVariablesFrame(stdout, nonce) {
