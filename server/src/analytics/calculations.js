@@ -8,6 +8,28 @@ const time = value => typeof value === 'string' && Number.isFinite(Date.parse(va
 const latestDate = rows => rows.length && rows.every(row => time(row?.completed_at) !== null) ? new Date(Math.max(...rows.map(row => time(row.completed_at)))).toISOString() : null
 const order = (a, b) => (a.sequence_no ?? 999) - (b.sequence_no ?? 999) || String(a.activity_id ?? a.level_id ?? a.world_id).localeCompare(String(b.activity_id ?? b.level_id ?? b.world_id), undefined, { numeric: true })
 
+// These activities are passed by playing the game after Java has run, so the run
+// itself is saved without a validation pass.
+export const GAME_VERIFIED = new Set(['L6P2', 'L6P202', 'L7P2'])
+const GENERIC_ERRORS = new Set(['', 'compilation', 'runtime', 'limit'])
+
+// Read-time view of saved attempts; stored rows are never changed.
+export function describeAttempts(attempts, progress) {
+  const credited = new Set()
+  for (const record of list(progress)) {
+    const completedAt = time(record.completed_at)
+    if (!GAME_VERIFIED.has(record.activity_id) || record.status !== 'completed' || record.learning_evidence?.verified !== true || completedAt === null) continue
+    const runs = list(attempts).filter(row => row.user_id === record.user_id && row.activity_id === record.activity_id && row.execution_status === 'success' && time(row.attempted_at) !== null && time(row.attempted_at) <= completedAt)
+    // Credit only the run whose game was completed, never every successful run.
+    if (runs.length && !runs.some(row => row.passed_validation)) credited.add(runs.reduce((a, b) => time(b.attempted_at) >= time(a.attempted_at) ? b : a).attempt_id)
+  }
+  return list(attempts).map(({ error_code: code, ...row }) => ({
+    ...row,
+    ...(credited.has(row.attempt_id) ? { passed_validation: true } : {}),
+    ...(row.execution_status !== 'success' && code && !/_UNKNOWN$/.test(code) && GENERIC_ERRORS.has(row.error_type ?? '') ? { error_type: code.toLowerCase() } : {}),
+  }))
+}
+
 export function eligibleAttempts(attempts, userId) {
   const seen = new Set(), eligible = []
   let excluded = 0, duplicates = 0
@@ -145,8 +167,9 @@ export function buildAnalytics(snapshot, userId, { filters = { range: 'all' }, n
       const arrays = activityRows.find(row => row.available && row.phase === 1 && /array/i.test(row.levelTitle))
       recommend(arrays ?? activity, 'indexes', 'Explore array slots again', 'Try the visual array activity to practise matching a slot to its index.')
     }
-    if (activity.stats.successful - activity.stats.validationPasses >= 3) recommend(activity, 'task', 'Your code runs; check Your Task', 'Java can run successfully while a task still has objectives to explore. Compare the result with Your Task.')
-    if (rows.slice(-3).length === 3 && rows.slice(-3).every(row => !(row.execution_status === 'success' && row.passed_validation))) recommend(activity, 'stuck', 'Try a different clue', 'Another explanation can help. Try a predefined hint or ask Dunia Assist about the part that feels unclear.')
+    const finishedInGame = activity.completed && GAME_VERIFIED.has(activity.id)
+    if (!finishedInGame && activity.stats.successful - activity.stats.validationPasses >= 3) recommend(activity, 'task', 'Your code runs; check Your Task', 'Java can run successfully while a task still has objectives to explore. Compare the result with Your Task.')
+    if (!finishedInGame && rows.slice(-3).length === 3 && rows.slice(-3).every(row => !(row.execution_status === 'success' && row.passed_validation))) recommend(activity, 'stuck', 'Try a different clue', 'Another explanation can help. Try a predefined hint or ask Dunia Assist about the part that feels unclear.')
     if (recovery.recovered.some(row => row.activityId === activity.id)) recommend(activity, 'recovery', 'Recognise your debugging progress', 'A validation pass came after an earlier programming error in this activity. Revisit the idea and notice what you understand now.')
   }
   if (!recommendations.length) recommend(activityRows.find(row => row.id === resumeId), 'explore', completion.completed === completion.total ? 'Keep exploring Java' : 'Take your next step', 'Continue at your own pace. You can ask conceptual questions whenever you need another explanation.')

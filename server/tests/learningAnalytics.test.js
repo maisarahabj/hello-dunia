@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { buildAnalytics, performanceIndex, eligibleAttempts, executionSummary, recoverySummary } from '../src/analytics/calculations.js'
+import { describeAttempts, buildAnalytics, performanceIndex, eligibleAttempts, executionSummary, recoverySummary } from '../src/analytics/calculations.js'
 import { analyticsFilters, createLearningAnalytics } from '../src/analytics/learningAnalytics.js'
 import { createApp } from '../src/app.js'
 import { executionConfig } from '../src/config/executionConfig.js'
@@ -147,4 +147,26 @@ test('curriculum order follows Dunia then level then activity even when sequence
   assert.deepEqual(result.concepts.map(row => row.id), ['L1', 'L2', 'L5', 'L9'])
   assert.equal(result.activities.find(row => row.id === 'L1P1').nextActivityId, 'L2P1')
   assert.equal(result.activities.find(row => row.id === 'L2P2').nextActivityId, 'L5P1')
+})
+
+test('saved diagnostics refine generic error labels without overwriting specific ones', () => {
+  const rows = describeAttempts([
+    attempt('1', 'compile_error', false, { error_code: 'MISSING_SEMICOLON' }), attempt('2', 'runtime_error', false, { error_code: 'ARRAY_INDEX' }),
+    attempt('3', 'compile_error', false, { error_code: 'COMPILATION_UNKNOWN' }), attempt('4', 'compile_error', false, { error_code: null }),
+    attempt('5', 'compile_error', false, { error_type: 'incompatible_types', error_code: 'MISSING_BRACE' }), attempt('6'),
+  ], [])
+  assert.deepEqual(rows.map(row => row.error_type), ['missing_semicolon', 'array_index', 'compilation', 'compilation', 'incompatible_types', null])
+  assert.ok(rows.every(row => !Object.hasOwn(row, 'error_code')))
+  assert.equal(eligibleAttempts(rows, 'a').attempts.length, 6)
+})
+test('game-verified completion credits only the latest successful run before completion', () => {
+  const run = (id, extra) => attempt(id, 'success', false, { activity_id: 'L6P2', ...extra })
+  const rows = [run('1'), run('2'), attempt('3', 'compile_error', false, { activity_id: 'L6P2' }), run('5'), run('4', { user_id: 'b' })]
+  const progress = extra => [completed('L6P2', 'a', { completed_at: '2026-12-26T12:00:04Z', learning_evidence: { verified: true }, ...extra })]
+  const passed = (...args) => describeAttempts(...args).filter(row => row.passed_validation).map(row => row.attempt_id)
+  assert.deepEqual(passed(rows, progress()), ['2'])
+  assert.deepEqual(passed(rows, progress({ status: 'unlocked', completed_at: null })), [])
+  assert.deepEqual(passed(rows, progress({ learning_evidence: { verified: false } })), [])
+  assert.deepEqual(passed(rows, progress({ activity_id: 'L5P2' })), [])
+  assert.equal(rows.some(row => row.passed_validation), false)
 })

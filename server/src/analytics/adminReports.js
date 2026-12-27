@@ -54,8 +54,8 @@ export function adminCsv(report, name, filters) {
     headers = ['activity', 'title', 'dunia', 'level', 'phase', 'learners_started', 'learners_completed', 'completion_percent_among_starters', 'eligible_runs', 'coding_learners', 'average_attempts', 'execution_success_percent', 'validation_pass_percent', 'compilation_error_percent', 'runtime_error_percent', 'inactive_learners_last_here', 'hotspot', 'supporting_indicators', 'common_errors']
     rows = report.activities.map(row => [row.id, row.title, row.worldId, row.levelId, row.phase, row.started, row.completed, row.completionRate, row.stats.total, row.codingLearners, row.averageAttempts, row.stats.successRate, row.stats.validationRate, row.compilationErrorRate, row.runtimeErrorRate, row.inactiveLastAccess, row.hotspot, row.hotspotEvidence.join('; '), row.commonErrors.map(error => `${error.category}: ${error.count}`).join('; ')])
   } else if (name === 'error_analysis') {
-    headers = ['activity', 'title', 'dunia', 'level', 'error_category', 'count', 'learners']
-    rows = report.errors.categories.map(row => [row.activityId, row.title, row.worldId, row.levelId, row.category, row.count, row.learners])
+    headers = ['activity', 'title', 'dunia', 'level', 'error_kind', 'error_category', 'count', 'learners']
+    rows = report.errors.categories.map(row => [row.activityId, row.title, row.worldId, row.levelId, row.kind, row.category, row.count, row.learners])
   } else if (name === 'progression_matrix') {
     const columns = report.curriculum.activities.filter(row => (!filters.world || row.worldId === filters.world) && (!filters.level || row.levelId === filters.level) && (!filters.phase || row.phase === Number(filters.phase)) && (!filters.activity || row.id === filters.activity))
     headers = ['participant_id', ...columns.map(row => `${row.id}: ${row.title}`)]
