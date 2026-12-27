@@ -14,6 +14,18 @@ export async function activityRequest(path, { body, signal } = {}) {
   const result = await response.json().catch(() => ({}))
   if (!response.ok) {
     const messages = {
+      'review-not-configured': 'Feedback is not available yet. Please try again later.',
+      'review-unavailable': 'The questionnaire service could not be reached. Your answers have been kept; please try again.',
+      'review-rate-limit': 'Please wait a minute before trying feedback again.',
+      'review-busy': 'Feedback is busy right now. Please try again shortly.',
+      'review-learner-required': 'Feedback is available to learner accounts.',
+      'review-profile-not-configured': 'Feedback is not available yet. Please try again later.',
+      'review-form-closed': 'This questionnaire is now closed. Your answers have been kept.',
+      'review-schema-changed': 'The questionnaire has changed. Please review the updated questions before submitting.',
+      'review-unsupported-form': 'The questionnaire needs a configuration update before it can be submitted.',
+      'review-invalid-answers': 'Please check your answers against the current questions.',
+      'review-submission-pending': 'Your submission needs confirmation. Please contact the questionnaire owner before trying again.',
+
       'admin-required': 'Administrator access is required to view this report.',
       'admin-reports-not-configured': 'Admin reports need a Supabase backend secret key in server/.env.local (SUPABASE_SECRET_KEY).',
       'admin-reports-unavailable': 'Admin reports are temporarily unavailable. Please try again.',
@@ -33,6 +45,8 @@ export async function activityRequest(path, { body, signal } = {}) {
       'invalid-assist-question': 'That message could not be sent. Try a shorter question.',
     }
     const error = new Error(result.message || messages[result.error] || result.error || `Request failed (${response.status}). Please try again.`)
+    error.code = result.error
+    if (path.startsWith('/api/review/') && result.form) error.form = result.form
     error.status = response.status
     throw error
   }

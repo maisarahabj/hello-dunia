@@ -49,7 +49,7 @@ export default function OperatorsPage({ user, activityId, levelId = 'L4', Worksp
   }
   const level = data?.levels.find(level => level.levelId === levelId)
   const progress = data ? data.progress.filter(p => p.activityId !== activityId).concat({ activityId, status: session?.completed ? 'completed' : session?.status ?? 'unlocked' }) : []
-  const next = { L4P101: 'L4P102', L4P102: 'L4P103', L4P103: 'L4P2', L5P1: 'L5P2', L6P101: 'L6P102', L6P102: 'L6P2', L7P1: data?.activities.some(row=>row.activity_id==='L7P2'&&row.is_active===true)?'L7P2':'L8P1' }[activityId]
+  const next = { L4P101: 'L4P102', L4P102: 'L4P103', L4P103: 'L4P2', L5P1: 'L5P2', L6P101: 'L6P102', L6P102: 'L6P2', L7P1: data?.activities.some(row=>row.activity_id==='L7P2'&&row.is_active===true)?'L7P2':'L8P1', L8P1: 'L8P2' }[activityId]
   const tabs = lesson?.activity.gameConfig.ui?.operator_tabs ?? lesson?.activity.gameConfig.ui?.activity_tabs ?? []
   return <LearnerLayout user={user} data={data} className="activity-layout casting-layout operators-layout">
     <PhaseHeading phase={1} level={level} />

@@ -48,6 +48,9 @@ export default function Phase2PreviewPage({ user, activityId = 'L1P2', levelId =
   const [lessonError, setLessonError] = useState('')
   const [revision, setRevision] = useState(0)
   const [expanded, setExpanded] = useState(false)
+  const [panelExtended, setPanelExtended] = useState(false)
+  // Every run brings the canvas back so its result is never hidden.
+  const onRunning = useCallback(value => { setRunning(value); if (value) setPanelExtended(false) }, [])
   const [hintIndex, setHintIndex] = useState(null)
   const hintButton = useRef(null)
   const hintPopover = useRef(null)
@@ -64,14 +67,14 @@ export default function Phase2PreviewPage({ user, activityId = 'L1P2', levelId =
   const loadError = error || lessonError || (!session && sessionError)
   const itemDestination=itemArray?data?.activities.find(row=>row.prerequisite_activity_id===activityId&&row.is_active===true):null
   const destination = movement||ammo ? data?.activities.find(row => row.activity_id === (ammo?'L8P1':switchMovement?'L7P1':'L6P202') && row.is_active === true) : null
-  const next = itemArray ? itemDestination&&`/activities/${itemDestination.activity_id}` : movement||ammo ? destination && (ammo?'/activities/L8P1':switchMovement?'/activities/L7P1':'/activities/L6P202') : NEXT[activityId]
+  const next = itemArray ? `/activities/${itemDestination?.activity_id ?? 'L9P1'}` : movement||ammo ? destination && (ammo?'/activities/L8P1':switchMovement?'/activities/L7P1':'/activities/L6P202') : NEXT[activityId]
   const level = data?.levels.find(item => item.levelId === levelId)
   function closeHints() { setHintIndex(null); hintButton.current?.focus() }
   return <LearnerLayout user={user} data={data} className={`activity-layout phase2-layout ${!variables ? 'platformer-phase2-layout' : ''} ${variables || health || stats || booleans || movement || ammo || itemArray ? 'variables-phase2-layout' : ''} ${health || stats || booleans || movement || ammo || itemArray ? 'health-phase2-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
     <PhaseHeading phase={2} level={level} />
     {data && lesson && level && (!saved || session) && <>
-      <Phase2Workspace draftKey={itemArray?`hello-dunia:code:${user.id}:${activityId}`:undefined} progressNotice={ammo||itemArray ? sessionError : null} playbackOutput={playbackOutput} interactionFeedback={interactionFeedback} stopRef={stopRef} activity={lesson.activity} completedMissions={missions} completed={completed} onExecution={onExecution} onGameState={setGameState} onValidation={onValidation} onRunning={setRunning} />
-      <ActivityPanel userId={user.id} objectives={session?.objectives} evidence={session?.evidence} execution={execution} completedSteps={ammo||itemArray?missions:[]} key={activityId} level={level} activity={lesson.activity} completed={completed} />
+      <Phase2Workspace draftKey={itemArray?`hello-dunia:code:${user.id}:${activityId}`:undefined} progressNotice={ammo||itemArray ? sessionError : null} playbackOutput={playbackOutput} interactionFeedback={interactionFeedback} stopRef={stopRef} activity={lesson.activity} completedMissions={missions} completed={completed} onExecution={onExecution} onGameState={setGameState} onValidation={onValidation} onRunning={onRunning} />
+      <ActivityPanel extended={panelExtended} onToggleExtended={saved ? () => setPanelExtended(value => !value) : undefined} userId={user.id} objectives={session?.objectives} evidence={session?.evidence} execution={execution} completedSteps={ammo||itemArray?missions:[]} key={activityId} level={level} activity={lesson.activity} completed={completed} />
       {itemArray&&<ItemArrayCanvas gameState={gameState} gameConfig={lesson.activity.gameConfig} onStop={stop}/>}
       {ammo&&<AmmoCanvas gameState={gameState} gameConfig={lesson.activity.gameConfig} onStop={stop} onPlayback={setPlaybackOutput} onFinished={saveMovement}/>}
       {variables && <VariablesCanvas gameState={gameState} />}

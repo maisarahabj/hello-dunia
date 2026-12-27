@@ -1,0 +1,50 @@
+.dashboard-sidebar nav>button.feedback-nav-button{position:relative}
+.feedback-nudge{position:absolute;top:56px;left:50%;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);pointer-events:none;z-index:20}
+.feedback-nudge>img{rotate:180deg;width:28px;height:42px;object-fit:contain;image-rendering:pixelated;animation:feedback-float 1.1s ease-in-out infinite}
+.feedback-nudge>span{transform:translateX(28px);display:block;width:112px;padding:2px 8px;border:3px solid #f12030;border-radius:30px;background:#fff4d8;color:#080808;white-space:nowrap;text-align:center;font:700 20px/1.1 var(--font-mono)}
+@keyframes feedback-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.feedback-nudge>img{animation:none}}
+.feedback-content{position:absolute;top:105px;bottom:30px;left:100px;right:36px;overflow:auto;overscroll-behavior:contain;padding:8px 12px 24px}
+.feedback-card{max-width:1000px;margin:0 auto;padding:30px 36px;background:#fff;border:1px solid #cea35f;border-radius:22px}
+.feedback-header{padding-bottom:20px;border-bottom:1px solid #e6cc9e;margin-bottom:22px}
+.feedback-header h1{font:700 34px/1.2 var(--font-mono);color:#8b6100;margin:8px 0}
+.feedback-eyebrow{font:700 14px/1.4 var(--font-mono);color:#825b00}
+.feedback-card p{font:400 21px/1.5 var(--font-body);white-space:pre-line;overflow-wrap:anywhere}
+.feedback-card h2{font:700 25px/1.35 var(--font-body);color:#825b00}
+.feedback-card h3{font:700 22px/1.4 var(--font-body);color:#825b00}
+.review-intro{margin-bottom:22px}.review-intro p{margin-top:8px}
+.review-progress{display:flex;align-items:center;gap:18px;margin:22px 0;font:700 16px/1.4 var(--font-mono);color:#825b00}
+.review-progress progress{flex:1;accent-color:#5b9645;height:14px}
+.review-current-section{outline-offset:5px}.review-section-description{margin-top:8px!important}
+.review-fields{padding:0;border:0;min-width:0;margin:16px 0}
+.review-question{border:1px solid #d7b67f;background:#fff8ef;border-radius:14px;margin:0 0 20px;padding:18px 20px;min-width:0}
+.review-question legend{max-width:100%;padding:0 6px;font:700 23px/1.4 var(--font-body);color:#755100;overflow-wrap:anywhere}
+.review-required{font:400 15px var(--font-mono);color:#a83732;white-space:nowrap;margin-left:8px}
+.review-question-help{margin:0 0 14px!important;color:#5e5a53}
+.review-question input[type=text],.review-question textarea,.review-question select{width:100%;padding:12px 14px;border:2px solid #956c1c;border-radius:10px;background:white;color:#333;font:400 21px/1.4 var(--font-body);box-sizing:border-box}
+.review-question textarea{resize:vertical;min-height:120px}
+.review-options{display:grid;gap:10px}.review-options label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:1px solid #ddc298;border-radius:10px;background:white;font:400 21px/1.4 var(--font-body);overflow-wrap:anywhere}
+.review-question input[type=radio],.review-question input[type=checkbox]{width:19px;height:19px;flex:0 0 auto;accent-color:#659b4d;margin:4px 2px 0}
+.review-scale-options{display:flex;gap:10px;flex-wrap:wrap}.review-scale-options label{display:flex;gap:9px;align-items:center;justify-content:center;min-width:46px;padding:10px;border:1px solid #ddc298;border-radius:10px;background:white;font:700 20px var(--font-mono)}
+.review-scale-labels{display:flex;justify-content:space-between;gap:15px;margin-top:12px;font:400 18px var(--font-body)}
+.review-field-error{color:#b12530;margin-top:10px!important}.review-question.has-error{border-color:#d83a43}
+.review-notice{padding:16px 18px;margin:16px 0!important;background:#fff4dc;border:1px solid #b87712;border-radius:12px}
+.review-notice label{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font:400 20px/1.4 var(--font-body)}
+.review-notice ul{padding-left:22px;font:400 20px/1.5 var(--font-body)}
+.feedback-card button{padding:11px 20px;border:2px solid #806018;border-radius:12px;background:#efad00;color:#fff;font:700 18px/1.25 var(--font-mono)}
+.feedback-card button:disabled{opacity:.55}.review-actions{display:flex;justify-content:space-between;gap:15px;margin-top:20px}.review-actions button:first-child{background:white;color:#755100}.review-actions .review-submit{background:#639e50}
+.feedback-card .review-privacy{margin-top:22px;font-size:17px;color:#666057}.review-section-heading{padding:16px 0}.review-success{border:1px solid #659b4d;background:#f3f9ed;border-radius:14px;padding:22px}.review-success button{margin-top:18px;margin-right:14px}
+/* Keep the sidebar's established scale while giving the questionnaire native,
+   readable dimensions instead of shrinking its fields on smaller screens. */
+.feedback-layout .dashboard-stage{width:100%;height:100%;transform:none}
+.feedback-layout .dashboard-header{left:calc(66px * var(--stage-scale))}
+.feedback-layout .dashboard-sidebar{height:var(--stage-height);bottom:auto;transform:scale(var(--stage-scale));transform-origin:top left}
+.feedback-layout .skills-menu{left:calc(66px * var(--stage-scale));top:calc(93px * var(--stage-scale));transform:scale(var(--stage-scale));transform-origin:top left}
+@media(max-width:1200px){.feedback-layout .dashboard-header>p{display:none}}
+@media(max-width:950px){.feedback-layout .hello-logo{width:180px;top:16px}.feedback-layout .dunia-logo{width:171px;left:217px;top:20px}.feedback-layout .logout-button{right:18px;width:120px;font-size:20px}.feedback-content{left:calc(84px * var(--stage-scale));right:16px}.feedback-card{padding:24px}}
+@media(max-width:620px){
+ .feedback-layout .dashboard-header{left:52px;height:80px}.feedback-layout .hello-logo{left:12px;width:106px;top:13px}.feedback-layout .dunia-logo{left:126px;top:16px;width:106px}.feedback-layout .logout-button{right:12px;top:48px;width:84px;height:28px;font-size:15px;border-width:2px}
+ .feedback-layout .dashboard-sidebar{width:52px;height:100%;transform:none}.feedback-layout .sidebar-bot{left:4px;transform:scale(.85);transform-origin:top left}.feedback-layout .dashboard-sidebar nav{left:3px}.feedback-layout .dashboard-sidebar nav>button{width:46px;height:54px}.feedback-layout .sidebar-profile{left:5px;width:42px;height:42px}.feedback-layout .sidebar-initials{transform:scale(.7);transform-origin:bottom left;left:0}
+ .feedback-layout .skills-menu{left:52px;top:80px;bottom:0;width:calc(100vw - 52px);height:auto;transform:none;overflow-y:auto;overflow-x:hidden}
+ .feedback-content{top:92px;left:62px;right:10px;bottom:12px;padding:0 0 12px}.feedback-card{padding:18px 14px;border-radius:16px}.feedback-header h1{font-size:27px}.feedback-card h2{font-size:22px}.feedback-card p{font-size:18px}.review-question{padding:14px 10px}.review-question legend{font-size:20px}.review-question input[type=text],.review-question textarea,.review-question select,.review-options label{font-size:18px}.review-options label{padding:10px}.review-progress{font-size:13px;gap:10px}.feedback-card button{font-size:13px;padding:10px 12px}.review-required{font-size:12px}.review-scale-options{gap:7px}.review-scale-options label{min-width:34px;padding:8px}.review-scale-labels{font-size:16px}
+}

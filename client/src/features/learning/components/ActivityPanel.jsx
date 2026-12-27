@@ -10,7 +10,7 @@ import { useDuniaAssist } from '../../assist/useDuniaAssist.js'
 import { normalizeContent } from '../contentBlocks.js'
 import { lessonSteps, lessonText } from '../../../worlds/world-1/level-1/phase-1/phase1Logic.js'
 
-export default function ActivityPanel({ level, activity, completed = false, completedSteps=[], objectives=[], evidence=[], execution=null, userId }) {
+export default function ActivityPanel({ level, activity, completed = false, completedSteps=[], objectives=[], evidence=[], execution=null, userId, extended = false, onToggleExtended }) {
   const variables = level.levelId === 'L2'
   const traffic = activity.activityId === 'L6P1' && !activity.taskStepsJson && !activity.taskDescJson
   const trafficParagraphs = traffic ? lessonText(activity.taskDesc).split(/\n\s*\n/) : []
@@ -42,7 +42,8 @@ export default function ActivityPanel({ level, activity, completed = false, comp
     setTab(tabs[next][0])
     document.getElementById(`lesson-tab-${tabs[next][0]}`).focus()
   }
-  return <section className={`activity-panel activity-panel-${tab} ${completed ? 'activity-task-completed' : ''}`} aria-label="Lesson information">
+  return <section className={`activity-panel activity-panel-${tab} ${completed ? 'activity-task-completed' : ''} ${onToggleExtended ? 'activity-panel-extendable' : ''} ${extended ? 'activity-panel-extended' : ''}`} aria-label="Lesson information">
+    {onToggleExtended && <button type="button" className="panel-extend" aria-expanded={extended} aria-controls="lesson-panel" title={extended ? 'Show the canvas again' : 'Make this tab taller for easier reading'} onClick={onToggleExtended}>{extended ? 'RESET TAB' : 'EXPAND TAB'}</button>}
     <div className="activity-tabs" role="tablist" aria-label="Lesson tabs">
       {tabs.map(([value, label], index) => <button key={value} role="tab" id={`lesson-tab-${value}`} aria-selected={tab === value} aria-controls="lesson-panel" tabIndex={tab === value ? 0 : -1} onKeyDown={event => switchWithKeys(event, index)} onClick={() => setTab(value)}>{label}</button>)}
     </div>

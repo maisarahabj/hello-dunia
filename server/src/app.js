@@ -1,3 +1,4 @@
+import { createReviewService } from './review/reviewService.js'
 import { requireAdmin } from './middleware/requireAdmin.js'
 import { createAdminAnalytics } from './analytics/adminAnalytics.js'
 import { adminFilters, ADMIN_EXPORTS } from './analytics/adminReports.js'
@@ -47,6 +48,7 @@ export function createApp(config, dependencies = {}) {
   const analytics = dependencies.analytics || createLearningAnalytics(config)
   const adminAnalytics = dependencies.adminAnalytics || createAdminAnalytics(config)
   const checkAdmin = dependencies.requireAdmin || requireAdmin
+  const review = dependencies.review || createReviewService(config)
   const server = createServer(async (req, res) => {
     const send = (status, data) => {
       if (res.destroyed) return
@@ -73,6 +75,24 @@ export function createApp(config, dependencies = {}) {
       return res.end()
     }
     if (req.url === '/health' && req.method === 'GET') return send(200, { app: 'hello-dunia-server', status: 'ok', javaExecution: 'available', provider: config.provider, configured: Boolean(config.apiKey) || config.provider === 'judge0' })
+    if (['/api/review/status', '/api/review/form', '/api/review/submit'].includes(req.url)) {
+      try {
+        if (req.headers.origin && !config.origins.includes(req.headers.origin)) throw new ExecutionError('origin-not-allowed', 403)
+        const userId = await verify(req, config)
+        if (req.url !== '/api/review/submit') {
+          if (req.method !== 'GET') return send(405, { error: 'method-not-allowed' })
+          return send(200, await review[req.url.endsWith('/status') ? 'status' : 'form'](userId, req.headers.authorization))
+        }
+        if (req.method !== 'POST') return send(405, { error: 'method-not-allowed' })
+        if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') throw new ExecutionError('json-required', 415)
+        const chunks = []; let size = 0
+        for await (const chunk of req) { size += chunk.length; if (size > 65536) throw new ExecutionError('request-too-large', 413); chunks.push(chunk) }
+        let body; try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { throw new ExecutionError('invalid-json', 400) }
+        return send(200, await review.submit(userId, req.headers.authorization, body))
+      } catch (error) {
+        return send(error instanceof ExecutionError ? error.httpStatus : 503, { error: error instanceof ExecutionError ? error.code : 'review-unavailable', ...(error.form ? { form: error.form } : {}) })
+      }
+    }
     if (req.url?.split('?')[0].startsWith('/api/admin/')) {
       try {
         const userId = await verify(req, config)

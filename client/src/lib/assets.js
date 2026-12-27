@@ -90,6 +90,8 @@ export const ASSETS = {
         home: asset('shared/icons/navigation/home.svg'),
         achievements: asset('shared/icons/navigation/achievement.svg'),
         settings: asset('shared/icons/navigation/settings.svg'),
+        feedback: asset('shared/icons/navigation/feedback.png'),
+        feedbackPointer: asset('shared/icons/misc/arrow_pointer.png'),
         skills: asset('shared/icons/navigation/skills.svg'),
         assistant: asset('shared/icons/navigation/bot_black.svg'),
         arrowSideLight: asset('shared/icons/navigation/arrow_side_light.svg'),

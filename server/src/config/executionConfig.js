@@ -1,3 +1,4 @@
+import { reviewConfig } from '../review/config.js'
 import { assistConfig } from '../assist/assistConfig.js'
 import { readEnvironmentFile } from './environment.js'
 
@@ -20,6 +21,7 @@ export function executionConfig(env = process.env) {
   const clientPublic = readEnvironmentFile(new URL('../../../client/.env.local', import.meta.url))
   return {
     assist: assistConfig(env),
+    review: reviewConfig(env),
     // Population reads are available only after a fresh profiles.role admin check.
     supabaseAdminKey: env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '',
     adminAnalytics: {

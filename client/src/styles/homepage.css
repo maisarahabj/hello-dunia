@@ -105,6 +105,7 @@ progress::-moz-progress-bar{background:#7e5800;border-radius:20px}
 .skill-world{display:grid;grid-template-rows:50px repeat(4,minmax(0,1fr));min-height:0;border-bottom:1px solid #e4dece;padding:0 14px 12px}
 .skill-world:last-child{border-bottom:0}
 .skill-world h3{display:flex;gap:13px;align-items:center;padding:0 8px;min-width:0;font:700 28px/normal var(--font-heading);color:#c78b00}
+.skill-world-badge{flex-shrink:0;margin-left:auto;width:110px;height:22px;display:grid;place-items:center;border:1px solid #333;border-radius:8px;background:#555;color:#fff;font:700 13px/normal var(--font-mono)}
 .skill-row{display:grid;grid-template-columns:32px minmax(0,1fr) 22px;gap:17px;align-items:center;min-height:0;min-width:0;padding:0 8px;border:0;border-radius:8px;background:transparent;text-align:left;color:#434343;font:400 20px/1.2 var(--font-mono)}
 .skill-row>span:not(.art){min-width:0;overflow-wrap:anywhere}
 .skill-row:hover:not(:disabled){background:#fff7ec}

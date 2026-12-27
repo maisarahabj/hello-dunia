@@ -1,3 +1,4 @@
+import FeedbackPage from '../pages/FeedbackPage.jsx'
 import AdminAnalyticsPage from '../pages/AdminAnalyticsPage.jsx'
 import { useApplicationRole } from '../features/auth/useApplicationRole.js'
 import { signOut } from '../features/auth/authService.js'
@@ -19,6 +20,7 @@ import BooleanWorkspace from '../features/learning/components/BooleanWorkspace.j
 import OperatorsPage from '../pages/OperatorsPage.jsx'
 import WorldLevelsPage from '../pages/WorldLevelsPage.jsx'
 import Phase2PreviewPage from '../pages/Phase2PreviewPage.jsx'
+import ComingSoonPage from '../pages/ComingSoonPage.jsx'
 
 const routes = {
   '/worlds': WorldsPage,
@@ -52,6 +54,7 @@ export default function App() {
   }
   if (pathname === '/my-progress') return <MyProgressPage key={user?.id ?? 'guest'} user={user} />
   if (!user) return <Redirect to="/login" />
+  if (pathname === '/feedback') return administrator ? <Redirect to="/admin" /> : <FeedbackPage key={user.id} user={user} />
   if (/^\/activities\/L4P10[123]$/.test(pathname)) return <OperatorsPage key={pathname} user={user} activityId={pathname.split('/').at(-1)} />
   if (pathname === '/activities/L5P1') return <OperatorsPage key={`${user.id}:L5P1`} user={user} activityId="L5P1" levelId="L5" Workspace={BooleanWorkspace} />
   if (/^\/activities\/L6P10[12]$/.test(pathname)) return <OperatorsPage key={`${user.id}:${pathname}`} user={user} activityId={pathname.split('/').at(-1)} levelId="L6" Workspace={ConditionalsWorkspace} />
@@ -65,6 +68,7 @@ export default function App() {
   if (pathname === '/activities/L3P1') return <ActivityPage key={`${user.id}:L3P1`} user={user} activityId="L3P1" levelId="L3" />
   if (pathname === '/activities/L3P2') return <Phase2PreviewPage key={`${user.id}:L3P2`} user={user} activityId="L3P2" levelId="L3" />
   if (pathname === '/activities/L8P2') return <Phase2PreviewPage key={`${user.id}:L8P2`} user={user} activityId="L8P2" levelId="L8" />
+  if (pathname === '/activities/L9P1') return <ComingSoonPage key={`${user.id}:L9P1`} user={user} />
   if (pathname === '/activities/L7P2') return <Phase2PreviewPage key={`${user.id}:L7P2`} user={user} activityId="L7P2" levelId="L7" />
   if (pathname === '/activities/L6P202') return <Phase2PreviewPage key={`${user.id}:L6P202`} user={user} activityId="L6P202" levelId="L6" />
   if (pathname === '/activities/L6P2') return <Phase2PreviewPage key={`${user.id}:L6P2`} user={user} activityId="L6P2" levelId="L6" />

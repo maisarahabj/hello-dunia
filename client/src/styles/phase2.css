@@ -96,3 +96,12 @@ button.problem-heading:not(:disabled):hover{text-decoration:underline}
   height:auto;flex:none;aspect-ratio:688/376;
 }
 .platformer-phase2-layout .variables-game-preview canvas{object-fit:contain}
+
+/* EXPAND TAB grows the lesson panel over the canvas, stopping above its ground and control bar. */
+.phase2-layout .variables-game-preview{isolation:isolate}
+.phase2-layout .activity-panel-extendable .activity-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-right:148px}
+.phase2-layout .activity-panel-extendable .activity-tabs button{white-space:nowrap}
+.panel-extend{position:absolute;top:7px;right:0;width:140px;height:26px;border:1px solid #745100;border-radius:8px;background:#eca602;color:#fff;font:700 18px/1 var(--font-mono);white-space:nowrap}
+.phase2-layout .activity-panel-extended{z-index:4;height:calc(var(--stage-height) - 206px);max-height:none}
+.platformer-phase2-layout .activity-panel-extended{height:calc(var(--phase2-side-width)*376/688 + 396px)}
+.phase2-layout .activity-panel-extended .activity-panel-body{flex:1;height:auto;max-height:none}

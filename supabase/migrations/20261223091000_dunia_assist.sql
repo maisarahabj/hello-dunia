@@ -52,7 +52,7 @@ alter table public.assistevents enable row level security;
 revoke all on public.assistmessages, public.assistevents from public, anon, authenticated;
 grant select on public.assistmessages to authenticated;
 -- Evaluation-only columns (tokens, latency, rejections...) stay private.
-grant select (event_no,user_id,activity_id,kind,request_category,assistance_level,problem_key,attempt_id,hint_id,fallback,model,created_at) on public.assistevents to authenticated;
+grant select (event_no,user_id,activity_id,kind,request_category,assistance_level,problem_key,attempt_id,hint_id,fallback,model,validation_outcome,created_at) on public.assistevents to authenticated;
 create policy "Learner read own assist messages" on public.assistmessages for select to authenticated using ((select auth.uid()) = user_id);
 create policy "Learner read own assist events" on public.assistevents for select to authenticated using ((select auth.uid()) = user_id);
 
