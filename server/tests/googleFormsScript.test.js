@@ -58,3 +58,11 @@ test('closed, edited and invalid questionnaires cannot submit, and an uncertain 
   state.submitFailure=true; assert.equal(call('submit',payload).ok,false); assert.equal(state.submitted,1)
   assert.equal(call('submit',payload).error,'submission-pending'); assert.equal(state.submitted,1)
 })
+
+test('a failing retired sign-in check never hides the questions, while a real restriction is still reported', () => {
+  const check = requiresLogin => vm.runInNewContext(`${source}\n;requiresGoogleLogin(form)`, { form: { requiresLogin } })
+  assert.equal(check(() => { throw new Error('Failed to edit the form.') }), false)
+  assert.equal(check(undefined), false)
+  assert.equal(check(() => false), false)
+  assert.equal(check(() => true), true)
+})

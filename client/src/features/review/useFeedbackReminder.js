@@ -20,7 +20,7 @@ export function useFeedbackReminder(userId, enabled) {
       controller?.abort(); controller = new AbortController()
       try {
         const result = await getReviewStatus(controller.signal)
-        if (alive) { eligible = true; pending = result.feedbackSubmitted === false; tick() }
+        if (alive) { eligible = true; pending = result.feedbackSubmitted === false && result.available === true; tick() }
       } catch { if (alive) { eligible = false; pending = false; tick() } }
     }
     const completed = () => { pending = false; tick() }

@@ -1,3 +1,4 @@
+import { useCopyProtection } from './copyProtection.js'
 import FeedbackPage from '../pages/FeedbackPage.jsx'
 import AdminAnalyticsPage from '../pages/AdminAnalyticsPage.jsx'
 import { useApplicationRole } from '../features/auth/useApplicationRole.js'
@@ -36,6 +37,7 @@ export default function App() {
   const pathname = usePathname()
   const { user, loading, error } = useAuthSession()
   const application = useApplicationRole(user?.id)
+  useCopyProtection(application.profile?.role !== 'admin')
   if (loading || application.loading) return <p className="app-loading" role="status">Loading Hello Dunia…</p>
   if (user && application.error) return <main className="role-access-state"><h1>Unable to verify your account</h1><p role="alert">{application.error}</p><button onClick={application.refresh}>TRY AGAIN</button><button onClick={() => signOut()}>SIGN OUT</button></main>
   const administrator = application.profile?.role === 'admin'

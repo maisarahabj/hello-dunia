@@ -24,9 +24,11 @@ function authenticateRequest(message, properties) {
   if (cache.get(message.nonce)) reviewFailure('unauthorised');
   cache.put(message.nonce, 'used', 600);
 }
+// requiresLogin is deprecated and throws for some forms. That failure must not hide the questions.
+function requiresGoogleLogin(form) { try { return form.requiresLogin() === true; } catch (error) { return false; } }
 function readSchema(form, properties) {
   var schema = { formId: form.getId(), title: form.getTitle(), description: form.getDescription() || '', acceptsResponses: form.isAcceptingResponses(), issues: [], sections: [{ id: 'intro', title: '', description: '', items: [] }] };
-  if (form.collectsEmail() || form.hasLimitOneResponsePerUser() || form.isQuiz() || (typeof form.requiresLogin === 'function' && form.requiresLogin())) schema.issues.push('Email collection, Google sign-in restrictions, one-response-per-Google-account settings and quizzes are not supported by the anonymous questionnaire.');
+  if (form.collectsEmail() || form.hasLimitOneResponsePerUser() || form.isQuiz() || requiresGoogleLogin(form)) schema.issues.push('Email collection, Google sign-in restrictions, one-response-per-Google-account settings and quizzes are not supported by the anonymous questionnaire.');
   if (properties.getProperty('VALIDATION_AUDIT_CONFIRMED') !== 'true') schema.issues.push('The form owner must confirm that custom response validation is disabled and the form settings have been reviewed.');
   form.getItems().forEach(function (item) {
     var sourceType = String(item.getType()), question = { id: String(item.getId()), title: item.getTitle() || '', description: item.getHelpText() || '', required: false, type: 'unsupported' }, typed;

@@ -40,7 +40,8 @@ export function createReviewService(config, { fetchImpl = fetch, profileDb, save
     if (typeof rows[0].feedback_submitted !== 'boolean') fail('review-profile-not-configured')
     return rows[0]
   }
-  function ready() { if (!settings.scriptUrl || !settings.formId || typeof settings.secret !== 'string' || settings.secret.length < 32) fail('review-not-configured') }
+  function configured() { return Boolean(settings.scriptUrl && settings.formId && typeof settings.secret === 'string' && settings.secret.length >= 32) }
+  function ready() { if (!configured()) fail('review-not-configured') }
   function receiptId(userId) { return createHmac('sha256', settings.secret).update(`review:${settings.formId}:${userId}`).digest('hex') }
   async function script(action, payload) {
     ready()
@@ -98,8 +99,8 @@ export function createReviewService(config, { fetchImpl = fetch, profileDb, save
     return { feedbackSubmitted: false, form: assertReviewSchema(data.form, settings.formId) }
   }
   return {
-    // Without a connected form this fails, so learners are not reminded about a page that cannot load.
-    async status(userId, authorization) { const own = await profile(userId, authorization, 'status'); if (!own.feedback_submitted) ready(); return { feedbackSubmitted: own.feedback_submitted } },
+    // `available` is false until the form is connected, so learners are not reminded about a page that cannot load.
+    async status(userId, authorization) { const own = await profile(userId, authorization, 'status'); return { feedbackSubmitted: own.feedback_submitted, available: configured() } },
     form,
     async submit(userId, authorization, body) {
       const own = await profile(userId, authorization, 'submit')

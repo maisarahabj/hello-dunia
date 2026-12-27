@@ -30,6 +30,7 @@ export default function JavaEditor({ initialCode, editorRef, readOnly, onChange,
       minimap: { enabled: false }, scrollBeyondLastLine: false, padding: { top: 22, bottom: 16 },
       glyphMargin: true, lineNumbersMinChars: 3, lineDecorationsWidth: 18, folding: false, renderLineHighlight: 'none',
       tabSize: 4, insertSpaces: true, ariaLabel: 'Java code editor',
+      contextmenu: false, dragAndDrop: false, dropIntoEditor: { enabled: false },
     })
     instance.current = editor
     glyphs.current = editor.createDecorationsCollection()

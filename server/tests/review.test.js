@@ -26,7 +26,7 @@ function fixture(options = {}) {
 }
 test('profile completion is server-owned, learner-only and independent of Google availability', async () => {
   const { service, state } = fixture({ offline: true })
-  assert.deepEqual(await service.status(user, 'Bearer token'), { feedbackSubmitted: false })
+  assert.deepEqual(await service.status(user, 'Bearer token'), { feedbackSubmitted: false, available: true })
   state.role = 'admin'
   await assert.rejects(service.form(user, 'Bearer token'), { code: 'review-learner-required' })
   assert.equal(state.calls.length, 0)
@@ -91,4 +91,11 @@ test('review routes require authentication, enforce CORS and reject non-JSON sub
   assert.equal((await fetch(`${base}/api/review/status`, { headers: { authorization: 'Bearer test' } })).status, 200)
   assert.equal((await fetch(`${base}/api/review/submit`, { method: 'POST', headers: { authorization: 'Bearer test', 'Content-Type': 'text/plain' }, body: '{}' })).status, 415)
   assert.equal((await fetch(`${base}/api/review/status`, { headers: { authorization: 'Bearer test', origin: 'https://evil.example' } })).status, 403)
+})
+
+test('status still identifies a learner before the form is connected, without offering a reminder', async () => {
+  const id = '11111111-1111-4111-8111-111111111111'
+  const service = createReviewService({ review: {} }, { profileDb: async () => [{ user_id: id, role: 'learner', feedback_submitted: false }] })
+  assert.deepEqual(await service.status(id, 'Bearer token'), { feedbackSubmitted: false, available: false })
+  await assert.rejects(service.form(id, 'Bearer token'), { code: 'review-not-configured' })
 })
