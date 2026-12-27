@@ -20,6 +20,15 @@ export function executionConfig(env = process.env) {
   const clientPublic = readEnvironmentFile(new URL('../../../client/.env.local', import.meta.url))
   return {
     assist: assistConfig(env),
+    // Population reads are available only after a fresh profiles.role admin check.
+    supabaseAdminKey: env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '',
+    adminAnalytics: {
+      excludedUserIds: (env.ADMIN_ANALYTICS_EXCLUDED_USER_IDS || '').split(',').map(value => value.trim()).filter(Boolean),
+      inactiveDays: integer('ADMIN_ANALYTICS_INACTIVE_DAYS', 7, 1, 365),
+      compilationStreak: integer('ADMIN_ANALYTICS_COMPILATION_STREAK', 3, 2, 100),
+      runtimeStreak: integer('ADMIN_ANALYTICS_RUNTIME_STREAK', 3, 2, 100),
+      unvalidatedStreak: integer('ADMIN_ANALYTICS_UNVALIDATED_STREAK', 5, 2, 100),
+    },
     progressSecret: env.PROGRESS_PROOF_SECRET || '',
     provider, baseUrl: base.replace(/\/+$/, ''), apiKey: env.JUDGE0_API_KEY || '', authHeader,
     languageId: integer('JUDGE0_JAVA_LANGUAGE_ID', 91, 1, 10000),

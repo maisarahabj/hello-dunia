@@ -61,7 +61,7 @@ export default function OperatorsPage({ user, activityId, levelId = 'L4', Worksp
       })}</nav>}
       {activityId === 'L6P102' && <button className="conditional-back" disabled={saving > 0 || failedCount > 0} onClick={() => navigate('/activities/L6P101')} aria-label="Back to If Else"><span aria-hidden="true">‹</span><strong>IF ELSE</strong></button>}
       <Workspace activity={lesson.activity} initialEvidence={session.evidence} objectives={session.objectives} completed={session.completed} onEvidence={save} />
-      <ActivityPanel objectives={session.objectives} evidence={session.evidence} key={activityId} activity={lesson.activity} level={level} completed={session.completed} />
+      <ActivityPanel userId={user.id} objectives={session.objectives} evidence={session.evidence} key={activityId} activity={lesson.activity} level={level} completed={session.completed} />
       <WorldTray compact data={data} expanded={false} onToggle={() => navigate(`/worlds/${level?.worldId ?? 'W1'}`)} onWorldSelect={world => navigate(`/worlds/${world.worldId}`)} />
       <div className="activity-footer"><button className="hint-button" ref={hintButton} disabled={!lesson.hints.length} aria-expanded={hintOpen} aria-controls="lesson-hint" onClick={() => setHint(hintOpen ? null : 0)}>NEED HINT?</button><button className="phase-next" disabled={!session.completed || saving > 0 || failedCount > 0 || !next} title={!next ? 'The next activity is not available yet.' : undefined} onClick={() => navigate(`/activities/${next}`)}>{activityId === 'L6P101' ? 'SWITCH' : 'NEXT'}</button></div>
       {hintOpen && <section className="hint-popover" id="lesson-hint" ref={hintPopover} tabIndex={-1} aria-label="Lesson hints" onKeyDown={event => { if (event.key === 'Escape') closeHints() }}>

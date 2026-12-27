@@ -17,7 +17,7 @@ export default function WorldLevelsPage({ user, worldId }) {
   const world = data?.worlds.find(item => item.worldId === worldId)
   const summary = data && world ? worldProgress(worldId, data.levels, data.activities, data.progress) : null
   const appearance = WORLD_PRESENTATION[worldId]
-  return <LearnerLayout user={user} data={data} className="world-levels-layout" showBack>
+  return <LearnerLayout user={user} data={data} className="world-levels-layout">
     {world && summary && <section className="world-levels-panel" aria-labelledby="world-levels-title">
       <header>
         <h1 className="type-heading-1" id="world-levels-title">{appearance && <Art src={ASSETS.shared.icons.worlds[appearance.icon]} width={appearance.width} height={appearance.height} naturalWidth={appearance.naturalWidth} />}<span>{appearance?.title ?? world.title}</span></h1>

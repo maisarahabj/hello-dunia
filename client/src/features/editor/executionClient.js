@@ -1,3 +1,5 @@
+import { apiUrl } from '../../lib/apiUrl.js'
+import { notifyLearningChange } from '../analytics/analyticsEvents.js'
 import { locateMainBody } from '../../../../shared/variablesContract.mjs'
 
 // Problems a learner can act on. Anything else is shown as a service failure.
@@ -45,7 +47,7 @@ export async function requestJavaExecution(sourceCode, accessToken, { signal, fe
   const body = controlled || activityId === 'L7P2' ? { mainBody: location?.body ?? sourceCode } : { sourceCode }
   let response
   try {
-    response = await fetchImpl(controlled || ['L1P1', 'L1P2', 'L7P2'].includes(activityId) ? `/api/activities/${activityId}/executions` : '/api/executions', {
+    response = await fetchImpl(apiUrl(controlled || ['L1P1', 'L1P2', 'L7P2'].includes(activityId) ? `/api/activities/${activityId}/executions` : '/api/executions'), {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
       body: JSON.stringify(body), signal,
     })
@@ -64,5 +66,6 @@ export async function requestJavaExecution(sourceCode, accessToken, { signal, fe
     throw error
   }
   if (!result.status || (!Number.isInteger(result.status.id) && !(controlled && result.sourceDiagnostic?.message))) throw new Error('The Java runner returned an incomplete result. Please try again.')
+  notifyLearningChange()
   return location ? toEditorLocations(result, location) : result
 }

@@ -1,3 +1,7 @@
+import { requireAdmin } from './middleware/requireAdmin.js'
+import { createAdminAnalytics } from './analytics/adminAnalytics.js'
+import { adminFilters, ADMIN_EXPORTS } from './analytics/adminReports.js'
+import { createLearningAnalytics, analyticsFilters } from './analytics/learningAnalytics.js'
 import { executeItemArray } from './activities/itemArrayExecution.js'
 import{executeAmmo}from'./activities/ammoExecution.js'
 import {executeSwitchMovement} from './activities/switchMovementExecution.js'
@@ -40,13 +44,65 @@ export function createApp(config, dependencies = {}) {
   const getProgress = dependencies.getLearningProgress || getLearningProgress
   const recordProgress = dependencies.recordVisualInteraction || recordVisualInteraction
   const assist = dependencies.assist || createAssistService(config)
+  const analytics = dependencies.analytics || createLearningAnalytics(config)
+  const adminAnalytics = dependencies.adminAnalytics || createAdminAnalytics(config)
+  const checkAdmin = dependencies.requireAdmin || requireAdmin
   const server = createServer(async (req, res) => {
     const send = (status, data) => {
       if (res.destroyed) return
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...(status === 429 ? { 'Retry-After': '60' } : {}) })
       res.end(JSON.stringify(data))
     }
+    // Token-based cross-origin API access; origins are exact deployment URLs.
+    const origin = req.headers.origin
+    if (origin && config.origins.includes(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin)
+      res.setHeader('Vary', 'Origin')
+      res.setHeader('Access-Control-Expose-Headers', 'Retry-After')
+    }
+    if (req.method === 'OPTIONS' && req.url?.startsWith('/api/')) {
+      if (!origin || !config.origins.includes(origin)) return send(403, { error: 'origin-not-allowed' })
+      const method = req.headers['access-control-request-method']
+      const headers = (req.headers['access-control-request-headers'] || '').toLowerCase().split(',').map(value => value.trim()).filter(Boolean)
+      if (!['GET', 'POST'].includes(method) || headers.some(value => !['authorization', 'content-type'].includes(value))) return send(403, { error: 'cors-request-not-allowed' })
+      res.writeHead(204, {
+        'Access-Control-Allow-Methods': 'GET, POST',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+        'Access-Control-Max-Age': '600',
+      })
+      return res.end()
+    }
     if (req.url === '/health' && req.method === 'GET') return send(200, { app: 'hello-dunia-server', status: 'ok', javaExecution: 'available', provider: config.provider, configured: Boolean(config.apiKey) || config.provider === 'judge0' })
+    if (req.url?.split('?')[0].startsWith('/api/admin/')) {
+      try {
+        const userId = await verify(req, config)
+        await checkAdmin(userId, req.headers.authorization, config)
+        if (req.method !== 'GET') return send(405, { error: 'method-not-allowed' })
+        if (req.headers.origin && !config.origins.includes(req.headers.origin)) throw new ExecutionError('origin-not-allowed', 403)
+        const path = req.url.split('?')[0], filters = adminFilters(req.url)
+        const individual = path.match(/^\/api\/admin\/learners\/([0-9a-f-]{36})\/analytics$/i)
+        const exportMatch = path.match(/^\/api\/admin\/exports\/([a-z_]+)\.csv$/)
+        const kinds = { '/api/admin/learning-analytics': 'overview', '/api/admin/learners': 'learners', '/api/admin/activities/analytics': 'activities', '/api/admin/errors/analytics': 'errors' }
+        if (exportMatch) {
+          if (!ADMIN_EXPORTS.includes(exportMatch[1])) throw new ExecutionError('admin-report-not-found', 404)
+          const csv = await adminAnalytics.read('export', { ...filters, report: exportMatch[1] })
+          res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="${exportMatch[1]}.csv"`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
+          return res.end(csv)
+        }
+        const kind = individual ? 'individual' : kinds[path]
+        if (!kind) throw new ExecutionError('admin-report-not-found', 404)
+        return send(200, await adminAnalytics.read(kind, filters, individual?.[1]))
+      } catch (error) { return send(error instanceof ExecutionError ? error.httpStatus : 500, { error: error instanceof ExecutionError ? error.code : 'admin-reports-unavailable' }) }
+    }
+    if (req.url?.split('?')[0] === '/api/learning-analytics') {
+      try {
+        if (req.method !== 'GET') return send(405, { error: 'method-not-allowed' })
+        if (req.headers.origin && !config.origins.includes(req.headers.origin)) throw new ExecutionError('origin-not-allowed', 403)
+        const userId = await verify(req, config)
+        const filters = analyticsFilters(req.url)
+        return send(200, await analytics.get(userId, req.headers.authorization, filters))
+      } catch (error) { return send(error instanceof ExecutionError ? error.httpStatus : 500, { error: error instanceof ExecutionError ? error.code : 'analytics-unavailable' }) }
+    }
     const operatorProgress = req.url?.match(/^\/api\/activities\/(L4P10[123]|L1P1|L[23]P[12]|L4P2|L5P[12]|L6P10[12]|L6P2|L6P202|L7P[12]|L8P[12])\/progress$/)
     if (operatorProgress) {
       try {
@@ -57,7 +113,9 @@ export function createApp(config, dependencies = {}) {
         let body = ''; for await (const chunk of req) { body += chunk; if (Buffer.byteLength(body)>8192) throw new ExecutionError('request-too-large',413) }
         let parsed; try { parsed=JSON.parse(body) } catch { throw new ExecutionError('invalid-json',400) }
         if (!parsed || typeof parsed !== 'object' || Object.keys(parsed).some(key => key !== 'event')) throw new ExecutionError('invalid-interaction',400)
-        return send(200,await (operatorProgress[1]==='L7P2'?recordAmmo:['L6P2','L6P202'].includes(operatorProgress[1]) ? recordMovement : recordProgress)(operatorProgress[1],parsed.event,userId,req.headers.authorization,config))
+        const updated = await (operatorProgress[1]==='L7P2'?recordAmmo:['L6P2','L6P202'].includes(operatorProgress[1]) ? recordMovement : recordProgress)(operatorProgress[1],parsed.event,userId,req.headers.authorization,config)
+        analytics.invalidate(userId); adminAnalytics.invalidate()
+        return send(200, updated)
       } catch (error) { return send(error instanceof ExecutionError ? error.httpStatus : 500,{error:error instanceof ExecutionError ? error.code : 'internal-server-error'}) }
     }
     const assistRequest = req.url?.match(/^\/api\/assist(\/hints)?(?:\?activityId=(L\d{1,2}P\d{1,3}))?$/)
@@ -142,6 +200,7 @@ export function createApp(config, dependencies = {}) {
           remember(null)
         }
       }
+      analytics.invalidate(userId); adminAnalytics.invalidate()
       send(200, response)
     } catch (error) {
       // Never log or forward arbitrary fetch errors, credentials or source code.

@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.local
+.git
+.codex
+.agents
+**/*.log
+client
+coverage
+docs

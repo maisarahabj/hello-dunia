@@ -25,5 +25,3 @@
 .level-coming-soon .level-description{min-height:40px}
 .level-soon-container{display:grid;place-items:center;flex:1;min-height:0;margin:16px 3px 2px;border-radius:33px;background:#353535;color:#fff;text-align:center;font:24px/1.5 'Dunia Level Pixel',var(--font-mono);text-shadow:0 4px 4px #0008}
 .world-levels-layout .dashboard-sidebar nav{top:161px}
-.world-levels-layout .sidebar-back{position:absolute;left:13px;top:92px;width:41px;height:41px;border:0;background:none;padding:0}
-.world-levels-layout .sidebar-back img{width:41px;height:41px;transform:rotate(-90deg)}

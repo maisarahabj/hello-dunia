@@ -1,3 +1,7 @@
+import AdminAnalyticsPage from '../pages/AdminAnalyticsPage.jsx'
+import { useApplicationRole } from '../features/auth/useApplicationRole.js'
+import { signOut } from '../features/auth/authService.js'
+import MyProgressPage from '../pages/MyProgressPage.jsx'
 import { usePathname } from './router.js'
 import SiteLayout from '../components/layout/SiteLayout.jsx'
 import HomePage from '../pages/HomePage.jsx'
@@ -29,12 +33,24 @@ function Redirect({ to }) {
 export default function App() {
   const pathname = usePathname()
   const { user, loading, error } = useAuthSession()
-  if (loading) return <p className="app-loading" role="status">Loading Hello Dunia…</p>
+  const application = useApplicationRole(user?.id)
+  if (loading || application.loading) return <p className="app-loading" role="status">Loading Hello Dunia…</p>
+  if (user && application.error) return <main className="role-access-state"><h1>Unable to verify your account</h1><p role="alert">{application.error}</p><button onClick={application.refresh}>TRY AGAIN</button><button onClick={() => signOut()}>SIGN OUT</button></main>
+  const administrator = application.profile?.role === 'admin'
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    if (!user) return <Redirect to="/login" />
+    if (!administrator) return <main className="role-access-state"><h1>Administrator access required</h1><p>Your learner account can view its own progress in My Coding Journey.</p><button onClick={() => navigate('/my-progress')}>VIEW MY PROGRESS</button><button onClick={() => navigate('/')}>HOME</button></main>
+    const individual = pathname.match(/^\/admin\/learners\/([0-9a-f-]{36})$/i)
+    if (pathname !== '/admin' && !individual) return <Redirect to="/admin" />
+    return <AdminAnalyticsPage key={user.id} user={user} profile={application.profile} learnerId={individual?.[1] ?? null} onForbidden={application.refresh} />
+  }
+  if (administrator && ['/', '/activity/test1', '/login', '/register', '/forgot-password'].includes(pathname)) return <Redirect to="/admin" />
   const homeModes = { '/': 'welcome', '/activity/test1': 'welcome', '/login': 'signin', '/register': 'register', '/forgot-password': 'forgot-password', '/reset-password': 'reset-password' }
   if (Object.hasOwn(homeModes, pathname)) {
     if (user && ['/login', '/register', '/forgot-password'].includes(pathname)) return <Redirect to="/" />
     return <HomePage key={user?.id ?? 'guest'} user={user} connectionError={error} authMode={homeModes[pathname]} />
   }
+  if (pathname === '/my-progress') return <MyProgressPage key={user?.id ?? 'guest'} user={user} />
   if (!user) return <Redirect to="/login" />
   if (/^\/activities\/L4P10[123]$/.test(pathname)) return <OperatorsPage key={pathname} user={user} activityId={pathname.split('/').at(-1)} />
   if (pathname === '/activities/L5P1') return <OperatorsPage key={`${user.id}:L5P1`} user={user} activityId="L5P1" levelId="L5" Workspace={BooleanWorkspace} />

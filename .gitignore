@@ -23,3 +23,8 @@ logs/
 !.vscode/extensions.json
 *.swp
 *.swo
+
+# Local Vercel project linking and environment snapshots
+.vercel/
+.vercel
+.env*

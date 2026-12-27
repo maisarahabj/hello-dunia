@@ -21,7 +21,7 @@ export default function HomePage({ user = null, connectionError = '', authMode =
   const resume = data ? resumeActivity(data) : null
   const showForm = authMode === 'reset-password' || (!user && authMode !== 'welcome')
   const signIn = () => navigate('/login')
-  return <LearnerLayout user={user} data={user ? data : PUBLIC_CURRICULUM} className={`home-preview-layout ${!user ? 'home-guest' : ''}`} onSignIn={signIn} onRegister={() => navigate('/register')} showBack>
+  return <LearnerLayout user={user} data={user ? data : PUBLIC_CURRICULUM} className={`home-preview-layout ${!user ? 'home-guest' : ''}`} onSignIn={signIn} onRegister={() => navigate('/register')}>
     <div className="home-welcome-avatar" aria-label="Dunia welcomes you">
       <img className="home-welcome-tile" src={HOMEPAGE_ASSETS.welcomeTile} alt="" />
       <img className="home-welcome-person" src={HOMEPAGE_ASSETS.welcomeAvatar} alt="Dunia" />

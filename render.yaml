@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: hello-dunia-backend
+    repo: https://github.com/maisarahabj/hello-dunia
+    branch: main
+    runtime: docker
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: EXECUTION_ALLOWED_ORIGINS
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: PROGRESS_PROOF_SECRET
+        sync: false
+      - key: EXECUTION_PROVIDER
+        value: onlinecompiler
+      - key: JUDGE0_API_URL
+        value: https://api.onlinecompiler.io/api/judge0
+      - key: JUDGE0_API_KEY
+        sync: false
+      - key: JUDGE0_AUTH_HEADER
+        value: X-Auth-Token
+      - key: JUDGE0_JAVA_LANGUAGE_ID
+        value: '91'
+      - key: DUNIA_ASSIST_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1

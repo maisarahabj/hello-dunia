@@ -5,8 +5,6 @@
 .home-welcome-tile{position:absolute;left:0;bottom:0;width:156px;height:135px;object-fit:cover}
 .home-welcome-person{position:absolute;left:25px;top:0;width:91px;height:155px;object-fit:cover}
 .home-preview-layout .dashboard-sidebar nav{top:161px}
-.sidebar-back{position:absolute;left:13px;top:92px;width:41px;height:41px;border:0;background:none;padding:0}
-.sidebar-back img{width:41px;height:41px;transform:rotate(-90deg)}
 .guest-auth-actions{position:absolute;right:63px;top:14px;display:flex;gap:12px}
 .guest-auth-actions button{width:145px;height:48px;border:3px solid #745100;border-radius:106px;color:#000;background:#fff;font:700 24px var(--font-mono)}
 .guest-auth-actions .header-signin{background:#eca602;color:#fff}
@@ -76,7 +74,6 @@
  .home-preview-layout .sidebar-bot{left:7px;transform:scale(.8);transform-origin:top left}
  .home-preview-layout .dashboard-sidebar nav{left:2px;top:100px}
  .home-preview-layout .dashboard-sidebar nav>button{width:48px;height:56px}
- .home-preview-layout .sidebar-back{display:none}
  .home-preview-layout .sidebar-profile{left:3px;bottom:75px;width:46px;height:46px}
  .home-preview-layout .sidebar-initials{left:0;transform:scale(.8);transform-origin:bottom left}
  .home-preview-layout .dashboard-header{left:52px;height:76px}

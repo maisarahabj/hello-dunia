@@ -13,17 +13,21 @@ const levelArt = [
   ['encapsulation', 241, 'Encapsulation'], ['inheritance', 218, 'Inheritance'],
 ]
 
-export default function SkillsPanel({ data, onClose, onLevelSelect }) {
-  return <section className="skills-menu" id="skills-menu" aria-labelledby="skills-title">
+export default function SkillsPanel({ data, onClose, onLevelSelect, guest = false }) {
+  return <section className="skills-menu" id="skills-menu" aria-labelledby="skills-title" onKeyDown={event => { if (event.key === 'Escape') onClose() }}>
     <header className="skills-header"><h2 id="skills-title">SKILLS</h2><span aria-hidden="true">›</span><button className="skills-close" aria-label="Close skills menu" onClick={onClose}>×</button></header>
-    {data.worlds.map(world => {
+    {data.worlds.map((world, worldIndex) => {
       const [icon, naturalWidth, title] = worldArt[world.worldId] ?? worldArt.W1
-      const summary = worldProgress(world.worldId, data.levels, data.activities, data.progress)
+      const summary = guest ? { levels: levelArt.slice(worldIndex * 4, worldIndex * 4 + 4).map(([, , title], index) => ({ levelId: `L${worldIndex * 4 + index + 1}`, title })) } : worldProgress(world.worldId, data.levels, data.activities, data.progress)
       const worldUnlocked = world.isActive && summary.levels.some(level => level.available || level.completed)
       return <section className="skill-world" key={world.worldId} aria-label={title}>
         <h3><Art src={icons.worlds[icon]} width={36} height={40} naturalWidth={naturalWidth} /><span>{title}</span></h3>
         {summary.levels.map(level => {
           const [levelIcon, levelNaturalWidth, label] = levelArt[Number(level.levelId.slice(1)) - 1] ?? levelArt[0]
+          if (guest) return <div className="skill-row skill-row-preview" key={level.levelId}>
+            <Art src={icons.skills[levelIcon]} width={32} height={40} naturalWidth={levelNaturalWidth} />
+            <span>{label}</span>
+          </div>
           const status = level.completed ? 'completed' : worldUnlocked ? 'incomplete' : 'locked'
           const statusWidth = status === 'locked' ? 17 : 22
           const statusNaturalWidth = status === 'completed' ? 604 : status === 'incomplete' ? 545 : 17
