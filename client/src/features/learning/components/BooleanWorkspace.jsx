@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useRef, useState } from 'react'
 import '../../../styles/booleans.css'
 
@@ -12,6 +13,7 @@ export default function BooleanWorkspace({ onEvidence }) {
   const [busy, setBusy] = useState(false)
   const [output, setOutput] = useState(null)
   const [position, setPosition] = useState(null)
+  useEffect(() => shareInteraction(() => ({ switchValue: value, signalInMotion: busy, displayedValue: output === null ? null : output ? 1 : 0 })), [value, busy, output])
   const path = useRef(null)
   const animation = useRef(null)
   const locked = useRef(false)

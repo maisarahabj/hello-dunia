@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { createMatchingScene } from '../../../worlds/world-1/level-2/phase-1/Phase1Scene.js'
@@ -11,6 +12,7 @@ export default function MatchingWorkspace({ gameConfig, onStateChange, onEvidenc
   const reported = useRef(new Set())
   const [selected, setSelected] = useState(null)
   const [state, setState] = useState({ placements: {}, complete: false, feedback: '' })
+  useEffect(() => shareInteraction(() => ({ selected, placements: state.placements, completed: state.complete, feedback: state.feedback })), [selected, state])
   const { spec, error } = useMemo(() => {
     try { return { spec: matchingSpec(gameConfig), error: '' } }
     catch (error) { return { spec: null, error: error.message } }

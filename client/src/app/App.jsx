@@ -1,9 +1,7 @@
-import HomePreviewPage from '../pages/HomePreviewPage.jsx'
 import { usePathname } from './router.js'
 import SiteLayout from '../components/layout/SiteLayout.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import WorldsPage from '../pages/WorldsPage.jsx'
-import LoginPage from '../pages/LoginPage.jsx'
 import ScenePreviewPage from '../pages/ScenePreviewPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import { useEffect } from 'react'
@@ -32,12 +30,14 @@ export default function App() {
   const pathname = usePathname()
   const { user, loading, error } = useAuthSession()
   if (loading) return <p className="app-loading" role="status">Loading Hello Dunia…</p>
-  if (!user) return pathname === '/login' ? <LoginPage connectionError={error} /> : <Redirect to="/login" />
+  const homeModes = { '/': 'welcome', '/activity/test1': 'welcome', '/login': 'signin', '/register': 'register', '/forgot-password': 'forgot-password', '/reset-password': 'reset-password' }
+  if (Object.hasOwn(homeModes, pathname)) {
+    if (user && ['/login', '/register', '/forgot-password'].includes(pathname)) return <Redirect to="/" />
+    return <HomePage key={user?.id ?? 'guest'} user={user} connectionError={error} authMode={homeModes[pathname]} />
+  }
+  if (!user) return <Redirect to="/login" />
   if (/^\/activities\/L4P10[123]$/.test(pathname)) return <OperatorsPage key={pathname} user={user} activityId={pathname.split('/').at(-1)} />
   if (pathname === '/activities/L5P1') return <OperatorsPage key={`${user.id}:L5P1`} user={user} activityId="L5P1" levelId="L5" Workspace={BooleanWorkspace} />
-  if (pathname === '/login') return <Redirect to="/" />
-  if (pathname === '/activity/test1') return <HomePreviewPage key={`${user.id}:homepage-preview`} user={user} />
-  if (pathname === '/') return <HomePage key={user.id} user={user} />
   if (/^\/activities\/L6P10[12]$/.test(pathname)) return <OperatorsPage key={`${user.id}:${pathname}`} user={user} activityId={pathname.split('/').at(-1)} levelId="L6" Workspace={ConditionalsWorkspace} />
   if (pathname === '/activities/L7P1') return <OperatorsPage key={`${user.id}:L7P1`} user={user} activityId="L7P1" levelId="L7" Workspace={LoopWorkspace} />
   if (pathname === '/activities/L8P1') return <OperatorsPage key={`${user.id}:L8P1`} user={user} activityId="L8P1" levelId="L8" Workspace={ArrayWorkspace} />

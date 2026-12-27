@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { ExecutionError } from '../services/executionService.js'
 import { ensureActivityOpen, loadLearningContext } from '../services/learningProgress.js'
 import { parseConfiguration } from '../activities/phase1Validation.js'
+import { privateSafeContext, redactAssistText } from './contextPrivacy.js'
 import { answerProfile } from './answerProfile.js'
 import { latestAttempts } from './attemptHistory.js'
 import { gatherState, modelContext, modelMessages } from './context.js'
@@ -32,6 +33,8 @@ export function createAssistService(config, options = {}) {
   const now = options.now ?? Date.now
   const pending = new Set(); const windows = new Map()
   const available = settings.enabled && provider.ready
+  const status = { available, practice: available && provider.name === 'mock' }
+  const credentials = [settings.apiKey, config.apiKey, config.progressSecret, config.supabaseKey]
   const storeFor = authorization => fallback.active ? fallback.store : resilientStore(config, authorization, fallback, options)
 
   function limit(key, max) {
@@ -52,7 +55,7 @@ export function createAssistService(config, options = {}) {
     if (!ACTIVITY.test(activityId ?? '')) throw new ExecutionError('invalid-assist-question', 400)
     await open(activityId, userId, authorization)
     const { messages } = await storeFor(authorization).load(userId, activityId)
-    return { available, practice: provider.name === 'mock', messages: messages.map(({ role, content }) => ({ role, text: content })) }
+    return { ...status, messages: messages.map(({ role, content }) => ({ role, text: content })) }
   }
 
   // Predefined hints join the same history, so AI help and fallbacks build on them.
@@ -66,13 +69,13 @@ export function createAssistService(config, options = {}) {
     return { recorded: true }
   }
 
-  async function generate(request, state, profile, earlierReplies, signal) {
+  async function generate(request, state, profile, earlierReplies, signal, secrets) {
     const usage = { input: 0, output: 0 }; const rejected = []
     for (let draft = 0; draft <= settings.regenerations; draft++) {
       const messages = modelMessages(request.context, request.history, request.message, rejected.length > 0)
       const result = await provider.generate({ messages, request, signal })
       usage.input += result.usage.input ?? 0; usage.output += result.usage.output ?? 0
-      const violation = findViolation(result.reply, profile, { earlierReplies, selfReported: result.reveals_answer })
+      const violation = findViolation(result.reply, profile, { earlierReplies, selfReported: result.reveals_answer, secrets })
       if (!violation) return { reply: clean(result.reply).trim(), type: result.request_type, usage, rejected }
       rejected.push(violation)
     }
@@ -81,6 +84,8 @@ export function createAssistService(config, options = {}) {
 
   async function answer(input, userId, authorization, signal) {
     const { activityId, message } = input
+    const secrets = [...credentials, authorization?.replace(/^Bearer\s+/i, '')]
+    const safeMessage = redactAssistText(message, secrets)
     const started = now(); const language = detectLanguage(message)
     const learning = await open(activityId, userId, authorization)
     const store = storeFor(authorization)
@@ -108,10 +113,10 @@ export function createAssistService(config, options = {}) {
       Object.assign(event, changes, { latency_ms: Math.max(0, Math.round(now() - started)) })
       let saved = true
       try {
-        await store.save(userId, activityId, { requestId: input.requestId, learner: message, assistant: text, event })
+        await store.save(userId, activityId, { requestId: input.requestId, learner: safeMessage, assistant: redactAssistText(text, secrets), event })
         if (hint && !seen.has(hint.hint_id)) await store.save(userId, activityId, { requestId: randomUUID(), event: { kind: 'hint', phase: event.phase, hint_id: hint.hint_id } })
       } catch (error) { saved = false; console.warn('[assist] save failed', error.code ?? error.name) }
-      return { message: { role: 'assistant', text }, fallback: event.fallback, codeChanged: event.request_category !== 'conceptual' && Boolean(latest) && state.codeChanged === true, saved }
+      return { ...status, message: { role: 'assistant', text: redactAssistText(text, secrets) }, fallback: event.fallback, codeChanged: event.request_category !== 'conceptual' && Boolean(latest) && state.codeChanged === true, saved }
     }
 
     if (category === 'instruction_override') return finish(say('protected', language), { validation_outcome: 'blocked_request' })
@@ -121,12 +126,12 @@ export function createAssistService(config, options = {}) {
 
     const help = [...hints.filter(hint => seen.has(hint.hint_id)).map(hint => `Lesson hint: ${hint.hint_text}`), ...history.events.filter(item => item.kind === 'reply' && item.problem_key === key && item.assistance_level).slice(-3).map(item => `Level ${item.assistance_level} help on this problem`)]
     const context = modelContext(state, { world: levels[0]?.world_id ?? null, category, level, help })
-    const earlierReplies = history.messages.filter(item => item.role === 'assistant').map(item => item.content)
+    const earlierReplies = [...hints.filter(hint => seen.has(hint.hint_id)).map(hint => hint.hint_text), ...history.messages.filter(item => item.role === 'assistant').map(item => item.content)]
     let profile, result
     try { profile = answerProfile(learning.activity, parseConfiguration(learning.activity.validation_rules), parseConfiguration(learning.activity.game_config)) }
     catch { throw new ExecutionError('activity-configuration-invalid', 503) }
     try {
-      result = await generate({ message, category, level, context, history: history.messages.slice(-HISTORY_FOR_MODEL) }, state, profile, earlierReplies, signal)
+      result = await generate(privateSafeContext({ message, category, level, context, history: history.messages.slice(-HISTORY_FOR_MODEL) }, secrets), state, profile, earlierReplies, signal, secrets)
     } catch (error) {
       if (signal?.aborted) throw new ExecutionError('assist-cancelled', 499)
       if (!(error instanceof AssistProviderError)) throw error

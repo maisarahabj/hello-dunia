@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { createArrayScene } from '../../../worlds/world-2/level-8/phase-1/ArrayScene.js'
@@ -34,6 +35,7 @@ export default function ArrayWorkspace({ activity, onEvidence, initialEvidence =
   const [found, setFound] = useState(null)
   const [highlight, setHighlight] = useState(null)
   const [message, setMessage] = useState(null)
+  useEffect(() => shareInteraction(() => ({ values, animating: busy, replacementIndex: replacing, foundIndex: found?.index ?? null, highlightedIndex: highlight, feedback: message?.text ?? '' })), [values, busy, replacing, found, highlight, message])
   useEffect(() => { callback.current = onEvidence }, [onEvidence])
   useEffect(() => {
     const ready = () => setReady(true)

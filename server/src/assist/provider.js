@@ -1,3 +1,4 @@
+import { GROQ_DEFAULT_BASE_URL } from './assistConfig.js'
 import { REPLY_SCHEMA, TUTOR_INSTRUCTIONS } from './instructions.js'
 
 export class AssistProviderError extends Error {
@@ -7,7 +8,7 @@ export class AssistProviderError extends Error {
 function parseReply(text) {
   let value
   try { value = JSON.parse(text) } catch { throw new AssistProviderError('invalid-response') }
-  if (typeof value?.reply !== 'string' || !REPLY_SCHEMA.properties.request_type.enum.includes(value.request_type) || typeof value.reveals_answer !== 'boolean') throw new AssistProviderError('invalid-response')
+  if (!value || Array.isArray(value) || Object.keys(value).some(key => !Object.hasOwn(REPLY_SCHEMA.properties, key)) || typeof value.reply !== 'string' || !value.reply.trim() || !REPLY_SCHEMA.properties.request_type.enum.includes(value.request_type) || typeof value.reveals_answer !== 'boolean') throw new AssistProviderError('invalid-response')
   return value
 }
 
@@ -32,6 +33,40 @@ export function openaiProvider(config, { createClient } = {}) {
         // Upstream messages can contain account details, so only a reason is kept.
         const timedOut = error?.name === 'APIConnectionTimeoutError' || error?.name === 'TimeoutError' || /timed out/i.test(error?.message ?? '')
         throw new AssistProviderError(error?.status === 429 ? 'provider-limit' : error?.status === 401 || error?.status === 403 ? 'provider-credentials' : timedOut ? 'timeout' : 'provider-unavailable')
+      }
+    },
+  }
+}
+
+// Groq's OpenAI-compatible Chat Completions API. JSON mode works across its
+// text models; the shared schema parser and service guard still validate replies.
+export function groqProvider(config, { createClient } = {}) {
+  let client
+  return {
+    name: 'groq', model: config.model, ready: Boolean(config.apiKey),
+    async generate({ messages, signal }) {
+      try {
+        const clientOptions = { apiKey: config.apiKey, baseURL: config.baseURL ?? GROQ_DEFAULT_BASE_URL, maxRetries: 0, logLevel: 'off' }
+        client ??= createClient ? await createClient(clientOptions) : new (await import('openai')).default(clientOptions)
+        const response = await client.chat.completions.create({
+          model: config.model,
+          messages: [{ role: 'system', content: `${TUTOR_INSTRUCTIONS}\n\nReturn one JSON object matching this JSON Schema exactly:\n${JSON.stringify(REPLY_SCHEMA)}` }, ...messages],
+          response_format: { type: 'json_object' },
+          max_completion_tokens: config.maxOutputTokens,
+          stream: false,
+        }, { signal, timeout: config.timeoutMs })
+        if (response?.choices?.length !== 1) throw new AssistProviderError('invalid-response')
+        const choice = response.choices[0]
+        if (choice.finish_reason !== 'stop') throw new AssistProviderError('incomplete-response')
+        if (choice.message?.tool_calls?.length || choice.message?.function_call) throw new AssistProviderError('invalid-response')
+        return { ...parseReply(choice.message?.content ?? ''), usage: { input: response.usage?.prompt_tokens ?? null, output: response.usage?.completion_tokens ?? null } }
+      } catch (error) {
+        if (error instanceof AssistProviderError) throw error
+        // Never retain upstream text, headers or a cause containing credentials.
+        const code = error?.code ?? error?.error?.code
+        const modelUnavailable = error?.status === 404 || ['model_not_found', 'model_decommissioned', 'model_permission_blocked_org', 'model_permission_blocked_project'].includes(code)
+        const timedOut = error?.name === 'APIConnectionTimeoutError' || error?.name === 'TimeoutError' || /timed out/i.test(error?.message ?? '')
+        throw new AssistProviderError(error?.status === 429 ? 'provider-limit' : modelUnavailable ? 'model-unavailable' : error?.status === 401 || error?.status === 403 ? 'provider-credentials' : timedOut ? 'timeout' : 'provider-unavailable')
       }
     },
   }
@@ -62,4 +97,9 @@ export function mockProvider() {
     },
   }
 }
-export const createProvider = config => config.provider === 'mock' ? mockProvider() : openaiProvider(config)
+export function createProvider(config) {
+  if (config.provider === 'mock') return mockProvider()
+  if (config.provider === 'openai') return openaiProvider(config)
+  if (config.provider === 'groq') return groqProvider(config)
+  throw new Error('Unsupported Dunia Assist provider')
+}

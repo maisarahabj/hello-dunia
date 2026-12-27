@@ -15,7 +15,11 @@ export function answerProfile(activity, rules, config) {
   }
   if (rules.source_check?.target_variable) names.add(plainName(rules.source_check.target_variable))
   if (rules.source_check?.source_variable) names.add(plainName(rules.source_check.source_variable))
-  for (const item of activity.activity_type === 'code' ? rules.required_missions ?? [] : []) keep(item.original)
+  for (const item of activity.activity_type === 'code' ? rules.required_missions ?? [] : []) {
+    keep(item.original)
+    for (const name of Object.keys(item.expected_effective_values ?? {})) names.add(plainName(name))
+    for (const name of Object.keys(item.expected_relative_change ?? {})) names.add(plainName(name))
+  }
   if(rules.kind==='java_item_array'){
     for(const item of rules.source_check?.required_variables??[])names.add(plainName(item.name))
     for(const item of rules.array_validation?.allowed_values??[])if(item)keep(item)

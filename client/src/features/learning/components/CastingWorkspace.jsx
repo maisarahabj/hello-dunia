@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { createCastingScene } from '../../../worlds/world-1/level-3/phase-1/Phase1Scene.js'
@@ -18,6 +19,7 @@ export default function CastingWorkspace({ onStateChange, onEvidence, objectives
   const [result, setResult] = useState(null)
   const [lastConversion, setLastConversion] = useState(null)
   const [credits, setCredits] = useState({})
+  useEffect(() => shareInteraction(() => ({ input, targetType: selected, animating: busy, output: result?.display ?? null, discarded: result?.discarded ?? null, feedback: error })), [input, selected, busy, result, error])
   const creditsRef = useRef({})
   const selector = useRef(null)
   useEffect(() => {

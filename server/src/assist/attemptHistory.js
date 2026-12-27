@@ -13,7 +13,7 @@ export function rememberAttempt(userId, activityId, attempt) {
 }
 
 export async function latestAttempts(db, userId, activityId) {
-  const query = columns => db(`executionattempts?user_id=eq.${encodeURIComponent(userId)}&activity_id=eq.${encodeURIComponent(activityId)}&select=attempt_id,execution_status,passed_validation,attempted_at${columns}&order=attempted_at.desc&limit=2`)
+  const query = columns => db(`executionattempts?user_id=eq.${encodeURIComponent(userId)}&activity_id=eq.${encodeURIComponent(activityId)}&select=attempt_id,execution_status,error_type,passed_validation,attempted_at${columns}&order=attempted_at.desc&limit=2`)
   let stored
   try { stored = await query(',submitted_code,details') }
   catch (error) { if (error.databaseCode !== '42703') throw error; stored = await query('') }

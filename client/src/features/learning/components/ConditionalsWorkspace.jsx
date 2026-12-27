@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { ASSETS } from '../../../lib/assets.js'
@@ -37,6 +38,7 @@ export default function ConditionalsWorkspace({ activity, onEvidence }) {
   const [selected, setSelected] = useState(null)
   const [check, setCheck] = useState(null)
   const [error, setError] = useState('')
+  useEffect(() => shareInteraction(() => ({ circuit: isSwitch ? 'switch' : 'if_else', selectedCar: selected, animating: busy, paused, currentCheck: check ? { index: check.index, result: check.state } : null, feedback: error })), [isSwitch, selected, busy, paused, check, error])
   const locked = useRef(false)
   const callback = useRef(onEvidence)
   useEffect(() => { callback.current = onEvidence }, [onEvidence])

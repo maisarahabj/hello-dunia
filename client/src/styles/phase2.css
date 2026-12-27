@@ -72,3 +72,27 @@ button.problem-heading:not(:disabled):hover{text-decoration:underline}
 .item-array-preview footer>span{font-size:14px}
 .item-array-preview footer button{min-width:70px;font-size:15px}
 .structured-task-step[data-locked=true]{opacity:.6}
+
+/* The editor fills spare width; the task panel and canvas share a right column. */
+.platformer-phase2-layout{
+  --phase2-side-width:min(688px,calc((var(--stage-width) - 66px)*.511 - 51px),calc((var(--stage-height) - 606px)*688/376));
+  --phase2-side-margin:39px;
+  --phase2-column-gap:32px;
+}
+.platformer-phase2-layout .phase2-workspace{
+  width:auto;right:calc(var(--phase2-side-margin) + var(--phase2-side-width) + var(--phase2-column-gap));
+}
+.platformer-phase2-layout .activity-panel,
+.platformer-phase2-layout .activity-footer{
+  left:auto;right:var(--phase2-side-margin);width:var(--phase2-side-width);
+}
+/* Keep platformer previews at the homepage's 688 × 376 scene proportions. */
+.platformer-phase2-layout .variables-game-preview{
+  left:auto;right:var(--phase2-side-margin);bottom:auto;
+  width:var(--phase2-side-width);
+  height:auto;max-width:688px;max-height:416px;
+}
+.platformer-phase2-layout .variables-game-preview .game-mount{
+  height:auto;flex:none;aspect-ratio:688/376;
+}
+.platformer-phase2-layout .variables-game-preview canvas{object-fit:contain}

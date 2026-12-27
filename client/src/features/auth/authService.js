@@ -23,3 +23,16 @@ export async function getCurrentUser() {
   if (error) throw error
   return data.user
 }
+
+
+export async function requestPasswordReset(email) {
+  const { error } = await requireSupabase().auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  })
+  if (error) throw error
+}
+
+export async function updatePassword(password) {
+  const { error } = await requireSupabase().auth.updateUser({ password })
+  if (error) throw error
+}

@@ -1,6 +1,8 @@
 // Presentation summaries only. Completion and unlocking remain server-owned.
 export function canOpenActivity(activity, progress) {
   if (activity.is_active !== true) return false
+  // The backend allows every signed-in learner to open the first lesson.
+  if (activity.activity_id === 'L1P1' && !activity.prerequisite_activity_id) return true
   const own = progress.find(record => record.activityId === activity.activity_id)
   // Keep historical completions available, but an old unlocked row must not
   // bypass the newly released Level 6 Switch prerequisite.

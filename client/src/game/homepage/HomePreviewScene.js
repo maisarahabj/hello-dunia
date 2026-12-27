@@ -22,10 +22,10 @@ export const createHomePreviewScene = (bridge, config) => Phaser => class ItemAr
     this.avatar = this.add.sprite(344,344,'p2-armedRight').setOrigin(.5,1).setScale(scale)
     this.textures.get('items-weapon').add('pickup',0,460,190,840,538)
     for (const direction of ['left','right']) this.anims.create({key:`items-walk-${direction}`,frames:[2,3,4,5].map(frame=>({key:`p2-armed-walk-${direction}-${frame}`})),frameRate:12,repeat:-1})
-    const canvas=this.game.canvas;canvas.tabIndex=0;canvas.setAttribute('aria-label','Item array game. Click to activate. W jumps, A moves left, D moves right. Space fires.')
+    const canvas=this.game.canvas;canvas.tabIndex=0;canvas.setAttribute('aria-label','Platformer preview. Click to enable keyboard controls. Left and right arrows move; up arrow jumps; Spacebar shoots.')
     const idle=()=>{this.avatar.anims.stop();this.avatar.setTexture(this.facing==='left'?'p2-armedLeft':'p2-armedRight')}
-    const pause=()=>{this.pressed=false;this.fireTimer?.remove();this.fireTimer=null}
-    const releaseControls=()=>{pause();this.held.clear();idle()}
+    const pauseFiring=()=>{this.pressed=false;this.fireTimer?.remove();this.fireTimer=null}
+    const releaseControls=()=>{pauseFiring();this.held.clear();idle()}
     const sync=()=>{
       canvas.dataset.avatarX=String(this.avatar.x);canvas.dataset.avatarY=String(this.avatar.y);canvas.dataset.ammo=String(this.model.ammo);canvas.dataset.health=String(this.model.health);canvas.dataset.coins=String(this.model.coins);canvas.dataset.items=JSON.stringify(this.model.items);canvas.dataset.collected=JSON.stringify([...this.model.collected]);canvas.dataset.bullets=String(this.bullets.size)
       bridge.dispatchEvent(new CustomEvent('items-update',{detail:{health:this.model.health,coins:this.model.coins,ammo:this.model.ammo}}))
@@ -45,11 +45,12 @@ export const createHomePreviewScene = (bridge, config) => Phaser => class ItemAr
       for(const bullet of this.bullets)bullet.destroy();this.bullets.clear();this.model.reset();spawn();sync()
     }
     const shoot=()=>{
-      if(document.activeElement!==canvas||!this.model.fire()){pause();return}
+      if(document.activeElement!==canvas||!this.model.fire()){pauseFiring();return}
       const direction=this.facing==='left'?-1:1
       const bullet=this.add.image(this.avatar.x+25*direction,this.avatar.y-this.avatar.displayHeight*.52,'items-bullet').setDisplaySize(34,14).setFlipX(direction<0)
-      this.bullets.add(bullet);this.tweens.add({targets:bullet,x:direction<0?-42:730,duration:700,ease:'Linear',onComplete:()=>{this.bullets.delete(bullet);bullet.destroy();sync()}})
-      sync();if(this.model.ammo===0)pause()
+      this.bullets.add(bullet)
+      this.tweens.add({targets:bullet,x:direction<0?-42:730,duration:700,ease:'Linear',onComplete:()=>{this.bullets.delete(bullet);bullet.destroy();sync()}})
+      sync();if(this.model.ammo===0)pauseFiring()
     }
     const apply=({detail})=>{this.model.apply(detail);reset()}
     const stop=()=>releaseControls()
@@ -64,13 +65,14 @@ export const createHomePreviewScene = (bridge, config) => Phaser => class ItemAr
     }
     const key=e=>{
       if(document.activeElement!==canvas||e.target!==canvas)return
-      const code=({KeyA:'ArrowLeft',KeyD:'ArrowRight',KeyW:'ArrowUp'})[e.code]||e.code||e.key
+      const code=e.code||e.key
       if(['ArrowLeft','ArrowRight','ArrowUp'].includes(code)){e.preventDefault();this.held.add(code);return}
-      if(!['Space',' '].includes(code))return
+      if(code!=='Space'&&e.key!==' ')return
       e.preventDefault();if(e.repeat||this.pressed)return
-      this.pressed=true;shoot();if(this.pressed)this.fireTimer=this.time.addEvent({delay:config.firing.interval_ms,loop:true,callback:shoot})
+      this.pressed=true;shoot()
+      if(this.pressed)this.fireTimer=this.time.addEvent({delay:config.firing.interval_ms,loop:true,callback:shoot})
     }
-    const release=e=>{this.held.delete(({KeyA:'ArrowLeft',KeyD:'ArrowRight',KeyW:'ArrowUp'})[e.code]||e.code||e.key);if(e.code==='Space'||e.key===' ')pause()}
+    const release=e=>{this.held.delete(e.code||e.key);if(e.code==='Space'||e.key===' ')pauseFiring()}
     const visibility=()=>{if(document.hidden)releaseControls()}
     canvas.addEventListener('pointerdown',focus);canvas.addEventListener('blur',releaseControls)
     window.addEventListener('keydown',key);window.addEventListener('keyup',release);window.addEventListener('blur',releaseControls);document.addEventListener('visibilitychange',visibility)

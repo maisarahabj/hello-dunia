@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useMemo, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { createOperatorsScene } from '../../../worlds/world-1/level-4/phase-1/OperatorsScene.js'
@@ -32,6 +33,7 @@ function OperatorsWorkspaceContent({ activity, onEvidence, initialEvidence = [] 
   const [operator, setOperator] = useState(mode === 'logical' ? config.input?.initial_operator ?? '&&' : '')
   const [switches, setSwitches] = useState({ a: config.input?.initial_states?.A ?? false, b: config.input?.initial_states?.B ?? false })
   const [interacted, setInteracted] = useState(false)
+  useEffect(() => shareInteraction(() => ({ mode, expression, dataType, operator, switches, output: result?.formatted ?? null, stale, feedback: error })), [mode, expression, dataType, operator, switches, result, stale, error])
   const [, setEvidence] = useState(initialEvidence)
   useEffect(() => {
     const ready = () => setReady(true)

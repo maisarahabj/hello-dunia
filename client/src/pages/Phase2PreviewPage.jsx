@@ -67,7 +67,7 @@ export default function Phase2PreviewPage({ user, activityId = 'L1P2', levelId =
   const next = itemArray ? itemDestination&&`/activities/${itemDestination.activity_id}` : movement||ammo ? destination && (ammo?'/activities/L8P1':switchMovement?'/activities/L7P1':'/activities/L6P202') : NEXT[activityId]
   const level = data?.levels.find(item => item.levelId === levelId)
   function closeHints() { setHintIndex(null); hintButton.current?.focus() }
-  return <LearnerLayout user={user} data={data} className={`activity-layout phase2-layout ${variables || health || stats || booleans || movement || ammo || itemArray ? 'variables-phase2-layout' : ''} ${health || stats || booleans || movement || ammo || itemArray ? 'health-phase2-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
+  return <LearnerLayout user={user} data={data} className={`activity-layout phase2-layout ${!variables ? 'platformer-phase2-layout' : ''} ${variables || health || stats || booleans || movement || ammo || itemArray ? 'variables-phase2-layout' : ''} ${health || stats || booleans || movement || ammo || itemArray ? 'health-phase2-layout' : ''} ${expanded ? 'activity-worlds-open' : ''}`}>
     <PhaseHeading phase={2} level={level} />
     {data && lesson && level && (!saved || session) && <>
       <Phase2Workspace draftKey={itemArray?`hello-dunia:code:${user.id}:${activityId}`:undefined} progressNotice={ammo||itemArray ? sessionError : null} playbackOutput={playbackOutput} interactionFeedback={interactionFeedback} stopRef={stopRef} activity={lesson.activity} completedMissions={missions} completed={completed} onExecution={onExecution} onGameState={setGameState} onValidation={onValidation} onRunning={setRunning} />

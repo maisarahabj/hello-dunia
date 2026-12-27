@@ -1,3 +1,4 @@
+import { shareInteraction } from '../../assist/activitySnapshot.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import PhaserCanvas from '../../../game/PhaserCanvas.jsx'
 import { createLoopScene } from '../../../worlds/world-2/level-7/phase-1/LoopScene.js'
@@ -31,6 +32,7 @@ export default function LoopWorkspace({ activity, onEvidence }) {
   const [update, setUpdate] = useState(LOOP_DEFAULTS.update)
   const [error, setError] = useState('')
   const [frame, setFrame] = useState({ goals: 0, attempts: 0, stage: 'ready' })
+  useEffect(() => shareInteraction(() => ({ loopType: type, start, target, operator, update, animating: busy, paused, goals: frame.goals, attempts: frame.attempts, condition: frame.condition, stage: frame.stage, feedback: error })), [type, start, target, operator, update, busy, paused, frame, error])
   const locked = useRef(false), callback = useRef(onEvidence)
   useEffect(() => { callback.current = onEvidence }, [onEvidence])
   useEffect(() => {

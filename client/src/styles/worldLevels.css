@@ -1,0 +1,29 @@
+@font-face{font-family:'Dunia Level Pixel';src:url('/assets/shared/fonts/pixel.ttf') format('truetype');font-display:swap}
+/* Preserve the four tall columns at every viewport size using the shared design scale. */
+.world-levels-layout .world-levels-panel{left:103px;right:39px;top:101px;bottom:200px;gap:23px}
+.world-levels-layout .world-levels-panel>header{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;flex-shrink:0}
+.world-levels-panel #world-levels-title{display:flex;align-items:center;gap:16px;height:39px;color:#c78b00;font:700 36px/1.1 var(--font-heading)}
+.world-levels-layout .world-levels-panel>header p{display:grid;place-items:center;margin:0;width:534px;max-width:100%;height:48px;border:3px solid #745100;border-radius:106px;background:#fff;color:#000;font:700 24px/1 var(--font-mono)}
+.world-levels-layout .level-cards{margin-left:17px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:30px}
+.world-levels-layout .level-card{position:relative;display:flex;flex-direction:column;gap:0;padding:0;border:0;border-radius:0;background:transparent;min-width:0}
+.level-number{width:139px;height:32px;flex-shrink:0;display:flex;align-items:center;padding-left:20px;border:1px solid #cea35f;border-bottom:0;border-radius:18px 18px 0 0;background:#f2ebd9;color:#745100;font:700 24px/1 var(--font-mono)}
+.level-card-body{display:flex;flex-direction:column;flex:1;min-height:0;border:1px solid #cea35f;border-radius:0 0 18px 18px;background:#fff;padding:19px 18px 18px}
+.level-card-body h2{display:flex;align-items:center;gap:14px;min-height:43px;flex-shrink:0;color:#7e5800;font:700 20px/1.15 var(--font-heading)}
+.level-card-body h2>span:last-child{min-width:0;overflow-wrap:anywhere}
+.level-card-body .level-description{margin:9px 8px 0;min-height:80px;flex-shrink:0;color:#434343;font:20px/1 var(--font-mono);overflow-wrap:anywhere}
+.level-previews{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));flex:1;min-height:0;gap:16px;margin:6px 0 16px}
+.level-preview{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+.level-preview img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none}
+.level-preview-phase-2{align-items:flex-end}
+.single-preview{grid-template-rows:minmax(0,1fr)}
+.single-preview img{max-width:198px;max-height:187px;transform:translateY(-16px)}
+.world-levels-layout .level-resume{display:grid;place-items:center;flex-shrink:0;min-height:22px;width:100%;padding:2px 8px;border:1px solid #111;border-radius:8px;background:#eca602;color:#fff;font:700 13px/1 var(--font-mono)}
+.world-levels-layout .level-resume.completed{background:#65a95c}
+.world-levels-layout .level-resume.locked{background:#8a8a8a;opacity:1}
+.level-resume:not(:disabled):hover{filter:brightness(.94)}
+.level-resume:focus-visible{outline:3px solid #745100;outline-offset:3px}
+.level-coming-soon .level-description{min-height:40px}
+.level-soon-container{display:grid;place-items:center;flex:1;min-height:0;margin:16px 3px 2px;border-radius:33px;background:#353535;color:#fff;text-align:center;font:24px/1.5 'Dunia Level Pixel',var(--font-mono);text-shadow:0 4px 4px #0008}
+.world-levels-layout .dashboard-sidebar nav{top:161px}
+.world-levels-layout .sidebar-back{position:absolute;left:13px;top:92px;width:41px;height:41px;border:0;background:none;padding:0}
+.world-levels-layout .sidebar-back img{width:41px;height:41px;transform:rotate(-90deg)}

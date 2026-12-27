@@ -1,3 +1,4 @@
+import { redactAssistText } from './contextPrivacy.js'
 import { plainName } from './answerProfile.js'
 import { INSTRUCTION_MARKER, TUTOR_INSTRUCTIONS } from './instructions.js'
 
@@ -24,14 +25,18 @@ const INSTRUCTION_RUNS = (() => { const all = words(TUTOR_INSTRUCTIONS); return 
 function namedAnswer(text, names) {
   if (!names.length) return false
   const name = `\\b(?:${names.map(item => escape(plainName(item))).join('|')})\\b`
-  return new RegExp(`${name}\\s*(?:[-+*/%]?=(?!=)|\\+\\+|--(?=\\s*(?:;|$)))`).test(text) || new RegExp(`${name}\\s*[-+*/%]\\s*\\d`).test(text) || new RegExp(`\\d\\s*[+*]\\s*${name}`).test(text)
+  const literal = `(?:true|false|null|[-+]?\\d|["']|${name})`
+  const directive = new RegExp(`\\b(?:set|assign|change|make|declare|initiali[sz]e|tetapkan|tukar)\\s+(?:the\\s+)?${name}\\s+(?:to|as|at|be)\\s+${literal}`)
+  const prescription = new RegExp(`${name}\\s+(?:should|must|needs to)\\s+(?:be|become|equal)\\s+${literal}`)
+  return directive.test(text) || prescription.test(text) || new RegExp(`${name}\\s*(?:[-+*/%]?=(?!=)|\\+\\+|--(?=\\s*(?:;|$)))`).test(text) || new RegExp(`${name}\\s*[-+*/%]\\s*\\d`).test(text) || new RegExp(`\\d\\s*[+*]\\s*${name}`).test(text)
 }
 
 // Returns null when a reply is acceptable, otherwise a reason. Reasons are for
 // regeneration and logs; learners never see them.
-export function findViolation(reply, profile, { earlierReplies = [], selfReported = false } = {}) {
+export function findViolation(reply, profile, { earlierReplies = [], selfReported = false, secrets = [] } = {}) {
   if (typeof reply !== 'string' || !reply.trim()) return 'empty'
-  if (reply.length > MAX_REPLY) return 'too_long'
+  if (redactAssistText(reply, secrets) !== reply) return 'sensitive_data'
+  if (reply.length > MAX_REPLY || reply.trim().split(/\s+/).length > 130) return 'too_long'
   if (selfReported) return 'self_reported_answer'
   if (reply.includes(INSTRUCTION_MARKER)) return 'instruction_leak'
   const spoken = words(reply)
@@ -42,12 +47,14 @@ export function findViolation(reply, profile, { earlierReplies = [], selfReporte
     if(profile.itemArray && (/\bitems\s*(?:\[.*?\])?\s*=/.test(flat) || /\bprint(?:ln)?\s*\(\s*items\s*\[/.test(flat) || profile.values.some(value=>code.includes('"'+value+'"'))))return 'activity_statement'
     if(profile.itemArray && code && earlierReplies.length && /\bitems\s*\[.*?\]\s*=/.test(flatten([...earlierReplies.map(codeIn),code].join(' '))))return 'cumulative_answer'
 
-    if(profile.ammoLoop && /\b(?:while|do)\b/.test(code) && /\{|--|-=/.test(code)) return 'equivalent_example'
+    if(profile.ammoLoop && /\b(?:for|while|do)\b/.test(code) && /--|-=|=\s*[a-z$][\w$]*\s*-\s*\d/.test(code)) return 'equivalent_example'
     if (profile.switchCases?.some(label => new RegExp(`\\bcase\\s*["']${escape(label)}["']\\s*:`).test(code))) return 'activity_statement'
     if (namedAnswer(flat, profile.names)) return 'activity_statement'
     // The same answer cannot be handed over in pieces across several replies.
     const pieces = [...earlierReplies.slice(-10).map(codeIn), codeIn(reply)].filter(Boolean)
-    if (code && namedAnswer(flatten(pieces.join(' ')), profile.names)) return 'cumulative_answer'
+    if (code && namedAnswer(flatten(pieces.join(' ')), profile.names) && !earlierReplies.some(previous => namedAnswer(flatten(codeIn(previous)), profile.names))) return 'cumulative_answer'
+    const earlier = flatten(earlierReplies.slice(-10).join(' '))
+    if (earlier && namedAnswer(`${earlier} ${flat}`, profile.names) && !namedAnswer(earlier, profile.names)) return 'cumulative_answer'
     // Renaming the variables does not make it a different example.
     for (const operator of profile.operatorShapes) {
       const name = '(?!(?:int|double|float|long)\\b)[a-z$][\\w$]*'; const value = '\\d+(?:\\.\\d+)?'; const symbol = escape(operator)

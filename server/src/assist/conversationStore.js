@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { databaseClient } from '../services/learningProgress.js'
 
-const EVENT_FIELDS = 'kind,request_category,assistance_level,problem_key,attempt_id,hint_id,fallback,model,created_at'
+const EVENT_FIELDS = 'kind,request_category,assistance_level,problem_key,attempt_id,hint_id,fallback,model,validation_outcome,created_at'
 const HISTORY = 40
 
 // Session-only storage for tests and for databases without the assist tables.

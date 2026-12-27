@@ -32,7 +32,10 @@ export function useDuniaAssist(activityId, opened) {
     setStatus('thinking'); setFailure(null)
     try {
       const reply = await askDunia({ activityId, message: text, requestId, ...activitySnapshot() }, controller.signal)
-      if (!controller.signal.aborted) setMessages(items => [...items, { ...reply.message, codeChanged: reply.codeChanged }])
+      if (!controller.signal.aborted) {
+        setMessages(items => [...items, { ...reply.message, codeChanged: reply.codeChanged }])
+        if (typeof reply.available === 'boolean') setMode(reply.practice ? 'practice' : reply.available ? 'ready' : 'offline')
+      }
     } catch (error) {
       if (!controller.signal.aborted) setFailure({ text: error.message, retry: { text, requestId } })
     } finally { request.current = null; if (!controller.signal.aborted) setStatus('idle') }

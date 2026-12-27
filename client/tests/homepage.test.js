@@ -26,13 +26,13 @@ test('synthetic completion never makes an inactive activity playable', () => {
   assert.equal(summary.levels[0].available, false)
 })
 
-test('a level needs every phase completed; playable activities need stored access', () => {
+test('a level needs every phase completed and new learners can open the first lesson', () => {
   const levels = [{ worldId: 'W1', levelId: 'L1', isActive: true }]
   const activities = [1, 2].map(phase => ({ activity_id: `L1P${phase}`, level_id: 'L1', is_active: true }))
   const progress = [{ activityId: 'L1P1', status: 'completed' }, { activityId: 'L1P2', status: 'unlocked' }]
   assert.equal(worldProgress('W1', levels, activities, progress).completed, 0)
   assert.equal(worldProgress('W1', levels, activities, progress).available, true)
-  assert.equal(worldProgress('W1', levels, activities, []).available, false)
+  assert.equal(worldProgress('W1', levels, activities, []).available, true)
 })
 
 test('an active released phase becomes available when its stored prerequisite is complete', () => {
@@ -70,4 +70,11 @@ test('an inactive unfinished phase does not block completion while active phases
   assert.equal(worldProgress('W1', levels, activities, [{ activityId: 'L2P1', status: 'completed' }]).completed, 0)
   assert.equal(worldProgress('W1', levels, activities, ['L2P1', 'L2P2'].map(activityId => ({ activityId, status: 'completed' }))).completed, 1)
   assert.equal(worldProgress('W1', levels, activities.map(activity => ({ ...activity, is_active: false })), []).completed, 0)
+})
+
+
+test('new learners can open only the released first lesson without stored progress', () => {
+  assert.equal(canOpenActivity({ activity_id: 'L1P1', is_active: true, prerequisite_activity_id: null }, []), true)
+  assert.equal(canOpenActivity({ activity_id: 'L1P1', is_active: false, prerequisite_activity_id: null }, []), false)
+  assert.equal(canOpenActivity({ activity_id: 'L2P1', is_active: true, prerequisite_activity_id: 'L1P1' }, []), false)
 })
