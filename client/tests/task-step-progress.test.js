@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { taskStepCompletion, tracksTaskSteps } from '../src/features/learning/taskStepProgress.js'
 const objectives = (...ids) => ids.map(id => ({ id, complete: true }))
 const run = (completedSteps = [], extra = {}) => ({ outcome: 'success', compileOk: true, runtimeOk: true, gameState: {}, activityValidation: { completedSteps }, ...extra })
-const counts = { L1P1: 5, L2P1: 4, L2P2: 14, L3P1: 5, L3P2: 5, L4P101: 4, L4P102: 5, L4P103: 4, L4P2: 3 }
+const counts = { L1P1: 4, L2P1: 4, L2P2: 14, L3P1: 5, L3P2: 5, L4P101: 4, L4P102: 5, L4P103: 4, L4P2: 3 }
 
 test('L1–L4 badges start brown, restore all-green completion, and exclude the unused L1 second phase', () => {
   for (const [id, count] of Object.entries(counts)) {
@@ -17,8 +17,8 @@ test('L1–L4 badges start brown, restore all-green completion, and exclude the 
 })
 test('L1 progress uses actual successful output rather than editing code or a failed run', () => {
   const first = run([], { gameState: null, activityValidation: { nonemptyLineCount: 1 } })
-  assert.deepEqual(taskStepCompletion('L1P1', 5, { execution: first }), [true, true, false, true, false])
-  assert.deepEqual(taskStepCompletion('L1P1', 5, { execution: { ...first, outcome: 'runtime_error', runtimeOk: false } }), Array(5).fill(false))
+  assert.deepEqual(taskStepCompletion('L1P1', 4, { execution: first }), [true, true, true, false])
+  assert.deepEqual(taskStepCompletion('L1P1', 4, { execution: { ...first, outcome: 'runtime_error', runtimeOk: false } }), Array(4).fill(false))
 })
 test('L2 matching and coding steps reflect verified matches and individual declaration checks', () => {
   assert.deepEqual(taskStepCompletion('L2P1', 4, { objectives: objectives('int') }), [true, false, false, false])

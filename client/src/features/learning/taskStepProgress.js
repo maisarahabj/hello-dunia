@@ -46,7 +46,7 @@ export function taskStepCompletion(activityId, count, { completed = false, compl
   if (activityId === 'L2P2' && ['avatarX', 'avatarY', 'avatarName', 'moveSpeed', 'isVisible'].every(id => done.has(id))) done.add('all_variables')
   if (activityId === 'L1P1') {
     const lines = successful ? execution.activityValidation?.nonemptyLineCount ?? 0 : 0
-    return Array.from({ length: count }, (_, index) => [lines > 0, lines > 0, lines >= 2, lines > 0, false][index] === true)
+    return Array.from({ length: count }, (_, index) => [lines > 0, lines > 0, lines > 0, false][index] === true)
   }
   if (activityId === 'L2P1') {
     // The remaining instructions cover all matches/retries, not individual types.

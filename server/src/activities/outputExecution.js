@@ -16,9 +16,9 @@ export async function executeOutput(input, config, options = {}) {
 export function validatePhase1Output(result) {
   if (result.status?.id !== 3 || result.truncated?.includes('stdout')) return { passed:false, nonemptyLineCount:0, avatarLines:[] }
   const lines = typeof result.stdout === 'string' ? result.stdout.replace(/\r\n?/g, '\n').split('\n').filter(line => line.trim()) : []
-  return { passed:lines.length >= 2, nonemptyLineCount:lines.length, avatarLines:lines.slice(-2) }
+  return { passed:lines.length >= 1, nonemptyLineCount:lines.length, avatarLines:lines.slice(-2) }
 }
 export async function executePhase1Output(input, config, options = {}) {
   const result = await (options.executeJava || executeJava)(input, config, options)
-  return { ...result, activityValidation:withMessage(validatePhase1Output(result), 'Compare the number of messages you printed with Your Task.') }
+  return { ...result, activityValidation:withMessage(validatePhase1Output(result), 'Your code ran, but no message appeared. Compare it with Your Task.') }
 }

@@ -15,9 +15,9 @@ const activity = id => reference.find(a => a.activity_id === id)
 const config = { ...executionConfig({}), progressSecret: 'a'.repeat(64), supabaseUrl: 'https://fixture.supabase.co', supabaseKey: 'fixture-public' }
 const result = stdout => ({ status: { id: 3, description: 'Accepted' }, stdout })
 
-test('L1P1 accepts two arbitrary nonempty lines in ONE successful run and preserves their order', async () => {
-  for (const stdout of ['a\na\n', 'first\n \nsecond\nthird\n', 'hi\r\nthere\r\n', 'one\rtwo']) assert.equal(validatePhase1Output(result(stdout)).passed, true)
-  for (const stdout of ['first\n \n\t\n', '\n\n', null]) assert.equal(validatePhase1Output(result(stdout)).passed, false)
+test('L1P1 accepts one or more arbitrary nonempty lines in ONE successful run and preserves their order', async () => {
+  for (const stdout of ['Hello\n', 'first\n \n\t\n', 'a\na\n', 'first\n \nsecond\nthird\n', 'hi\r\nthere\r\n', 'one\rtwo']) assert.equal(validatePhase1Output(result(stdout)).passed, true)
+  for (const stdout of [' \n\t\n', '\n\n', '', null]) assert.equal(validatePhase1Output(result(stdout)).passed, false)
   assert.deepEqual(validatePhase1Output(result('one\n two \nthree\n')).avatarLines, [' two ', 'three'])
   for (const id of [6, 11, 5]) assert.deepEqual(validatePhase1Output({ ...result('a\nb'), status: { id } }), { passed: false, nonemptyLineCount: 0, avatarLines: [] })
   let runs = 0
